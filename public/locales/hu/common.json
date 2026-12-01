@@ -267,6 +267,17 @@
     "siteCheckLink": {
       "text": "Nem tudod, hol tart most az oldalad?",
       "cta": "Mérd le ingyen a weboldal-teszttel"
+    },
+    "crmBlock": {
+      "label": "Saját fejlesztés",
+      "title": "Ügyfélkezelő (CRM) rendszer a weboldaladhoz",
+      "text": "A weboldal ajánlatkérései automatikusan bekerülnek, az ügyfeleid, ajánlataid, szerződéseid és havi díjaid egy helyen vannak – telefonról is, alkalmazásként. Havidíjas, hűségidő nélkül.",
+      "chips": [
+        "Ajánlatkérések automatikusan",
+        "Árajánlat és szerződés PDF-ben",
+        "Havi díjak és fizetések",
+        "Telefonra telepíthető"
+      ]
     }
   },
   "projectsPage": {
@@ -906,6 +917,120 @@
       "description": "Hirdetési fiók beállítása, kampányfelépítés, konverziómérés és folyamatos optimalizálás, havi riporttal.",
       "price": "Egyedi ár"
     }
+  },
+  "crmPage": {
+    "label": "Saját fejlesztésű CRM",
+    "title": "Ügyfélkezelő rendszer, ami össze van kötve a weboldaladdal",
+    "intro": "A weboldal ajánlatkérései nem vesznek el az e-mailek között: automatikusan bekerülnek a CRM-be ügyfélként és ajánlatként. Az ügyfeleid, ajánlataid, szerződéseid és havi díjaid egy helyen vannak, telefonról is.",
+    "introStrong": "Saját fejlesztés, ezért a vállalkozásodra szabom – nem egy drága, bonyolult, idegen nyelvű előfizetés.",
+    "cta": "Bemutatót kérek",
+    "why": {
+      "label": "Miért jó",
+      "title": "Kevesebb adminisztráció, egyetlen ügyfél sem vész el",
+      "items": {
+        "leads": {
+          "title": "Az ajánlatkérések maguktól bekerülnek",
+          "text": "A weboldalon kitöltött ajánlatkérő űrlapból ügyfél és ajánlat lesz a CRM-ben, nem kell semmit kézzel átmásolnod."
+        },
+        "onePlace": {
+          "title": "Minden egy helyen",
+          "text": "Kapcsolatok, cégek, ajánlatok, feladatok, szerződések és dokumentumok – nem kell Excelt, jegyzetfüzetet és e-mail-mappákat bogarásznod."
+        },
+        "mobile": {
+          "title": "Telefonról is, alkalmazásként",
+          "text": "Telefonra és számítógépre is telepíthető, saját ikonnal, böngésző nélkül nyílik. Bejelentkezéssel, biztonságosan."
+        }
+      }
+    },
+    "features": {
+      "label": "Funkciók",
+      "title": "Amit a CRM tud",
+      "items": {
+        "contacts": {
+          "title": "Kapcsolatok és cégek",
+          "text": "Ügyfelek, kapcsolattartók, címkék és jegyzetek; minden ügyfélnél látszik, milyen ajánlata, szerződése és dokumentuma van."
+        },
+        "deals": {
+          "title": "Ajánlatok és értékesítés",
+          "text": "Az ajánlatok fázisokban, a várható és a megnyert bevétel egy pillantással; új ügyfél akár az ajánlat űrlapjáról."
+        },
+        "documents": {
+          "title": "Árajánlat és szerződés PDF-ben",
+          "text": "Saját sablonokból, a saját fejléceddel: az ügyfél adatai automatikusan kitöltődnek, a szöveg ügyfelenként átírható."
+        },
+        "contracts": {
+          "title": "Szerződések és havi díjak",
+          "text": "Kinek milyen szolgáltatása fut, mennyi a havi díj, és ki fizetett már – egy pipával jelölve, számlával együtt."
+        },
+        "tasks": {
+          "title": "Feladatok és emlékeztetők",
+          "text": "Visszahívás, ajánlat kiküldése, szerződés megújítása – határidővel, a lejártak kiemelve."
+        },
+        "charts": {
+          "title": "Áttekintés és diagramok",
+          "text": "Bevétel és kiadás havonta, nyitott ajánlatok, befolyt és utalásra váró összegek egy képernyőn."
+        }
+      }
+    },
+    "website": {
+      "label": "Weboldallal együtt",
+      "title": "A weboldal tartalmát is a CRM-ből kezeled",
+      "text": "Ha a weboldaladat is én készítem, a két rendszer össze van kötve: amit a CRM-ben felveszel vagy átírsz, az pár perc múlva a weboldalon is megjelenik.",
+      "points": [
+        "Szolgáltatások, árak, referenciák és vélemények szerkesztése",
+        "Blogbejegyzések és hírek, több nyelven is",
+        "Ingatlanosoknál: az aktívra állított ingatlan magától kikerül a weboldalra"
+      ]
+    },
+    "industries": {
+      "label": "Iparágakra szabva",
+      "title": "A te vállalkozásod nyelvén",
+      "items": {
+        "agency": {
+          "title": "Szolgáltatók, ügynökségek",
+          "text": "Ajánlatok, projektek, havidíjas szerződések és kiadások."
+        },
+        "realEstate": {
+          "title": "Ingatlanosok",
+          "text": "Ingatlanok fotókkal, vevői keresések és az illő ingatlanok automatikus párosítása."
+        },
+        "hospitality": {
+          "title": "Vendéglátás",
+          "text": "Étlap, szezonális ajánlatok, rendezvények és vendégek."
+        }
+      }
+    },
+    "pricing": {
+      "label": "Árazás",
+      "title": "Havidíjas, hűségidő nélkül",
+      "text": "Az üzemeltetés, a mentések, a frissítések és az új funkciók a havi díjban vannak. Bármikor lemondhatod; lemondáskor az adataidat exportálva átadom. A pontos ár attól függ, mire van szükséged – kérj egy rövid, kötelezettség nélküli bemutatót."
+    },
+    "faq": {
+      "title": "Gyakori kérdések",
+      "items": [
+        {
+          "q": "Kell bármit telepíteni?",
+          "a": "Nem. A CRM a böngészőben fut, saját címen és bejelentkezéssel; ha szeretnéd, telefonra és számítógépre is telepítheted alkalmazásként."
+        },
+        {
+          "q": "Kié az adat?",
+          "a": "A tiéd. Biztonságos, mentett adatbázisban tárolom, adatfeldolgozói megállapodással; lemondáskor mindent exportálva átadok."
+        },
+        {
+          "q": "Weboldal nélkül is használható?",
+          "a": "Igen, önállóan is működik. A weboldallal összekötve tud a legtöbbet: az ajánlatkérések maguktól bekerülnek, a tartalmat pedig onnan szerkesztheted."
+        },
+        {
+          "q": "Mennyi idő a bevezetés?",
+          "a": "Általában néhány nap: beállítom a vállalkozásodra, átviszem a meglévő ügyféladatokat (pl. Excelből), és egy rövid betanítást is tartok."
+        }
+      ]
+    },
+    "final": {
+      "title": "Nézzük meg együtt, mire használnád",
+      "text": "Egy 15 perces, kötelezettség nélküli beszélgetésen megmutatom a CRM-et a te vállalkozásodra szabva – Sopronban személyesen is."
+    },
+    "hubLink": "Saját fejlesztésű CRM részletesen"
   },
   "siteCheck": {
     "label": "Ingyenes weboldal-ellenőrzés",

@@ -43,6 +43,14 @@ export const NAV_LINKS: readonly NavLink[] = [
           de: "Google Ads Betreuung",
         },
       },
+      {
+        href: "/crm",
+        label: {
+          hu: "Saját fejlesztésű CRM",
+          en: "Custom CRM",
+          de: "Eigenes CRM",
+        },
+      },
       // Regional landing pages are for search visitors, not for browsing.
       { href: "/sopron", label: { hu: "Sopron és környéke" }, footerOnly: true },
       { href: "/austria", label: { de: "Burgenland & Wien" }, footerOnly: true },

@@ -19,6 +19,8 @@ export type QuoteCtaLocation =
   | "austria_final"
   | "google_ads_hero"
   | "google_ads_final"
+  | "crm_hero"
+  | "crm_final"
   | "site_check";
 
 export type ContactMethod = "phone" | "email" | "facebook" | "linkedin";

@@ -3,6 +3,7 @@ import { usePageContext } from "vike-react/usePageContext";
 import { useTranslation } from "react-i18next";
 import {
   ArrowRightIcon,
+  CheckIcon,
   ChartNoAxesColumnIcon,
   DatabaseIcon,
   GlobeIcon,
@@ -154,6 +155,10 @@ export default function Page() {
 
   // One block per category that has services, in SERVICE_CATEGORIES order;
   // a single block gets no heading or jump links.
+  const crmChips = (() => {
+    const value = t("servicesPage.crmBlock.chips", { returnObjects: true });
+    return Array.isArray(value) ? value.filter((v): v is string => typeof v === "string") : [];
+  })();
   const adsCard = useAdsServiceCard(appLang);
   const allCards = withAdsService(cards, adsCard);
   const groups = SERVICE_CATEGORIES.map((category) => ({
@@ -383,6 +388,48 @@ export default function Page() {
             {t("servicesPage.siteCheckLink.cta")}
           </a>
         </p>
+      </section>
+
+      <section
+        className="mx-auto w-full max-w-6xl px-6 pb-16 sm:pb-20"
+        aria-labelledby="crm-block-title"
+        data-reveal
+      >
+        <a
+          href={localizePath("/crm", routeLang)}
+          className="fancy-panel group block rounded-3xl p-6 transition-colors hover:border-(--accent)/50 sm:p-10"
+        >
+          <p className="fancy-eyebrow text-xs font-semibold tracking-[0.18em] text-(--accent) uppercase">
+            {t("servicesPage.crmBlock.label")}
+          </p>
+          <h2
+            id="crm-block-title"
+            className="mt-3 text-2xl font-semibold tracking-tight text-balance text-white sm:text-3xl"
+          >
+            {t("servicesPage.crmBlock.title")}
+          </h2>
+          <p className="mt-4 max-w-3xl text-sm leading-7 text-white/80 sm:text-base">
+            {t("servicesPage.crmBlock.text")}
+          </p>
+          <ul className="mt-6 flex flex-wrap gap-2">
+            {crmChips.map((chip) => (
+              <li
+                key={chip}
+                className="fancy-chip inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold text-white/85"
+              >
+                <CheckIcon className="size-3.5 text-emerald-300" aria-hidden="true" />
+                {chip}
+              </li>
+            ))}
+          </ul>
+          <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold tracking-[0.08em] text-(--accent) uppercase transition-colors group-hover:text-(--primary)">
+            {t("crmPage.hubLink")}
+            <ArrowRightIcon
+              className="size-4 transition-transform group-hover:translate-x-0.5"
+              aria-hidden="true"
+            />
+          </span>
+        </a>
       </section>
 
       <section className="mx-auto w-full max-w-6xl px-6 pb-16 sm:pb-20" data-reveal>

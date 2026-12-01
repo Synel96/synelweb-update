@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { BadgeCheckIcon, ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
+import { BadgeCheckIcon, CheckIcon, ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 import { ConversionCtaButton } from "@/components/ConversionCtaButton";
 import { Button } from "@/components/ui/button";
 import { useSnapCarousel } from "@/src/hooks/use-snap-carousel";
 import { prefersReducedMotion } from "@/src/prefersReducedMotion";
 import { QUOTE_FORM_ANCHOR } from "@/src/quoteForm";
 import { trackEvent } from "@/src/analytics";
+import { parseServiceDescription } from "@/src/serviceDescription";
 
 type ServiceCardProps = {
   serviceName: string;
@@ -63,7 +64,13 @@ export function ServiceCard({
     slides.length
   );
   const [isDescriptionExpanded, setIsDescriptionExpanded] = useState(false);
-  const hasLongDescription = description.trim().length > 220;
+  // "- " lines in the description become a checklist; the text after the
+  // list (if any) is what the "More" button shows.
+  const parsed = useMemo(() => parseServiceDescription(description), [description]);
+  const hasList = parsed.bullets.length > 0;
+  const collapsibleText = hasList ? parsed.details : parsed.intro;
+  const hasLongDescription = hasList ? collapsibleText.length > 0 : collapsibleText.length > 220;
+  const collapsedHeight = hasList ? 0 : COLLAPSED_DESCRIPTION_HEIGHT;
   const articleRef = useRef<HTMLElement | null>(null);
   const descriptionRef = useRef<HTMLParagraphElement | null>(null);
   const [expandedHeight, setExpandedHeight] = useState(0);
@@ -72,7 +79,7 @@ export function ServiceCard({
     const element = descriptionRef.current;
     if (!element) return;
     setExpandedHeight(element.scrollHeight);
-  }, [description]);
+  }, [collapsibleText]);
 
   useEffect(() => {
     if (!isDescriptionExpanded) return;
@@ -113,18 +120,46 @@ export function ServiceCard({
       <span className="fancy-title-bar" aria-hidden="true" />
 
       <div className="mt-4">
-        <div
-          className="overflow-hidden transition-[max-height] duration-400 ease-in-out"
-          style={{
-            maxHeight: hasLongDescription
-              ? `${isDescriptionExpanded ? expandedHeight : COLLAPSED_DESCRIPTION_HEIGHT}px`
-              : undefined,
-          }}
-        >
-          <p ref={descriptionRef} className="text-sm leading-7 text-white/80 sm:text-base">
-            {description}
-          </p>
-        </div>
+        {hasList ? (
+          <>
+            {parsed.intro ? (
+              <p className="text-sm leading-7 whitespace-pre-line text-white/80 sm:text-base">
+                {parsed.intro}
+              </p>
+            ) : null}
+            <ul className={`${parsed.intro ? "mt-3" : ""} space-y-2`}>
+              {parsed.bullets.map((bullet, index) => (
+                <li
+                  key={`${index}-${bullet}`}
+                  className="flex items-start gap-2.5 text-sm leading-6 text-white/85 sm:text-base"
+                >
+                  <CheckIcon className="mt-1 size-4 shrink-0 text-emerald-300" aria-hidden="true" />
+                  <span>{bullet}</span>
+                </li>
+              ))}
+            </ul>
+          </>
+        ) : null}
+        {collapsibleText ? (
+          <div
+            className={`overflow-hidden transition-[max-height] duration-400 ease-in-out ${
+              hasList && isDescriptionExpanded ? "mt-3" : ""
+            }`}
+            style={{
+              maxHeight: hasLongDescription
+                ? `${isDescriptionExpanded ? expandedHeight : collapsedHeight}px`
+                : undefined,
+            }}
+            aria-hidden={hasList && !isDescriptionExpanded ? true : undefined}
+          >
+            <p
+              ref={descriptionRef}
+              className="text-sm leading-7 whitespace-pre-line text-white/80 sm:text-base"
+            >
+              {collapsibleText}
+            </p>
+          </div>
+        ) : null}
 
         {hasLongDescription ? (
           <button

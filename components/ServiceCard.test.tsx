@@ -31,6 +31,29 @@ afterEach(() => {
 });
 
 describe("ServiceCard", () => {
+  it("shows '- ' lines as a checklist, and the text after it behind More", async () => {
+    const description =
+      "For small businesses.\n- Up to 5 pages\n- SEO copy included\n\nDetails later.";
+    render(<ServiceCard {...baseProps} description={description} />);
+    expect(screen.getByText("For small businesses.")).toBeInTheDocument();
+    const items = screen.getAllByRole("listitem").map((li) => li.textContent);
+    expect(items).toEqual(["Up to 5 pages", "SEO copy included"]);
+    const more = screen.getByRole("button", { name: "Show more" });
+    expect(more).toHaveAttribute("aria-expanded", "false");
+    await userEvent.click(more);
+    expect(screen.getByRole("button", { name: "Show less" })).toHaveAttribute(
+      "aria-expanded",
+      "true"
+    );
+    expect(screen.getByText("Details later.")).toBeInTheDocument();
+  });
+
+  it("has no More button when a checklist has nothing after it", () => {
+    render(<ServiceCard {...baseProps} description={"- One\n- Two"} />);
+    expect(screen.getAllByRole("listitem")).toHaveLength(2);
+    expect(screen.queryByRole("button", { name: "Show more" })).not.toBeInTheDocument();
+  });
+
   it("renders the service name, description and regular price", () => {
     render(<ServiceCard {...baseProps} />);
     expect(screen.getByRole("heading", { name: "Landing page" })).toBeInTheDocument();

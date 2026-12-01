@@ -920,8 +920,8 @@
   },
   "crmPage": {
     "label": "Saját fejlesztésű CRM",
-    "title": "Ügyfélkezelő rendszer, ami össze van kötve a weboldaladdal",
-    "intro": "A weboldal ajánlatkérései nem vesznek el az e-mailek között: automatikusan bekerülnek a CRM-be ügyfélként és ajánlatként. Az ügyfeleid, ajánlataid, szerződéseid és havi díjaid egy helyen vannak, telefonról is.",
+    "title": "CRM rendszer kisvállalkozásoknak, a weboldaladdal összekötve",
+    "intro": "Saját fejlesztésű ügyfélkezelő program: a weboldal ajánlatkérései nem vesznek el az e-mailek között, hanem automatikusan bekerülnek a CRM-be ügyfélként és ajánlatként. Az ügyfeleid, ajánlataid, szerződéseid és havi díjaid egy helyen vannak, telefonról is.",
     "introStrong": "Saját fejlesztés, ezért a vállalkozásodra szabom – nem egy drága, bonyolult, idegen nyelvű előfizetés.",
     "cta": "Bemutatót kérek",
     "why": {

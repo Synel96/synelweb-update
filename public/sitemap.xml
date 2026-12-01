@@ -85,6 +85,27 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://synelweb.hu/hu/google-ads-kezeles" />
   </url>
   <url>
+    <loc>https://synelweb.hu/hu/crm-rendszer</loc>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://synelweb.hu/hu/crm-rendszer" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://synelweb.hu/en/crm-system" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://synelweb.hu/de/crm-system" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://synelweb.hu/hu/crm-rendszer" />
+  </url>
+  <url>
+    <loc>https://synelweb.hu/en/crm-system</loc>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://synelweb.hu/hu/crm-rendszer" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://synelweb.hu/en/crm-system" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://synelweb.hu/de/crm-system" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://synelweb.hu/hu/crm-rendszer" />
+  </url>
+  <url>
+    <loc>https://synelweb.hu/de/crm-system</loc>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://synelweb.hu/hu/crm-rendszer" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://synelweb.hu/en/crm-system" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://synelweb.hu/de/crm-system" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://synelweb.hu/hu/crm-rendszer" />
+  </url>
+  <url>
     <loc>https://synelweb.hu/hu/weboldal-ellenorzes</loc>
     <xhtml:link rel="alternate" hreflang="hu" href="https://synelweb.hu/hu/weboldal-ellenorzes" />
     <xhtml:link rel="alternate" hreflang="en" href="https://synelweb.hu/en/website-check" />

@@ -266,6 +266,18 @@
     "siteCheckLink": {
       "text": "Du weißt nicht, wo deine Seite gerade steht?",
       "cta": "Kostenlos mit dem Website-Check testen"
+    },
+    "crmBlock": {
+      "label": "Eigenentwicklung",
+      "title": "CRM- und Content-Management-System für Ihre Website",
+      "text": "Kunden, Angebote, Verträge und Monatsgebühren an einem Ort – und dort pflegen Sie auch die Inhalte Ihrer Website. Anfragen über die Website kommen automatisch an, auch am Handy als App. Monatsgebühr, ohne Mindestlaufzeit.",
+      "chips": [
+        "Anfragen automatisch im CRM",
+        "Website-Inhalte an einem Ort",
+        "Angebote und Verträge als PDF",
+        "Monatsgebühren und Zahlungen",
+        "Auf dem Handy installierbar"
+      ]
     }
   },
   "projectsPage": {
@@ -905,6 +917,120 @@
       "description": "Einrichtung des Werbekontos, Kampagnenaufbau, Conversion-Tracking und laufende Optimierung mit monatlichem Bericht.",
       "price": "Individueller Preis"
     }
+  },
+  "crmPage": {
+    "label": "Eigenentwicklung, mit Ihrer Website verbunden",
+    "title": "CRM- und Content-Management-System für kleine und mittlere Unternehmen",
+    "intro": "Ein selbst entwickeltes CRM: Anfragen über Ihre Website gehen nicht mehr im Postfach verloren, sondern landen automatisch als Kunde und Angebot im CRM. Kunden, Angebote, Verträge und Monatsgebühren an einem Ort – auch auf dem Handy.",
+    "introStrong": "Eine Eigenentwicklung, die ich an Ihr Unternehmen anpasse – kein teures, kompliziertes Abo.",
+    "cta": "Vorführung anfragen",
+    "why": {
+      "label": "Warum es hilft",
+      "title": "Weniger Verwaltung, kein Kunde geht verloren",
+      "items": {
+        "leads": {
+          "title": "Anfragen kommen von selbst an",
+          "text": "Aus dem Anfrageformular Ihrer Website werden Kunde und Angebot im CRM – nichts muss abgetippt werden."
+        },
+        "onePlace": {
+          "title": "Alles an einem Ort",
+          "text": "Kontakte, Firmen, Angebote, Aufgaben, Verträge und Dokumente – keine Tabellen, Notizbücher und E-Mail-Ordner mehr."
+        },
+        "mobile": {
+          "title": "Auf dem Handy, als App",
+          "text": "Auf Handy und Computer installierbar, mit eigenem Symbol, ohne Browser. Sicher, mit Anmeldung."
+        }
+      }
+    },
+    "features": {
+      "label": "Funktionen",
+      "title": "Was das CRM kann",
+      "items": {
+        "contacts": {
+          "title": "Kontakte und Firmen",
+          "text": "Kunden, Ansprechpartner, Schlagwörter und Notizen; bei jedem Kunden sehen Sie Angebote, Verträge und Dokumente."
+        },
+        "deals": {
+          "title": "Angebote und Vertrieb",
+          "text": "Angebote nach Phasen, erwarteter und gewonnener Umsatz auf einen Blick; neue Kunden direkt im Angebotsformular."
+        },
+        "documents": {
+          "title": "Angebote und Verträge als PDF",
+          "text": "Aus eigenen Vorlagen mit eigenem Briefkopf: Kundendaten werden automatisch eingesetzt, der Text ist pro Kunde anpassbar."
+        },
+        "contracts": {
+          "title": "Verträge und Monatsgebühren",
+          "text": "Welche Leistung für wen läuft, wie hoch die Monatsgebühr ist und wer schon bezahlt hat – abgehakt, mit Rechnung."
+        },
+        "tasks": {
+          "title": "Aufgaben und Erinnerungen",
+          "text": "Rückrufe, Angebote versenden, Verträge verlängern – mit Fristen, überfällige hervorgehoben."
+        },
+        "charts": {
+          "title": "Überblick und Diagramme",
+          "text": "Einnahmen und Ausgaben pro Monat, offene Angebote, eingegangene und offene Beträge auf einem Bildschirm."
+        }
+      }
+    },
+    "website": {
+      "label": "Zusammen mit der Website",
+      "title": "Website-Inhalte direkt im CRM pflegen",
+      "text": "Wenn ich auch Ihre Website erstelle, sind beide verbunden: Was Sie im CRM anlegen oder ändern, erscheint wenige Minuten später auf der Website.",
+      "points": [
+        "Leistungen, Preise, Referenzen und Bewertungen bearbeiten",
+        "Blogbeiträge und News, auch mehrsprachig",
+        "Für Makler: aktiv gesetzte Immobilien erscheinen automatisch auf der Website"
+      ]
+    },
+    "industries": {
+      "label": "Auf Ihre Branche zugeschnitten",
+      "title": "In der Sprache Ihres Unternehmens",
+      "items": {
+        "agency": {
+          "title": "Dienstleister, Agenturen",
+          "text": "Angebote, Projekte, Monatsverträge und Ausgaben."
+        },
+        "realEstate": {
+          "title": "Immobilienmakler",
+          "text": "Immobilien mit Fotos, Suchaufträge und automatischer Abgleich passender Objekte."
+        },
+        "hospitality": {
+          "title": "Gastronomie",
+          "text": "Speisekarte, Saisonangebote, Veranstaltungen und Gäste."
+        }
+      }
+    },
+    "pricing": {
+      "label": "Preise",
+      "title": "Monatsgebühr, ohne Mindestlaufzeit",
+      "text": "Betrieb, Backups, Updates und neue Funktionen sind in der Monatsgebühr enthalten. Jederzeit kündbar; bei Kündigung erhalten Sie Ihre Daten als Export. Der genaue Preis hängt von Ihrem Bedarf ab – fragen Sie eine kurze, unverbindliche Vorführung an."
+    },
+    "faq": {
+      "title": "Häufige Fragen",
+      "items": [
+        {
+          "q": "Muss ich etwas installieren?",
+          "a": "Nein. Das CRM läuft im Browser, unter eigener Adresse mit Anmeldung; auf Wunsch installieren Sie es als App auf Handy und Computer."
+        },
+        {
+          "q": "Wem gehören die Daten?",
+          "a": "Ihnen. Sie liegen in einer sicheren, gesicherten Datenbank mit Auftragsverarbeitungsvertrag; bei Kündigung erhalten Sie alles als Export."
+        },
+        {
+          "q": "Geht es auch ohne Website?",
+          "a": "Ja, es funktioniert auch eigenständig. Mit der Website verbunden kann es am meisten: Anfragen kommen automatisch, Inhalte pflegen Sie direkt dort."
+        },
+        {
+          "q": "Wie lange dauert die Einführung?",
+          "a": "Meist wenige Tage: Ich richte es für Ihr Unternehmen ein, übernehme Ihre bestehenden Kundendaten (z. B. aus Excel) und gebe eine kurze Einschulung."
+        }
+      ]
+    },
+    "final": {
+      "title": "Schauen wir gemeinsam, wofür Sie es nutzen würden",
+      "text": "In einem 15-minütigen, unverbindlichen Gespräch zeige ich Ihnen das CRM, zugeschnitten auf Ihr Unternehmen."
+    },
+    "hubLink": "CRM und CMS im Detail"
   },
   "siteCheck": {
     "label": "Kostenloser Website-Check",

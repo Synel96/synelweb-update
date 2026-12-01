@@ -265,6 +265,18 @@
     "siteCheckLink": {
       "text": "Not sure where your site stands?",
       "cta": "Test it for free with the website check"
+    },
+    "crmBlock": {
+      "label": "Built in-house",
+      "title": "A CRM and content management system for your website",
+      "text": "Your clients, quotes, contracts and monthly fees in one place – and you edit your website content there too. Quote requests from your website arrive automatically, on your phone too, as an app. Monthly fee, no lock-in.",
+      "chips": [
+        "Quote requests arrive automatically",
+        "Website content in one place",
+        "Quotes and contracts as PDF",
+        "Monthly fees and payments",
+        "Installable on your phone"
+      ]
     }
   },
   "projectsPage": {
@@ -904,6 +916,120 @@
       "description": "Ad account setup, campaign build, conversion tracking and ongoing optimization, with a monthly report.",
       "price": "Custom price"
     }
+  },
+  "crmPage": {
+    "label": "Built in-house, connected to your website",
+    "title": "CRM and content management system for small and medium-sized businesses",
+    "intro": "A custom-built CRM: quote requests from your website don't get lost in your inbox – they go straight into the CRM as a client and a deal. Your clients, quotes, contracts and monthly fees are in one place, on your phone too.",
+    "introStrong": "Built in-house, so I tailor it to your business – not an expensive, complicated subscription.",
+    "cta": "Request a demo",
+    "why": {
+      "label": "Why it helps",
+      "title": "Less admin, no client slips through",
+      "items": {
+        "leads": {
+          "title": "Quote requests arrive by themselves",
+          "text": "The quote form on your website becomes a client and a deal in the CRM – nothing to copy by hand."
+        },
+        "onePlace": {
+          "title": "Everything in one place",
+          "text": "Contacts, companies, deals, tasks, contracts and documents – no more spreadsheets, notebooks and email folders."
+        },
+        "mobile": {
+          "title": "On your phone, as an app",
+          "text": "Installable on phones and computers, with its own icon, opening without the browser. Secure, with a login."
+        }
+      }
+    },
+    "features": {
+      "label": "Features",
+      "title": "What the CRM does",
+      "items": {
+        "contacts": {
+          "title": "Contacts and companies",
+          "text": "Clients, contacts, tags and notes; for each client you see their deals, contracts and documents."
+        },
+        "deals": {
+          "title": "Deals and sales",
+          "text": "Deals by stage, expected and won revenue at a glance; add a new client right from the deal form."
+        },
+        "documents": {
+          "title": "Quotes and contracts as PDF",
+          "text": "From your own templates with your own letterhead: client details fill in automatically, the text is editable per client."
+        },
+        "contracts": {
+          "title": "Contracts and monthly fees",
+          "text": "Which service runs for whom, the monthly fee, and who has paid – ticked off, with the invoice attached."
+        },
+        "tasks": {
+          "title": "Tasks and reminders",
+          "text": "Call-backs, sending quotes, renewing contracts – with deadlines, overdue ones highlighted."
+        },
+        "charts": {
+          "title": "Overview and charts",
+          "text": "Monthly income and expenses, open deals, received and outstanding amounts on one screen."
+        }
+      }
+    },
+    "website": {
+      "label": "Together with your website",
+      "title": "Manage your website content from the CRM",
+      "text": "If I build your website too, the two are connected: whatever you add or change in the CRM appears on the website a few minutes later.",
+      "points": [
+        "Edit services, prices, references and reviews",
+        "Blog posts and news, in several languages",
+        "For estate agents: listings set to active appear on the website automatically"
+      ]
+    },
+    "industries": {
+      "label": "Tailored to your industry",
+      "title": "Speaking your business language",
+      "items": {
+        "agency": {
+          "title": "Service providers, agencies",
+          "text": "Quotes, projects, monthly contracts and expenses."
+        },
+        "realEstate": {
+          "title": "Estate agents",
+          "text": "Listings with photos, buyer searches and automatic matching of suitable properties."
+        },
+        "hospitality": {
+          "title": "Hospitality",
+          "text": "Menu, seasonal offers, events and guests."
+        }
+      }
+    },
+    "pricing": {
+      "label": "Pricing",
+      "title": "Monthly fee, no lock-in",
+      "text": "Hosting, backups, updates and new features are included in the monthly fee. Cancel any time; I hand over your data as an export. The exact price depends on what you need – ask for a short, no-obligation demo."
+    },
+    "faq": {
+      "title": "Frequently asked questions",
+      "items": [
+        {
+          "q": "Do I need to install anything?",
+          "a": "No. The CRM runs in the browser, on its own address with a login; if you like, you can install it as an app on your phone and computer."
+        },
+        {
+          "q": "Who owns the data?",
+          "a": "You do. It is stored in a secure, backed-up database under a data processing agreement; if you cancel, I hand everything over as an export."
+        },
+        {
+          "q": "Can I use it without a website?",
+          "a": "Yes, it works on its own. Connected to your website it does the most: quote requests arrive automatically and you edit your content there."
+        },
+        {
+          "q": "How long does setup take?",
+          "a": "Usually a few days: I set it up for your business, import your existing client data (e.g. from Excel) and give you a short training."
+        }
+      ]
+    },
+    "final": {
+      "title": "Let's see what you would use it for",
+      "text": "In a 15-minute, no-obligation call I show you the CRM tailored to your business."
+    },
+    "hubLink": "The CRM and CMS in detail"
   },
   "siteCheck": {
     "label": "Free website check",

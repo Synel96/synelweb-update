@@ -285,6 +285,16 @@
       "permanent": true
     },
     {
+      "source": "/crm",
+      "destination": "/hu/crm-rendszer",
+      "permanent": true
+    },
+    {
+      "source": "/crm/",
+      "destination": "/hu/crm-rendszer",
+      "permanent": true
+    },
+    {
       "source": "/site-check",
       "destination": "/hu/weboldal-ellenorzes",
       "permanent": true

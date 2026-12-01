@@ -51,6 +51,7 @@ describe("visibleSubLinks", () => {
       expect(visibleSubLinks(services, lang).map((link) => link.href)).toEqual([
         "/services",
         "/google-ads",
+        "/crm",
       ]);
     }
   });
@@ -58,12 +59,12 @@ describe("visibleSubLinks", () => {
   it("lists each language's regional page for the footer", () => {
     expect(
       visibleSubLinks(services, "hu", { includeFooterOnly: true }).map((link) => link.href)
-    ).toEqual(["/services", "/google-ads", "/sopron"]);
+    ).toEqual(["/services", "/google-ads", "/crm", "/sopron"]);
     expect(
       visibleSubLinks(services, "de", { includeFooterOnly: true }).map((link) => link.href)
-    ).toEqual(["/services", "/google-ads", "/austria"]);
+    ).toEqual(["/services", "/google-ads", "/crm", "/austria"]);
     expect(
       visibleSubLinks(services, "en", { includeFooterOnly: true }).map((link) => link.href)
-    ).toEqual(["/services", "/google-ads"]);
+    ).toEqual(["/services", "/google-ads", "/crm"]);
   });
 });

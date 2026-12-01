@@ -100,7 +100,9 @@ export default function Page() {
         <p className="fancy-eyebrow text-xs font-semibold tracking-[0.2em] text-(--accent) uppercase">
           {t("crmPage.label")}
         </p>
-        <h1 className="mx-auto mt-4 max-w-3xl text-4xl font-semibold tracking-tight text-balance text-white sm:text-5xl">
+        {/* Mobilon a képernyő szélességéhez igazodik (nagyított betűméretnél is kifér a hosszú
+            „középvállalkozásoknak”), végső esetben elválasztással törik. */}
+        <h1 className="mx-auto mt-4 max-w-3xl text-[min(2.25rem,7.5vw)] font-semibold tracking-tight text-balance break-words hyphens-auto text-white sm:text-5xl">
           {t("crmPage.title")}
         </h1>
         <p className="mx-auto mt-6 max-w-3xl text-left text-base leading-8 text-white/78 sm:text-center sm:text-lg">

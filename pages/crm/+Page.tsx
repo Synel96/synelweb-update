@@ -87,7 +87,7 @@ export default function Page() {
     url: new URL(localizePath("/crm", lang), SITE_URL).toString(),
     name: t("crmPage.title"),
     description: t("crmPage.intro"),
-    serviceType: "Customer relationship management (CRM) software",
+    serviceType: "CRM and content management system (CMS)",
     // Monthly fee, quoted per business.
     offers: [],
   });

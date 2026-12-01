@@ -71,9 +71,9 @@ export const PAGE_SEO: Record<SupportedLang, Record<KnownLogicalPath, SeoEntry>>
         "Google Search ads set up and managed by a Google Ads Search certified developer: keyword research, conversion tracking, monthly reports and transparent pricing.",
     },
     "/crm": {
-      title: "CRM Software for Small Businesses – Custom-Built | SynelWeb",
+      title: "CRM & CMS for Small Businesses – Custom-Built | SynelWeb",
       description:
-        "CRM software for small businesses, connected to your website: quote requests arrive automatically; clients, quotes and contracts in one place. No lock-in.",
+        "CRM and content management system for small businesses: clients, quotes, contracts and your website content in one place. Custom-built, no lock-in.",
     },
     "/site-check": {
       title: "Free Website Test: Lighthouse, SEO, GDPR | SynelWeb",
@@ -128,9 +128,9 @@ export const PAGE_SEO: Record<SupportedLang, Record<KnownLogicalPath, SeoEntry>>
         "Google keresőhirdetés beállítása és kezelése Google Ads Search tanúsítvánnyal: kulcsszókutatás, konverziómérés és havi riport – Sopronból, országosan.",
     },
     "/crm": {
-      title: "CRM rendszer kisvállalkozásoknak | SynelWeb",
+      title: "CRM és tartalomkezelő kisvállalkozásoknak | SynelWeb",
       description:
-        "CRM rendszer, ügyfélkezelő program kisvállalkozásoknak a weboldaladhoz kötve: ajánlatkérések, szerződések, havi díjak egy helyen. Sopronból, hűségidő nélkül.",
+        "CRM rendszer és tartalomkezelő kisvállalkozásoknak: ügyfelek, ajánlatok, szerződések és a weboldal tartalma egy helyen. Sopronból, hűségidő nélkül.",
     },
     "/site-check": {
       title: "Ingyenes weboldal teszt: Lighthouse, SEO, GDPR | SynelWeb",
@@ -185,9 +185,9 @@ export const PAGE_SEO: Record<SupportedLang, Record<KnownLogicalPath, SeoEntry>>
         "Google-Suchanzeigen einrichten und betreuen lassen, mit Google-Ads-Search-Zertifizierung: Keyword-Recherche, Conversion-Tracking, monatliche Berichte.",
     },
     "/crm": {
-      title: "CRM-Software für kleine Unternehmen | SynelWeb",
+      title: "CRM & CMS für kleine Unternehmen | SynelWeb",
       description:
-        "CRM-Software für kleine Unternehmen, mit Ihrer Website verbunden: Anfragen kommen automatisch an; Kunden, Angebote und Verträge an einem Ort.",
+        "CRM- und Content-Management-System für kleine Unternehmen: Kunden, Angebote, Verträge und Website-Inhalte an einem Ort. Eigenentwicklung.",
     },
     "/site-check": {
       title: "Kostenloser Website-Test: Lighthouse, SEO, DSGVO | SynelWeb",

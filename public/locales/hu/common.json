@@ -270,10 +270,11 @@
     },
     "crmBlock": {
       "label": "Saját fejlesztés",
-      "title": "Ügyfélkezelő (CRM) rendszer a weboldaladhoz",
-      "text": "A weboldal ajánlatkérései automatikusan bekerülnek, az ügyfeleid, ajánlataid, szerződéseid és havi díjaid egy helyen vannak – telefonról is, alkalmazásként. Havidíjas, hűségidő nélkül.",
+      "title": "CRM és tartalomkezelő rendszer a weboldaladhoz",
+      "text": "Ügyfeleid, ajánlataid, szerződéseid és havi díjaid egy helyen, és ugyanitt szerkeszted a weboldalad tartalmát is. A weboldal ajánlatkérései automatikusan bekerülnek – telefonról is, alkalmazásként. Havidíjas, hűségidő nélkül.",
       "chips": [
         "Ajánlatkérések automatikusan",
+        "Weboldal tartalma egy helyen",
         "Árajánlat és szerződés PDF-ben",
         "Havi díjak és fizetések",
         "Telefonra telepíthető"
@@ -919,8 +920,8 @@
     }
   },
   "crmPage": {
-    "label": "Saját fejlesztésű CRM",
-    "title": "CRM rendszer kisvállalkozásoknak, a weboldaladdal összekötve",
+    "label": "Saját fejlesztés, a weboldaladdal összekötve",
+    "title": "CRM rendszer és tartalomkezelő kisvállalkozásoknak",
     "intro": "Saját fejlesztésű ügyfélkezelő program: a weboldal ajánlatkérései nem vesznek el az e-mailek között, hanem automatikusan bekerülnek a CRM-be ügyfélként és ajánlatként. Az ügyfeleid, ajánlataid, szerződéseid és havi díjaid egy helyen vannak, telefonról is.",
     "introStrong": "Saját fejlesztés, ezért a vállalkozásodra szabom – nem egy drága, bonyolult, idegen nyelvű előfizetés.",
     "cta": "Bemutatót kérek",
@@ -1030,7 +1031,7 @@
       "title": "Nézzük meg együtt, mire használnád",
       "text": "Egy 15 perces, kötelezettség nélküli beszélgetésen megmutatom a CRM-et a te vállalkozásodra szabva – Sopronban személyesen is."
     },
-    "hubLink": "Saját fejlesztésű CRM részletesen"
+    "hubLink": "CRM és tartalomkezelő részletesen"
   },
   "siteCheck": {
     "label": "Ingyenes weboldal-ellenőrzés",

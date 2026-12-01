@@ -46,9 +46,9 @@ export const NAV_LINKS: readonly NavLink[] = [
       {
         href: "/crm",
         label: {
-          hu: "Saját fejlesztésű CRM",
-          en: "Custom CRM",
-          de: "Eigenes CRM",
+          hu: "CRM és tartalomkezelő",
+          en: "CRM & CMS",
+          de: "CRM & CMS",
         },
       },
       // Regional landing pages are for search visitors, not for browsing.

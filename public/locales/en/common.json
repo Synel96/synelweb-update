@@ -268,10 +268,11 @@
     },
     "crmBlock": {
       "label": "Built in-house",
-      "title": "A CRM for your website",
-      "text": "Quote requests from your website arrive automatically; your clients, quotes, contracts and monthly fees are in one place – on your phone too, as an app. Monthly fee, no lock-in.",
+      "title": "A CRM and content management system for your website",
+      "text": "Your clients, quotes, contracts and monthly fees in one place – and you edit your website content there too. Quote requests from your website arrive automatically, on your phone too, as an app. Monthly fee, no lock-in.",
       "chips": [
         "Quote requests arrive automatically",
+        "Website content in one place",
         "Quotes and contracts as PDF",
         "Monthly fees and payments",
         "Installable on your phone"
@@ -917,8 +918,8 @@
     }
   },
   "crmPage": {
-    "label": "Custom-built CRM",
-    "title": "CRM software for small businesses, connected to your website",
+    "label": "Built in-house, connected to your website",
+    "title": "CRM and content management system for small businesses",
     "intro": "A custom-built CRM: quote requests from your website don't get lost in your inbox – they go straight into the CRM as a client and a deal. Your clients, quotes, contracts and monthly fees are in one place, on your phone too.",
     "introStrong": "Built in-house, so I tailor it to your business – not an expensive, complicated subscription.",
     "cta": "Request a demo",
@@ -1028,7 +1029,7 @@
       "title": "Let's see what you would use it for",
       "text": "In a 15-minute, no-obligation call I show you the CRM tailored to your business."
     },
-    "hubLink": "The custom CRM in detail"
+    "hubLink": "The CRM and CMS in detail"
   },
   "siteCheck": {
     "label": "Free website check",

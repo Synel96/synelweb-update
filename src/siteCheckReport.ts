@@ -267,6 +267,7 @@ export async function downloadSiteCheckReport(
     },
     { group: "tech" as const, items: result.tech ?? [], title: "siteCheck.audit.techTitle" },
   ].filter((section) => section.items.length > 0);
+  const a11yIssues = result.accessibilityIssues ?? [];
   const drawFooter = () => {
     const top = 297 - 34;
     doc.setFillColor(COLORS.surface[0], COLORS.surface[1], COLORS.surface[2]);
@@ -283,7 +284,7 @@ export async function downloadSiteCheckReport(
     });
     y = saved;
   };
-  if (auditSections.length > 0) {
+  if (auditSections.length > 0 || a11yIssues.length > 0) {
     drawFooter();
     doc.addPage();
     y = 12;
@@ -377,6 +378,46 @@ export async function downloadSiteCheckReport(
             maxWidth: contentWidth - 22,
           });
           y += helpLines * 3.6;
+        }
+        y += 2.6;
+      }
+    }
+    // The failed accessibility checks (axe-core, via Lighthouse).
+    if (a11yIssues.length > 0) {
+      if (y > 297 - 70) {
+        drawFooter();
+        doc.addPage();
+        y = 18;
+      }
+      sectionTitle(t("siteCheck.a11y.title"));
+      const hintLines = text(t("siteCheck.a11y.hint"), margin, 8, {
+        color: COLORS.muted,
+        maxWidth: contentWidth,
+      });
+      y += hintLines * 3.8 + 2;
+      for (const issue of a11yIssues) {
+        if (y > 297 - 50) {
+          drawFooter();
+          doc.addPage();
+          y = 18;
+        }
+        if (issue.count > 0) {
+          text(t("siteCheck.a11y.count", { count: issue.count }), margin, 8.5, {
+            bold: true,
+            color: statusColor.fail,
+          });
+        }
+        const titleLines = text(issue.title, margin + 22, 9.5, {
+          bold: true,
+          maxWidth: contentWidth - 22,
+        });
+        y += titleLines * 4.6;
+        if (issue.examples.length > 0) {
+          const exampleLines = text(issue.examples.join("  ·  "), margin + 22, 7.5, {
+            color: [120, 126, 140],
+            maxWidth: contentWidth - 22,
+          });
+          y += exampleLines * 3.6;
         }
         y += 2.6;
       }

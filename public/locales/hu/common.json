@@ -77,8 +77,8 @@
     },
     "services": {
       "label": "Szolgáltatások",
-      "title": "Találjuk meg együtt, mire van most a legnagyobb szükséged.",
-      "text": "Személyre szabott szolgáltatásokat kapsz, hogy pontosan azt fejlesszük, ami a vállalkozásod növekedését segíti.",
+      "title": "Weboldal, ami ügyfeleket hoz – egy kézből, Sopronból",
+      "text": "Bemutatkozó oldaltól a webshopig: megtervezem, megírom, keresőbarátra szövegezem, és az átadás után is én üzemeltetem. Előre rögzített ár, személyes egyeztetés, hűségidő nélküli karbantartás.",
       "badges": {
         "landing": "Landing oldal",
         "business": "Üzleti oldal",
@@ -87,7 +87,7 @@
         "readyMade": "Kész weblapok",
         "comingSoon": "Hamarosan"
       },
-      "cta": "Szolgáltatások böngészése →"
+      "cta": "Szolgáltatások és árak →"
     },
     "about": {
       "label": "Rólam",
@@ -194,8 +194,8 @@
     "cardCta": "Kérj ajánlatot",
     "cardCtaAria": "Ajánlatkérés indítása",
     "seoNote": {
-      "label": "Ez az, amiért nálam nem kell külön fizetned",
-      "text": "Nem árulok felesleges extrákat – olyan weboldalt építek, ami a legegyszerűbb csomagban is megállja a helyét. Ezért már az alapárban benne van a Google Trends-re épülő SEO szövegezés is, hogy az oldalad ne csak szépen nézzen ki, hanem meg is találjanak rajta. Dizájnban, sebességben, reszponzivitásban és SEO-ban egyaránt a saját kategóriája legjobbját kapod."
+      "label": "Az alapárban benne van",
+      "text": "A keresőoptimalizálásért nálam nem fizetsz külön: minden oldal szövegét Google Trends-alapú kulcsszókutatásra építem, hogy rád találjanak, amikor a szolgáltatásodat keresik. A gyors betöltés és a mobilbarát felépítés sem extra, hanem alap – a legegyszerűbb csomagban is."
     },
     "badges": {
       "googleBusiness": "Google cégprofil kezelés",
@@ -204,20 +204,20 @@
     },
     "maintenance": {
       "label": "Üzemeltetés",
-      "title": "Havi üzemeltetési és karbantartási díj",
-      "text": "Az átadás után is én üzemeltetem és tartom karban az oldaladat – ez minden projekt része, mert a modern technikai háttér (szerverek, adatbázis, biztonsági frissítések) folyamatos felügyeletet igényel. A havi díj az igényeidhez igazodik, és jellemzően az alábbiakat foglalja magába:",
+      "title": "Üzemeltetés és karbantartás havidíjjal",
+      "text": "Az átadás után sem maradsz egyedül: én üzemeltetem az oldaladat, figyelem, frissítem és mentem. Ha valamin változtatni kell, elég egy e-mail vagy egy telefon. A havi díj az oldal méretéhez igazodik, és jellemzően ezt tartalmazza:",
       "items": {
         "hosting": "Tárhely és domain",
         "email": "Üzleti levelezőrendszer (igény esetén)",
-        "googleBusiness": "Google Business fiók beállítása",
-        "content": "Havi pár soros tartalommódosítás",
-        "vercel": "Vercel frontend host",
-        "flyio": "Fly.io backend host",
-        "neon": "Neon PostgreSQL adatbázis",
-        "cloudinary": "Cloudinary képkezelés"
+        "googleBusiness": "Google Cégprofil beállítása",
+        "content": "Havi kisebb szöveges módosítások",
+        "vercel": "Gyors tárhely, HTTPS-tanúsítvány",
+        "flyio": "Szerver felügyelete, hibaelhárítás",
+        "neon": "Adatbázis rendszeres mentéssel",
+        "cloudinary": "Képek tárolása és gyorsítása"
       },
       "priceLabel": "Már {{price}}-tól / hó",
-      "cta": "Kérdésed van az üzemeltetésről? Írj nekem →"
+      "cta": "Kérdésed van? Hívj vagy írj →"
     },
     "projectsLink": {
       "text": "Kíváncsi vagy, hogyan néz ki mindez élesben?",
@@ -231,17 +231,17 @@
       "website": {
         "label": "Weboldal-fejlesztés",
         "title": "Weboldalak és webshopok",
-        "text": "Egyszeri díjas fejlesztés az első egyeztetéstől az élesítésig, utána havi üzemeltetéssel és karbantartással."
+        "text": "Előre rögzített, egyszeri ár az első egyeztetéstől az élesítésig. Utána havi díjért üzemeltetem és karbantartom, hűségidő nélkül."
       },
       "marketing": {
         "label": "Láthatóság és marketing",
         "title": "Hogy meg is találjanak",
-        "text": "Havi díjas szolgáltatások: beállítás, folyamatos kezelés és rendszeres elemzés. A hirdetési keretet közvetlenül a Google-nek fizeted."
+        "text": "Havi díjas kezelés: beállítás, folyamatos optimalizálás és havi rövid riport. A hirdetési keretet közvetlenül a Google-nek fizeted."
       },
       "operations": {
         "label": "Üzemeltetés és kiegészítők",
         "title": "Ami az indulás után kell",
-        "text": "Tárhely, karbantartás és kiegészítők, hogy az oldalad hosszú távon is rendben működjön."
+        "text": "Tárhely, karbantartás és kiegészítők, hogy az indulás után se kelljen semmivel foglalkoznod."
       }
     },
     "certifiedWith": "Tanúsítvánnyal igazolva:",
@@ -1421,6 +1421,14 @@
           "a": "Igen, ingyenes és regisztráció nélkül használható. Csak a megadott címet és a pontszámokat tároljuk, személyes adatot nem. Az eredményt PDF-ben letöltheted, vagy csatolhatod egy ajánlatkéréshez."
         }
       ]
+    },
+    "a11y": {
+      "title": "Akadálymentességi hibák",
+      "hint": "A Lighthouse akadálymentességi ellenőrzése (axe-core) ezeket a problémákat találta: így nehezebb használni az oldalt például képernyőolvasóval, billentyűzettel vagy gyengénlátóként. Az automatikus ellenőrzés nem talál meg mindent.",
+      "count_one": "{{count}} elem",
+      "count_other": "{{count}} elem",
+      "examples": "Érintett elemek",
+      "none": "Az automatikus ellenőrzés nem talált akadálymentességi hibát."
     }
   },
   "pageH1": {

@@ -36,11 +36,23 @@ export type SiteCheckResult = {
     privacy?: AuditItem[];
   } | null;
   tech?: AuditItem[];
+  // The failed accessibility checks (Lighthouse runs axe-core for these),
+  // heaviest first. Missing from checks made before this existed.
+  accessibilityIssues?: AccessibilityIssue[];
   // What the device shows while the page loads (Lighthouse), as data URIs.
   screenshots?: { final: string | null; filmstrip: Array<{ timing: number; data: string }> };
 };
 
 export type AuditStatus = "pass" | "warn" | "fail" | "info";
+
+export type AccessibilityIssue = {
+  id: string;
+  title: string;
+  description: string;
+  // How many elements fail the check, and a few of them.
+  count: number;
+  examples: string[];
+};
 
 // How the site was probably built (a guess from its source code).
 export type SitePlatform = {

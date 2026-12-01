@@ -1419,6 +1419,14 @@
           "a": "Yes, it's free and needs no sign-up. We only store the address and the scores, no personal data. You can download the result as a PDF or attach it to a quote request."
         }
       ]
+    },
+    "a11y": {
+      "title": "Accessibility issues",
+      "hint": "Lighthouse's accessibility check (axe-core) found these problems: they make the site harder to use with a screen reader, a keyboard or low vision. Automated checks don't catch everything.",
+      "count_one": "{{count}} element",
+      "count_other": "{{count}} elements",
+      "examples": "Affected elements",
+      "none": "The automated check found no accessibility issues."
     }
   },
   "pageH1": {

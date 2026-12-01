@@ -493,6 +493,53 @@ export default function Page() {
               </div>
             </div>
 
+            {result.accessibilityIssues ? (
+              <div className="mt-8 border-t border-white/10 pt-6">
+                <div className="flex items-center gap-3">
+                  <SectionIcon Icon={AccessibilityIcon} />
+                  <h3 className="text-lg font-semibold text-white">{t("siteCheck.a11y.title")}</h3>
+                </div>
+                <p className="mt-2 text-xs text-white/55">{t("siteCheck.a11y.hint")}</p>
+                {result.accessibilityIssues.length > 0 ? (
+                  <ul className="mt-3 grid gap-2 lg:grid-cols-2">
+                    {result.accessibilityIssues.map((issue) => (
+                      <li
+                        key={issue.id}
+                        className="rounded-xl border border-white/10 bg-white/4 px-4 py-3 text-sm"
+                      >
+                        <div className="flex items-start justify-between gap-3">
+                          <p className="font-medium text-white">{issue.title}</p>
+                          {issue.count > 0 ? (
+                            <span className="shrink-0 rounded-full border border-rose-300/30 bg-rose-400/10 px-2 py-0.5 text-xs font-semibold whitespace-nowrap text-rose-200">
+                              {t("siteCheck.a11y.count", { count: issue.count })}
+                            </span>
+                          ) : null}
+                        </div>
+                        {issue.description ? (
+                          <p className="mt-1.5 text-xs leading-5 text-white/60">
+                            {issue.description}
+                          </p>
+                        ) : null}
+                        {issue.examples.length > 0 ? (
+                          <ul className="mt-2 space-y-1" aria-label={t("siteCheck.a11y.examples")}>
+                            {issue.examples.map((example, index) => (
+                              <li key={index}>
+                                <code className="block truncate rounded-md bg-black/30 px-2 py-1 font-mono text-[11px] text-white/75">
+                                  {example}
+                                </code>
+                              </li>
+                            ))}
+                          </ul>
+                        ) : null}
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="mt-3 text-sm text-white/65">{t("siteCheck.a11y.none")}</p>
+                )}
+              </div>
+            ) : null}
+
             {result.screenshots ? (
               <SiteCheckScreens
                 screenshots={result.screenshots}

@@ -1420,6 +1420,14 @@
           "a": "Ja, kostenlos und ohne Anmeldung. Wir speichern nur die Adresse und die Werte, keine personenbezogenen Daten. Das Ergebnis kannst du als PDF herunterladen oder einer Anfrage beifügen."
         }
       ]
+    },
+    "a11y": {
+      "title": "Barrierefreiheit: gefundene Probleme",
+      "hint": "Die Barrierefreiheitsprüfung von Lighthouse (axe-core) hat diese Probleme gefunden: Sie erschweren die Nutzung etwa mit Screenreader, Tastatur oder bei Sehschwäche. Automatische Prüfungen finden nicht alles.",
+      "count_one": "{{count}} Element",
+      "count_other": "{{count}} Elemente",
+      "examples": "Betroffene Elemente",
+      "none": "Die automatische Prüfung hat keine Barrierefreiheitsprobleme gefunden."
     }
   },
   "pageH1": {

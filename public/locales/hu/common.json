@@ -1421,6 +1421,14 @@
           "a": "Igen, ingyenes és regisztráció nélkül használható. Csak a megadott címet és a pontszámokat tároljuk, személyes adatot nem. Az eredményt PDF-ben letöltheted, vagy csatolhatod egy ajánlatkéréshez."
         }
       ]
+    },
+    "a11y": {
+      "title": "Akadálymentességi hibák",
+      "hint": "A Lighthouse akadálymentességi ellenőrzése (axe-core) ezeket a problémákat találta: így nehezebb használni az oldalt például képernyőolvasóval, billentyűzettel vagy gyengénlátóként. Az automatikus ellenőrzés nem talál meg mindent.",
+      "count_one": "{{count}} elem",
+      "count_other": "{{count}} elem",
+      "examples": "Érintett elemek",
+      "none": "Az automatikus ellenőrzés nem talált akadálymentességi hibát."
     }
   },
   "pageH1": {

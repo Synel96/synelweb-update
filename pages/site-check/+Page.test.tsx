@@ -118,6 +118,36 @@ describe("site check page", () => {
     expect(await screen.findByText("Kevesebb elrendezés-ugrálás (CLS)")).toBeInTheDocument();
   });
 
+  it("lists the accessibility issues with how many elements fail", async () => {
+    runSiteCheck.mockResolvedValue({
+      ...RESULT,
+      accessibilityIssues: [
+        {
+          id: "image-alt",
+          title: "A képeknek nincs alternatív szövege",
+          description: "A képernyőolvasók nem tudják felolvasni.",
+          count: 4,
+          examples: ["img.hero"],
+        },
+      ],
+    });
+    await renderWithI18n(<Page />);
+    checkSite("pelda.hu");
+    expect(await screen.findByText("Akadálymentességi hibák")).toBeInTheDocument();
+    expect(screen.getByText("A képeknek nincs alternatív szövege")).toBeInTheDocument();
+    expect(screen.getByText("4 elem")).toBeInTheDocument();
+    expect(screen.getByText("img.hero")).toBeInTheDocument();
+  });
+
+  it("says so when the accessibility check found nothing", async () => {
+    runSiteCheck.mockResolvedValue({ ...RESULT, accessibilityIssues: [] });
+    await renderWithI18n(<Page />);
+    checkSite("pelda.hu");
+    expect(
+      await screen.findByText("Az automatikus ellenőrzés nem talált akadálymentességi hibát.")
+    ).toBeInTheDocument();
+  });
+
   it("only says 'nice work' when performance is 90+", async () => {
     runSiteCheck.mockResolvedValue({
       ...RESULT,

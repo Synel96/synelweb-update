@@ -76,8 +76,8 @@
     },
     "services": {
       "label": "Leistungen",
-      "title": "Lass uns gemeinsam herausfinden, was du jetzt wirklich brauchst.",
-      "text": "Du bekommst individuelle Leistungen, die genau auf das einzahlen, was dein Unternehmen wirklich weiterbringt.",
+      "title": "Eine Website, die Kunden bringt – alles aus einer Hand",
+      "text": "Von der Visitenkarten-Website bis zum Onlineshop: Ich gestalte und programmiere sie, schreibe suchmaschinenfreundliche Texte und betreue sie auch nach dem Start. Fester Preis vorab, persönlicher Kontakt, Wartung ohne Mindestlaufzeit.",
       "badges": {
         "landing": "Landingpage",
         "business": "Business-Website",
@@ -86,7 +86,7 @@
         "readyMade": "Fertige Websites",
         "comingSoon": "Demnächst"
       },
-      "cta": "Leistungen durchsuchen →"
+      "cta": "Leistungen und Preise →"
     },
     "about": {
       "label": "Über mich",
@@ -193,8 +193,8 @@
     "cardCta": "Angebot anfordern",
     "cardCtaAria": "Angebotsanfrage starten",
     "seoNote": {
-      "label": "Dafür zahlst du bei mir nicht extra",
-      "text": "Ich verkaufe keine unnötigen Extras – ich baue Websites, die sich auch im einfachsten Paket bewähren. Deshalb ist SEO-Text auf Basis von Google Trends bereits im Grundpreis enthalten, damit deine Website nicht nur gut aussieht, sondern auch gefunden wird. Im Design, in der Geschwindigkeit, in der Responsivität und im SEO bekommst du jeweils das Beste in ihrer Klasse."
+      "label": "Im Grundpreis enthalten",
+      "text": "Für Suchmaschinenoptimierung zahlst du bei mir nicht extra: Die Texte jeder Seite baue ich auf Keyword-Recherche mit Google Trends auf, damit man dich findet, wenn man nach deiner Leistung sucht. Schnelles Laden und ein mobilfreundlicher Aufbau sind ebenfalls kein Extra – schon im einfachsten Paket."
     },
     "badges": {
       "googleBusiness": "Google-Unternehmensprofil-Pflege",
@@ -203,20 +203,20 @@
     },
     "maintenance": {
       "label": "Betrieb",
-      "title": "Monatliche Betriebs- und Wartungsgebühr",
-      "text": "Auch nach der Übergabe betreibe und warte ich deine Website – das gehört zu jedem Projekt, denn ein modernes technisches Fundament (Server, Datenbank, Sicherheitsupdates) braucht laufende Betreuung. Die monatliche Gebühr richtet sich nach deinen Anforderungen und umfasst in der Regel Folgendes:",
+      "title": "Betrieb und Wartung gegen Monatsgebühr",
+      "text": "Auch nach der Übergabe bist du nicht allein: Ich betreibe, überwache, aktualisiere und sichere deine Website. Wenn etwas geändert werden soll, reicht eine E-Mail oder ein Anruf. Die Monatsgebühr richtet sich nach der Größe der Website und umfasst in der Regel:",
       "items": {
         "hosting": "Hosting & Domain",
         "email": "Geschäftliches E-Mail-System (bei Bedarf)",
         "googleBusiness": "Einrichtung des Google-Unternehmensprofils",
-        "content": "Monatliche kleinere Inhaltsanpassungen",
-        "vercel": "Vercel Frontend-Hosting",
-        "flyio": "Fly.io Backend-Hosting",
-        "neon": "Neon PostgreSQL-Datenbank",
-        "cloudinary": "Cloudinary Bildverwaltung"
+        "content": "Monatlich kleinere Textänderungen",
+        "vercel": "Schnelles Hosting mit HTTPS",
+        "flyio": "Serverüberwachung und Fehlerbehebung",
+        "neon": "Datenbank mit regelmäßigen Backups",
+        "cloudinary": "Bildspeicherung und -optimierung"
       },
       "priceLabel": "Ab {{price}} / Monat",
-      "cta": "Fragen zum Betrieb? Schreib mir →"
+      "cta": "Fragen? Ruf an oder schreib mir →"
     },
     "projectsLink": {
       "text": "Neugierig, wie das in der Praxis aussieht?",
@@ -230,17 +230,17 @@
       "website": {
         "label": "Webentwicklung",
         "title": "Websites und Onlineshops",
-        "text": "Einmalige Gebühr vom ersten Gespräch bis zum Livegang, danach eine monatliche Betriebs- und Wartungsgebühr."
+        "text": "Ein vorab fest vereinbarter, einmaliger Preis vom ersten Gespräch bis zum Livegang. Danach betreibe und warte ich sie gegen eine Monatsgebühr, ohne Mindestlaufzeit."
       },
       "marketing": {
         "label": "Sichtbarkeit und Marketing",
         "title": "Damit man dich auch findet",
-        "text": "Monatliche Leistungen: Einrichtung, laufende Betreuung und regelmäßige Analyse. Das Werbebudget zahlst du direkt an Google."
+        "text": "Monatliche Betreuung: Einrichtung, laufende Optimierung und ein kurzer Monatsbericht. Das Werbebudget zahlst du direkt an Google."
       },
       "operations": {
         "label": "Betrieb und Zusatzleistungen",
         "title": "Was nach dem Start wichtig ist",
-        "text": "Hosting, Wartung und Zusatzleistungen, damit deine Website langfristig zuverlässig läuft."
+        "text": "Hosting, Wartung und Zusatzleistungen, damit du dich nach dem Start um nichts kümmern musst."
       }
     },
     "certifiedWith": "Nachgewiesen durch:",

@@ -76,8 +76,8 @@
     },
     "services": {
       "label": "Services",
-      "title": "Let us find what your business needs most right now.",
-      "text": "You get tailored services focused on what actually moves your business forward, not unnecessary extras.",
+      "title": "A website that brings in clients – all from one person",
+      "text": "From a simple business site to an online shop: I design it, build it, write search-friendly copy and keep running it after launch. A fixed price agreed up front, personal contact and maintenance with no lock-in.",
       "badges": {
         "landing": "Landing page",
         "business": "Business site",
@@ -86,7 +86,7 @@
         "readyMade": "Ready-made sites",
         "comingSoon": "Coming soon"
       },
-      "cta": "Browse services →"
+      "cta": "Services and prices →"
     },
     "about": {
       "label": "About",
@@ -192,8 +192,8 @@
     "cardCta": "Request a quote",
     "cardCtaAria": "Start quote request",
     "seoNote": {
-      "label": "This is what you won't pay extra for with me",
-      "text": "I don't sell unnecessary extras — I build sites that hold their own even in the simplest package. That's why SEO copywriting built on Google Trends is already included in the base price, so your site doesn't just look great, it actually gets found. You get the best in its class across design, speed, responsiveness, and SEO alike."
+      "label": "Included in the base price",
+      "text": "You don't pay extra for SEO: I build every page's copy on keyword research from Google Trends, so people find you when they search for what you offer. Fast loading and a mobile-friendly layout aren't extras either – they come with even the simplest package."
     },
     "badges": {
       "googleBusiness": "Google Business management",
@@ -202,20 +202,20 @@
     },
     "maintenance": {
       "label": "Maintenance",
-      "title": "Monthly hosting & maintenance fee",
-      "text": "I keep running and maintaining your site after handover too – it's part of every project, because a modern technical foundation (servers, database, security updates) needs ongoing care. The monthly fee is tailored to your needs and typically covers the following:",
+      "title": "Hosting & maintenance for a monthly fee",
+      "text": "You're not on your own after handover: I run, monitor, update and back up your site. If something needs changing, an email or a call is enough. The monthly fee depends on the size of the site and typically covers:",
       "items": {
         "hosting": "Hosting & domain",
         "email": "Business email system (if needed)",
         "googleBusiness": "Google Business Profile setup",
-        "content": "A few lines of content updates per month",
-        "vercel": "Vercel frontend hosting",
-        "flyio": "Fly.io backend hosting",
-        "neon": "Neon PostgreSQL database",
-        "cloudinary": "Cloudinary image management"
+        "content": "Small text changes every month",
+        "vercel": "Fast hosting with HTTPS",
+        "flyio": "Server monitoring and troubleshooting",
+        "neon": "Database with regular backups",
+        "cloudinary": "Image storage and optimisation"
       },
       "priceLabel": "Starting from {{price}} / month",
-      "cta": "Questions about maintenance? Contact me →"
+      "cta": "Questions? Call or write to me →"
     },
     "projectsLink": {
       "text": "Curious what this looks like in production?",
@@ -229,17 +229,17 @@
       "website": {
         "label": "Web development",
         "title": "Websites and online shops",
-        "text": "One-time fee from the first call to going live, then a monthly hosting & maintenance fee."
+        "text": "A one-time price agreed up front, from the first call to going live. After that I host and maintain it for a monthly fee, with no lock-in."
       },
       "marketing": {
         "label": "Visibility and marketing",
         "title": "So people actually find you",
-        "text": "Monthly services: setup, ongoing management and regular analytics. You pay the ad budget directly to Google."
+        "text": "Monthly management: setup, ongoing optimisation and a short monthly report. You pay the ad budget directly to Google."
       },
       "operations": {
         "label": "Operations and add-ons",
         "title": "What you need after launch",
-        "text": "Hosting, maintenance and add-ons to keep your site running well for the long term."
+        "text": "Hosting, maintenance and add-ons, so you don't have to worry about anything after launch."
       }
     },
     "certifiedWith": "Backed by:",

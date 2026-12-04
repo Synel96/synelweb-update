@@ -85,31 +85,31 @@ describe("BlogPostsDisplay", () => {
     expect(screen.queryByText(/^\d{4}\./)).not.toBeInTheDocument();
   });
 
-  it("hides the toggle on sm+ screens for a short description (mobile still gets one to collapse to the title)", async () => {
+  it("shows a short description in full, without a toggle", async () => {
     const t = await getT("en");
     render(<BlogPostsDisplay posts={[post]} locale="en" t={t} />);
-    expect(screen.getByRole("button", { name: "Read more" }).className).toContain("sm:hidden");
+    expect(screen.getByText("A short post about testing.")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Read more" })).not.toBeInTheDocument();
   });
 
-  it("keeps the toggle visible on sm+ screens for a long description", async () => {
+  it("offers a toggle for a long description", async () => {
     const t = await getT("en");
     const longDescription = "L".repeat(221);
     render(
       <BlogPostsDisplay posts={[{ ...post, description: longDescription }]} locale="en" t={t} />
     );
-    expect(screen.getByRole("button", { name: "Read more" }).className).not.toContain("sm:hidden");
+    expect(screen.getByRole("button", { name: "Read more" })).toHaveAttribute(
+      "aria-expanded",
+      "false"
+    );
   });
 
-  it("expands a short description on mobile too when the (mobile-only) toggle is clicked", async () => {
+  it("lists posts vertically on phones instead of a sideways carousel", async () => {
     const t = await getT("en");
-    render(<BlogPostsDisplay posts={[post]} locale="en" t={t} />);
-    const user = userEvent.setup();
-
-    await user.click(screen.getByRole("button", { name: "Read more" }));
-    expect(screen.getByRole("button", { name: "Show less" })).toHaveAttribute(
-      "aria-expanded",
-      "true"
-    );
+    const { container } = render(<BlogPostsDisplay posts={[post]} locale="en" t={t} />);
+    const list = container.firstElementChild as HTMLElement;
+    expect(list.className).toContain("grid");
+    expect(list.className).not.toContain("overflow-x-auto");
   });
 
   it("shows a localized expand/collapse toggle for a long description and expands it on click", async () => {

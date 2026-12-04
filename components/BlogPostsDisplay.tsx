@@ -170,13 +170,13 @@ function BlogPostCard({
   }, [description]);
 
   return (
-    <article className="fancy-card fancy-card-lift w-[85%] shrink-0 snap-start overflow-hidden rounded-3xl sm:w-[60%] lg:w-auto lg:shrink">
+    <article className="fancy-card fancy-card-lift overflow-hidden rounded-3xl">
       {previewImageUrl ? (
         <div className="fancy-zoom relative overflow-hidden">
           <img
             src={previewImageUrl}
             alt={post.title || untitledLabel}
-            className="h-56 w-full object-cover"
+            className="aspect-video w-full object-cover lg:aspect-auto lg:h-56"
             loading="lazy"
             decoding="async"
             crossOrigin="anonymous"
@@ -189,7 +189,7 @@ function BlogPostCard({
         </div>
       ) : null}
 
-      <div className="p-6 sm:p-7">
+      <div className="p-5 sm:p-7">
         <div className="flex flex-wrap items-center gap-3 text-xs font-semibold tracking-[0.14em] uppercase">
           <span className={`rounded-full border px-3 py-1 ${categoryClassName}`}>
             {categoryLabel}
@@ -197,17 +197,16 @@ function BlogPostCard({
           {createdAtLabel ? <span className="text-white/50">{createdAtLabel}</span> : null}
         </div>
 
-        <h2 className="mt-4 text-2xl font-semibold tracking-tight text-white">
+        <h2 className="mt-4 text-xl leading-snug font-semibold tracking-tight text-white sm:text-2xl">
           {post.title || untitledLabel}
         </h2>
         <span className="fancy-title-bar" aria-hidden="true" />
 
-        {/* Collapsed to 0 on phones so the list only shows titles by default;
-            on sm+ screens a long description still gets a fixed-height preview,
-            while a short one is simply shown in full (no collapsing needed there). */}
+        {/* A long description gets a fixed-height preview with a toggle; a
+            short one is simply shown in full. */}
         <div
-          className={`mt-4 max-h-0 overflow-hidden transition-[max-height] duration-400 ease-in-out ${
-            hasLongDescription ? "sm:max-h-24" : "sm:max-h-none"
+          className={`mt-3 overflow-hidden transition-[max-height] duration-400 ease-in-out sm:mt-4 ${
+            hasLongDescription ? "max-h-24" : "max-h-none"
           }`}
           style={isDescriptionExpanded ? { maxHeight: `${expandedHeight}px` } : undefined}
         >
@@ -216,18 +215,18 @@ function BlogPostCard({
           </p>
         </div>
 
-        <button
-          type="button"
-          className={`mt-3 inline-flex items-center text-sm font-semibold tracking-[0.08em] text-(--accent) uppercase transition-opacity hover:opacity-80 ${
-            hasLongDescription ? "" : "sm:hidden"
-          }`}
-          onClick={() => setIsDescriptionExpanded((current) => !current)}
-          aria-expanded={isDescriptionExpanded}
-        >
-          {isDescriptionExpanded ? collapseLabel : expandLabel}
-        </button>
+        {hasLongDescription ? (
+          <button
+            type="button"
+            className="mt-3 inline-flex items-center text-sm font-semibold tracking-[0.08em] text-(--accent) uppercase transition-opacity hover:opacity-80"
+            onClick={() => setIsDescriptionExpanded((current) => !current)}
+            aria-expanded={isDescriptionExpanded}
+          >
+            {isDescriptionExpanded ? collapseLabel : expandLabel}
+          </button>
+        ) : null}
 
-        <div className="mt-6 flex flex-wrap items-center gap-3">
+        <div className="mt-5 flex flex-wrap items-center gap-3 sm:mt-6">
           <a
             href={detailHref}
             className="inline-flex items-center rounded-full border border-(--accent)/55 bg-(--accent)/15 px-5 py-2 text-sm font-semibold tracking-[0.04em] text-(--accent) transition hover:border-(--accent)/75 hover:bg-(--accent)/24"
@@ -281,10 +280,7 @@ export default function BlogPostsDisplay({ posts, locale, t }: BlogPostsDisplayP
   );
 
   return (
-    <div
-      className="no-scrollbar -mx-6 flex snap-x snap-mandatory scroll-px-6 gap-6 overflow-x-auto scroll-smooth px-6 pb-2 lg:mx-0 lg:grid lg:grid-cols-2 lg:overflow-visible lg:px-0 lg:pb-0"
-      data-reveal
-    >
+    <div className="grid gap-5 sm:gap-6 lg:grid-cols-2" data-reveal>
       {posts.map((post) => {
         const categoryKey = formatCategoryLabel(post.category);
         const categoryLabel =

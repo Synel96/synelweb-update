@@ -135,6 +135,12 @@ export default function Page() {
     "blogPage.controls.oldest",
     "Legrégebbi elöl"
   );
+  const categoryOptions: { value: CategoryFilter; label: string }[] = [
+    { value: "all", label: controlsAllCategoriesLabel },
+    { value: "professional", label: controlsProfessionalLabel },
+    { value: "casual", label: controlsCasualLabel },
+    { value: "dirtyFinancials", label: controlsDirtyFinancialsLabel },
+  ];
   const filteredEmptyStateLabel = translateWithFallback(
     t,
     "blogPage.filteredEmptyState",
@@ -219,8 +225,8 @@ export default function Page() {
 
   return (
     <>
-      <section className="mx-auto w-full max-w-6xl px-6 pt-36 pb-16 sm:pt-40 sm:pb-20">
-        <header className="mx-auto mb-10 max-w-3xl text-center">
+      <section className="mx-auto w-full max-w-6xl px-4 pt-32 pb-16 sm:px-6 sm:pt-40 sm:pb-20">
+        <header className="mx-auto mb-8 max-w-3xl text-center sm:mb-10">
           <hgroup>
             <h1 className="text-xs font-semibold tracking-[0.18em] text-(--accent) uppercase">
               {t("pageH1.blog")}
@@ -229,7 +235,9 @@ export default function Page() {
               {blogTitle}
             </p>
           </hgroup>
-          <p className="mt-4 text-left text-base leading-8 text-white/80 sm:text-lg">{blogIntro}</p>
+          <p className="mt-4 text-base leading-7 text-white/80 sm:text-left sm:text-lg sm:leading-8">
+            {blogIntro}
+          </p>
         </header>
 
         {posts.some((post) => post.language !== routeLang) ? (
@@ -244,39 +252,75 @@ export default function Page() {
         ) : null}
 
         {!isLoading && !fetchError && posts.length > 0 ? (
-          <div className="fancy-card mb-8 rounded-3xl p-5 sm:p-6" data-reveal>
-            <div className="grid gap-4 sm:grid-cols-2">
-              <label className="flex flex-col gap-2 text-sm font-semibold text-white/85">
-                <span className="text-xs tracking-[0.08em] text-white/62 uppercase">
-                  {controlsCategoryLabel}
-                </span>
-                <select
-                  value={categoryFilter}
-                  onChange={(event) => setCategoryFilter(event.target.value as CategoryFilter)}
-                  className="h-12 cursor-pointer rounded-2xl border border-white/16 bg-[linear-gradient(165deg,rgba(22,32,58,0.96),rgba(13,19,36,0.98))] px-4 pr-11 text-[0.95rem] text-white/92 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] transition duration-200 outline-none hover:border-white/30 focus:border-(--accent) focus:shadow-[0_0_0_3px_rgba(88,177,255,0.22)]"
-                >
-                  <option value="all">{controlsAllCategoriesLabel}</option>
-                  <option value="professional">{controlsProfessionalLabel}</option>
-                  <option value="casual">{controlsCasualLabel}</option>
-                  <option value="dirtyFinancials">{controlsDirtyFinancialsLabel}</option>
-                </select>
-              </label>
-
-              <label className="flex flex-col gap-2 text-sm font-semibold text-white/85">
-                <span className="text-xs tracking-[0.08em] text-white/62 uppercase">
-                  {controlsSortLabel}
-                </span>
+          <>
+            <div className="mb-6 flex flex-col gap-3 sm:hidden" data-reveal>
+              <div
+                role="group"
+                aria-label={controlsCategoryLabel}
+                className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4"
+              >
+                {categoryOptions.map((option) => (
+                  <button
+                    key={option.value}
+                    type="button"
+                    aria-pressed={categoryFilter === option.value}
+                    onClick={() => setCategoryFilter(option.value)}
+                    className={`shrink-0 rounded-full border px-4 py-2 text-sm font-semibold transition ${
+                      categoryFilter === option.value
+                        ? "border-(--accent) bg-(--accent) text-white"
+                        : "border-white/15 bg-white/5 text-white/78"
+                    }`}
+                  >
+                    {option.label}
+                  </button>
+                ))}
+              </div>
+              <label className="flex items-center gap-2 self-end text-sm text-white/62">
+                <span>{controlsSortLabel}:</span>
                 <select
                   value={sortOrder}
                   onChange={(event) => setSortOrder(event.target.value as SortOrder)}
-                  className="h-12 cursor-pointer rounded-2xl border border-white/16 bg-[linear-gradient(165deg,rgba(22,32,58,0.96),rgba(13,19,36,0.98))] px-4 pr-11 text-[0.95rem] text-white/92 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] transition duration-200 outline-none hover:border-white/30 focus:border-(--accent) focus:shadow-[0_0_0_3px_rgba(88,177,255,0.22)]"
+                  className="h-9 cursor-pointer rounded-full border border-white/15 bg-[#0d1324] px-3 text-sm font-semibold text-white/90 outline-none focus:border-(--accent)"
                 >
                   <option value="newest">{controlsNewestLabel}</option>
                   <option value="oldest">{controlsOldestLabel}</option>
                 </select>
               </label>
             </div>
-          </div>
+            <div className="fancy-card mb-8 hidden rounded-3xl p-5 sm:block sm:p-6" data-reveal>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <label className="flex flex-col gap-2 text-sm font-semibold text-white/85">
+                  <span className="text-xs tracking-[0.08em] text-white/62 uppercase">
+                    {controlsCategoryLabel}
+                  </span>
+                  <select
+                    value={categoryFilter}
+                    onChange={(event) => setCategoryFilter(event.target.value as CategoryFilter)}
+                    className="h-12 cursor-pointer rounded-2xl border border-white/16 bg-[linear-gradient(165deg,rgba(22,32,58,0.96),rgba(13,19,36,0.98))] px-4 pr-11 text-[0.95rem] text-white/92 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] transition duration-200 outline-none hover:border-white/30 focus:border-(--accent) focus:shadow-[0_0_0_3px_rgba(88,177,255,0.22)]"
+                  >
+                    <option value="all">{controlsAllCategoriesLabel}</option>
+                    <option value="professional">{controlsProfessionalLabel}</option>
+                    <option value="casual">{controlsCasualLabel}</option>
+                    <option value="dirtyFinancials">{controlsDirtyFinancialsLabel}</option>
+                  </select>
+                </label>
+
+                <label className="flex flex-col gap-2 text-sm font-semibold text-white/85">
+                  <span className="text-xs tracking-[0.08em] text-white/62 uppercase">
+                    {controlsSortLabel}
+                  </span>
+                  <select
+                    value={sortOrder}
+                    onChange={(event) => setSortOrder(event.target.value as SortOrder)}
+                    className="h-12 cursor-pointer rounded-2xl border border-white/16 bg-[linear-gradient(165deg,rgba(22,32,58,0.96),rgba(13,19,36,0.98))] px-4 pr-11 text-[0.95rem] text-white/92 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] transition duration-200 outline-none hover:border-white/30 focus:border-(--accent) focus:shadow-[0_0_0_3px_rgba(88,177,255,0.22)]"
+                  >
+                    <option value="newest">{controlsNewestLabel}</option>
+                    <option value="oldest">{controlsOldestLabel}</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+          </>
         ) : null}
 
         {isLoading ? (

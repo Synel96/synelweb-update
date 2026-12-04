@@ -6,14 +6,11 @@ type BlogPostsDisplaySkeletonProps = {
 
 export default function BlogPostsDisplaySkeleton({ count = 6 }: BlogPostsDisplaySkeletonProps) {
   return (
-    <div
-      className="no-scrollbar -mx-6 flex snap-x snap-mandatory scroll-px-6 gap-6 overflow-x-auto scroll-smooth px-6 pb-2 lg:mx-0 lg:grid lg:grid-cols-2 lg:overflow-visible lg:px-0 lg:pb-0"
-      data-reveal
-    >
+    <div className="grid gap-5 sm:gap-6 lg:grid-cols-2" data-reveal>
       {Array.from({ length: count }, (_, index) => (
         <article
           key={`blog-post-skeleton-${index}`}
-          className="fancy-card w-[85%] shrink-0 snap-start overflow-hidden rounded-3xl p-6 sm:w-[60%] sm:p-7 lg:w-auto lg:shrink"
+          className="fancy-card overflow-hidden rounded-3xl p-5 sm:p-7"
         >
           <Skeleton className="h-56 w-full rounded-2xl" />
 

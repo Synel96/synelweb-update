@@ -30,7 +30,7 @@ export const markdownComponents = {
     <h3 className="mt-5 text-lg font-semibold tracking-tight text-white">{children}</h3>
   ),
   p: ({ children }: { children?: React.ReactNode }) => (
-    <p className="mt-4 text-base leading-8 text-white/84">{children}</p>
+    <p className="mt-4 text-base leading-7 text-white/84 sm:leading-8">{children}</p>
   ),
   a: ({ href, children }: { href?: string; children?: React.ReactNode }) => {
     const external = !href || !isInternalHref(href);
@@ -46,10 +46,12 @@ export const markdownComponents = {
     );
   },
   ul: ({ children }: { children?: React.ReactNode }) => (
-    <ul className="mt-4 list-disc space-y-2 pl-6 text-base leading-8 text-white/84">{children}</ul>
+    <ul className="mt-4 list-disc space-y-2 pl-6 text-base leading-7 text-white/84 sm:leading-8">
+      {children}
+    </ul>
   ),
   ol: ({ children }: { children?: React.ReactNode }) => (
-    <ol className="mt-4 list-decimal space-y-2 pl-6 text-base leading-8 text-white/84">
+    <ol className="mt-4 list-decimal space-y-2 pl-6 text-base leading-7 text-white/84 sm:leading-8">
       {children}
     </ol>
   ),
@@ -286,7 +288,7 @@ export default function Page() {
   return (
     <article
       id="blog-post-top"
-      className="mx-auto w-full max-w-4xl px-6 pt-36 pb-16 sm:pt-40 sm:pb-20"
+      className="mx-auto w-full max-w-4xl px-4 pt-32 pb-16 sm:px-6 sm:pt-40 sm:pb-20"
     >
       <a
         href={blogListHref}
@@ -308,7 +310,7 @@ export default function Page() {
           />
         ) : null}
 
-        <div className="px-6 pt-6 pb-7 sm:px-10 sm:pt-8 sm:pb-9">
+        <div className="px-5 pt-6 pb-7 sm:px-10 sm:pt-8 sm:pb-9">
           <div className="flex flex-wrap items-center gap-3 text-xs font-semibold tracking-[0.16em] uppercase">
             <p className="text-(--accent)">{blogLabel}</p>
             <span
@@ -335,14 +337,16 @@ export default function Page() {
         </div>
       ) : null}
 
-      <section className="mt-10 space-y-7">
+      {/* The whole text is one continuous card: separate cards per section
+          broke up the reading and narrowed the text on phones. */}
+      <section className="fancy-card mt-8 rounded-3xl px-5 py-7 sm:mt-10 sm:px-10 sm:py-10">
         {post.sections.length === 0 ? (
           <div className="rounded-2xl border border-dashed border-white/15 bg-white/3 p-6 text-center">
             <p className="text-base text-white/82">{t("blogDetail.emptySections")}</p>
           </div>
         ) : (
           post.sections.map((section, index) => (
-            <section key={section.id} className="fancy-card rounded-2xl px-6 py-6 sm:px-8">
+            <section key={section.id} className="mt-10 first:mt-0 sm:mt-12 [&>*:first-child]:mt-0">
               {/* The text before a post's first "## " heading is its
                   introduction: a section without a title. */}
               {section.subtitle || index > 0 ? (
@@ -355,7 +359,7 @@ export default function Page() {
                   {section.content}
                 </ReactMarkdown>
               ) : (
-                <p className="mt-4 text-base leading-8 text-white/84">
+                <p className="mt-4 text-base leading-7 text-white/84 sm:leading-8">
                   {t("blogDetail.sectionFallbackContent")}
                 </p>
               )}

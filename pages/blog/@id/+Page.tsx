@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { usePageContext } from "vike-react/usePageContext";
 import remarkGfm from "remark-gfm";
 import SharePostButton from "@/components/SharePostButton";
-import { withCloudinaryAutoParams } from "@/src/cloudinary";
+import { cloudinaryWidthLimitedImageUrl, withCloudinaryAutoParams } from "@/src/cloudinary";
 import { ConversionCtaButton } from "@/components/ConversionCtaButton";
 import { env } from "@/src/env";
 import { localizePath, resolveCurrentLang } from "@/src/localizedRoutes";
@@ -89,6 +89,31 @@ export const markdownComponents = {
     <td className="border-b border-white/8 px-4 py-2">{children}</td>
   ),
   hr: () => <hr className="mt-6 border-white/10" />,
+  // An image placed in the text (from the CRM's "Image" button). Markdown puts
+  // it inside a paragraph, so it is built from spans; the alt text doubles as
+  // its caption. Cloudinary serves it resized for the screen.
+  img: ({ src, alt }: { src?: string | Blob; alt?: string }) => {
+    if (typeof src !== "string" || !src.trim()) return null;
+    const sized = (width: number) => cloudinaryWidthLimitedImageUrl(src, width);
+    return (
+      <span className="mt-6 mb-2 block">
+        <img
+          src={sized(1200)}
+          srcSet={`${sized(800)} 800w, ${sized(1200)} 1200w, ${sized(1600)} 1600w`}
+          sizes="(min-width: 56rem) 52rem, 100vw"
+          alt={alt ?? ""}
+          loading="lazy"
+          decoding="async"
+          crossOrigin="anonymous"
+          referrerPolicy="no-referrer"
+          className="w-full rounded-2xl border border-white/10"
+        />
+        {alt ? (
+          <span className="mt-2 block text-center text-sm leading-6 text-white/60">{alt}</span>
+        ) : null}
+      </span>
+    );
+  },
 };
 
 type Data = {

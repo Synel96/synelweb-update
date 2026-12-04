@@ -19,6 +19,8 @@ const FAIL_TEXT = new Set([
   "privacyPolicy",
 ]);
 
+const LEGAL_PAGES = new Set(["privacyPolicy", "imprint", "terms"]);
+
 const SEVERITY: Record<AuditStatus, number> = { fail: 0, warn: 1, info: 2, pass: 3 };
 
 // Problems first, keeping the backend's order within a status.
@@ -53,6 +55,15 @@ function variant(item: AuditItem): string {
   if (item.id === "cookiePolicy" && item.status === "info" && item.data.inPrivacy) {
     return "inPrivacy";
   }
+  // What is behind the link to a legal page (backend: legal_pages.py).
+  if (LEGAL_PAGES.has(item.id) && typeof item.data.problem === "string") {
+    return item.data.problem === "noAuthority" && item.data.authority === "other"
+      ? "noAuthorityOther"
+      : item.data.problem;
+  }
+  if (LEGAL_PAGES.has(item.id) && item.status === "pass" && item.data.checked === true) {
+    return "passChecked";
+  }
   if (item.id === "video" && item.status === "info") {
     return Number(item.data.count) > 0 ? "scripted" : "none";
   }
@@ -65,7 +76,9 @@ const FORMAT_NAMES: Record<string, string> = { webm: "WebM", hevc: "HEVC", mp4: 
 
 function formatName(value: string, t: TFunction): string {
   if (value === "auto") return t("siteCheck.audit.autoFormat");
-  return FORMAT_NAMES[value] ?? value;
+  // Ids of missing imprint data (address, email, taxNumber, hosting).
+  const named = t(`siteCheck.audit.values.${value}`, { defaultValue: "" });
+  return named || FORMAT_NAMES[value] || value;
 }
 
 // The label and the explanation of one item, in the page's language; null

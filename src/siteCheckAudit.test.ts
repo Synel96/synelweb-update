@@ -133,4 +133,35 @@ describe("privacy texts", () => {
     ).toMatch(/^Nincs külön süti tájékoztató\. Ez rendben van/);
     expect(say({ id: "cookiePolicy", status: "info", data: {} })).toMatch(/nem is kell\.$/);
   });
+
+  it("says what is behind the links to the legal pages", async () => {
+    const t = (await getTestI18n("hu")).getFixedT("hu");
+    const privacy = (data: AuditItem["data"], status: AuditItem["status"] = "warn") =>
+      describeAuditItem("privacy", { id: "privacyPolicy", status, data }, t, "hu")?.message;
+
+    expect(privacy({ broken: true, httpStatus: 404, problem: "broken" }, "fail")).toMatch(
+      /nem működik/
+    );
+    expect(
+      privacy({ checked: true, noAuthority: true, authority: "naih", problem: "noAuthority" })
+    ).toMatch(/NAIH/);
+    expect(
+      privacy({ checked: true, placeholder: "jogi tanácsadóval", problem: "placeholder" })
+    ).toMatch(/„jogi tanácsadóval”/);
+    expect(privacy({ checked: true }, "pass")).toMatch(/megnevezi a NAIH-ot/);
+    expect(privacy({ checked: false }, "pass")).toBe("Van link az adatkezelési tájékoztatóra.");
+
+    expect(
+      describeAuditItem(
+        "privacy",
+        {
+          id: "imprint",
+          status: "warn",
+          data: { checked: true, missing: ["taxNumber", "hosting"], problem: "missing" },
+        },
+        t,
+        "hu"
+      )?.message
+    ).toBe("Az impresszumból hiányzik: adószám, tárhelyszolgáltató.");
+  });
 });

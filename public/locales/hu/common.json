@@ -1562,7 +1562,8 @@
       "open": "Kérdezd Synát, az AI-asszisztenst",
       "close": "Chat bezárása",
       "privacy": "Adatkezelés",
-      "andorAlt": "Andor, Szilveszter szőrtelen cicája, nagy szemekkel a kamerába néz"
+      "andorAlt": "Andor, Szilveszter szőrtelen cicája, nagy szemekkel a kamerába néz",
+      "andorCaption": "Andor, a macskám sem érti a kérdést 🐾"
     },
     "why": {
       "label": "Miért éri meg?",

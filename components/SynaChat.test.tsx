@@ -78,6 +78,7 @@ describe("SynaChat", () => {
     const photos = screen.getAllByRole("img", { name: /Andor/ });
     expect(photos).toHaveLength(1);
     expect(photos[0]).toHaveAttribute("src", "/syna/andor.webp");
+    expect(screen.getByText("Andor, a macskám sem érti a kérdést 🐾")).toBeInTheDocument();
 
     // An on-topic answer comes without it, and the photo isn't sent to Syna.
     fireEvent.change(screen.getByRole("textbox"), {

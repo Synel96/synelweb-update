@@ -33,6 +33,7 @@ type Events = {
   site_check_start: { strategy: string; trigger: "form" | "other_device" };
   site_check_run: { strategy: string; result: "success" | "error"; reason?: string };
   site_check_pdf: { strategy: string };
+  site_check_view: { view: "ai" | "tech" };
   quote_form_submit: { mode: string; service: string; result: "success" | "error" | "throttled" };
   contact_click: { method: ContactMethod; location: string };
 };

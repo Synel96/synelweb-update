@@ -1057,6 +1057,19 @@
     "progressElapsed": "{{seconds}} s",
     "progressDone": "done",
     "progressHint": "The check and its summary usually take 20–60 seconds.",
+    "views": {
+      "prompt": "The check is done. How would you like to see it?",
+      "ai": "Plain-language AI summary",
+      "aiText": "What's good, what to fix and what to do – in simple words.",
+      "aiState": {
+        "loading": "Writing…",
+        "ready": "Ready",
+        "failed": "Not available now"
+      },
+      "tech": "Technical report",
+      "techText": "Every measured value: scores, metrics, SEO, privacy, technical details.",
+      "pdfText": "The whole result in a PDF you can download and share."
+    },
     "errors": {
       "invalid": "That doesn't look like a website address. Try: example.com",
       "unreachable": "We couldn't load this page. Check the address or try again a bit later.",

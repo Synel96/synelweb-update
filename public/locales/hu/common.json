@@ -1059,6 +1059,19 @@
     "progressElapsed": "{{seconds}} mp",
     "progressDone": "kész",
     "progressHint": "A mérés és az összefoglaló együtt általában 20–60 másodperc.",
+    "views": {
+      "prompt": "Kész a mérés. Hogyan nézed meg?",
+      "ai": "Közérthető AI-összefoglaló",
+      "aiText": "Mi jó, mi javítandó és mit csinálj – egyszerű szavakkal.",
+      "aiState": {
+        "loading": "Készül…",
+        "ready": "Elkészült",
+        "failed": "Most nem sikerült"
+      },
+      "tech": "Technikai riport",
+      "techText": "Minden mért érték: pontszámok, mérőszámok, SEO, adatvédelem, technika.",
+      "pdfText": "Az egész eredmény egy letölthető, megosztható PDF-ben."
+    },
     "errors": {
       "invalid": "Ez nem tűnik weboldalcímnek. Próbáld így: pelda.hu",
       "unreachable": "Ezt az oldalt nem sikerült betölteni. Ellenőrizd a címet, vagy próbáld újra kicsit később.",

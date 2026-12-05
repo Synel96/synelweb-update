@@ -18,10 +18,13 @@ export function SiteCheckSummary({
   summary,
   loading,
   failed = false,
+  onShowDetail,
 }: {
   summary: Summary | null;
   loading: boolean;
   failed?: boolean;
+  // Where "show the measured result" leads; by default it scrolls there.
+  onShowDetail?: (ref: string) => void;
 }) {
   const { t } = useTranslation();
 
@@ -75,7 +78,11 @@ export function SiteCheckSummary({
                   <li key={`${index}-${action.title}`}>
                     <button
                       type="button"
-                      onClick={() => scrollToSiteCheckItem(action.refs[0], !prefersReducedMotion())}
+                      onClick={() =>
+                        onShowDetail
+                          ? onShowDetail(action.refs[0])
+                          : scrollToSiteCheckItem(action.refs[0], !prefersReducedMotion())
+                      }
                       className="-mx-2 flex w-[calc(100%+1rem)] gap-3 rounded-xl px-2 py-4 text-left text-sm transition-colors hover:bg-white/5 focus-visible:bg-white/8"
                     >
                       <span

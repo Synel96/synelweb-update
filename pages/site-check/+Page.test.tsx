@@ -54,6 +54,13 @@ function checkSite(url: string) {
   fireEvent.submit(screen.getByRole("button", { name: /Ellenőrzés/ }).closest("form")!);
 }
 
+// After a check the visitor picks a view: the AI summary or the report.
+async function openView(name: RegExp) {
+  fireEvent.click(await screen.findByRole("button", { name }));
+}
+const openTech = () => openView(/Technikai riport/);
+const openAi = () => openView(/Közérthető AI-összefoglaló/);
+
 describe("site check page", () => {
   beforeEach(() => {
     usePageContext.mockReturnValue({ lang: "hu" });
@@ -69,6 +76,7 @@ describe("site check page", () => {
     checkSite("pelda.hu");
 
     expect(await screen.findByText("pelda.hu · Mobil")).toBeInTheDocument();
+    await openTech();
     expect(runSiteCheck).toHaveBeenCalledWith("pelda.hu", "mobile", "hu");
     expect(screen.getByText(/Sürgősen javítandó/)).toBeInTheDocument();
     expect(screen.getByText("Megjelenítést gátló erőforrások")).toBeInTheDocument();
@@ -123,12 +131,21 @@ describe("site check page", () => {
     finish(summary);
 
     expect(await screen.findByText("pelda.hu · Mobil")).toBeInTheDocument();
+    await openAi();
     expect(screen.getByText("Lassú oldal, de a többi rendben.")).toBeInTheDocument();
     expect(screen.queryByText("AI-összefoglaló írása…")).toBeNull();
     expect(screen.queryByText("Összefoglaló készül…")).toBeNull();
     expect(screen.getByText("Közepes munka")).toBeInTheDocument();
-    // The action points at a measured item on the page.
-    expect(document.getElementById("sc-opportunity-render-blocking-resources")).not.toBeNull();
+    // The action leads to its measured item: the report opens, the item is there.
+    expect(document.getElementById("sc-opportunity-render-blocking-resources")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: /Gyorsítsd a betöltést/ }));
+    await waitFor(() =>
+      expect(document.getElementById("sc-opportunity-render-blocking-resources")).not.toBeNull()
+    );
+    expect(screen.getByRole("button", { name: /Technikai riport/ })).toHaveAttribute(
+      "aria-pressed",
+      "true"
+    );
 
     // The PDF gets the summary that is on screen.
     fireEvent.click(screen.getByRole("button", { name: /PDF riport letöltése/ }));
@@ -150,6 +167,7 @@ describe("site check page", () => {
       await vi.advanceTimersByTimeAsync(SUMMARY_WAIT_MS + 100);
 
       expect(await screen.findByText("pelda.hu · Mobil")).toBeInTheDocument();
+      await openAi();
       expect(screen.getByText("Összefoglaló készül…")).toBeInTheDocument();
 
       finish({ summary: "Később jött.", actions: [] });
@@ -169,10 +187,34 @@ describe("site check page", () => {
     checkSite("pelda.hu");
 
     expect(await screen.findByText("pelda.hu · Mobil")).toBeInTheDocument();
+    await openAi();
     await waitFor(() => expect(screen.queryByText("Összefoglaló készül…")).toBeNull());
     expect(screen.queryByText("Közérthetően")).toBeNull();
     expect(screen.getByText(/Most nem sikerült AI-összefoglalót készíteni/)).toBeInTheDocument();
     expect(screen.queryByRole("alert")).toBeNull();
+  });
+
+  it("puts the progress card in the form's place and offers three ways on", async () => {
+    runSiteCheck.mockResolvedValue(RESULT);
+    let finish: (value: unknown) => void = () => {};
+    explainSiteCheck.mockReturnValue(new Promise((resolve) => (finish = resolve)));
+    await renderWithI18n(<Page />);
+
+    checkSite("pelda.hu");
+
+    // The form is gone while the check runs; the progress card is there.
+    expect(await screen.findByText("AI-összefoglaló írása…")).toBeInTheDocument();
+    expect(screen.queryByPlaceholderText("pelda.hu")).toBeNull();
+
+    finish(null);
+    expect(await screen.findByText("Kész a mérés. Hogyan nézed meg?")).toBeInTheDocument();
+    expect(screen.getByPlaceholderText("pelda.hu")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Közérthető AI-összefoglaló/ })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Technikai riport/ })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /PDF riport letöltése/ })).toBeInTheDocument();
+    // Nothing is open until a view is picked.
+    expect(screen.queryByText("Megjelenítést gátló erőforrások")).toBeNull();
+    expect(screen.getByText("Most nem sikerült")).toBeInTheDocument();
   });
 
   it("explains a site that can't be loaded", async () => {
@@ -205,6 +247,7 @@ describe("site check page", () => {
     });
     await renderWithI18n(<Page />);
     checkSite("pelda.hu");
+    await openTech();
     expect(await screen.findByText("Kevesebb elrendezés-ugrálás (CLS)")).toBeInTheDocument();
   });
 
@@ -223,6 +266,7 @@ describe("site check page", () => {
     });
     await renderWithI18n(<Page />);
     checkSite("pelda.hu");
+    await openTech();
     expect(await screen.findByText("Akadálymentességi hibák")).toBeInTheDocument();
     expect(screen.getByText("A képeknek nincs alternatív szövege")).toBeInTheDocument();
     expect(screen.getByText("4 elem")).toBeInTheDocument();
@@ -233,6 +277,7 @@ describe("site check page", () => {
     runSiteCheck.mockResolvedValue({ ...RESULT, accessibilityIssues: [] });
     await renderWithI18n(<Page />);
     checkSite("pelda.hu");
+    await openTech();
     expect(
       await screen.findByText("Az automatikus ellenőrzés nem talált akadálymentességi hibát.")
     ).toBeInTheDocument();
@@ -246,6 +291,7 @@ describe("site check page", () => {
     });
     await renderWithI18n(<Page />);
     checkSite("pelda.hu");
+    await openTech();
     expect(await screen.findByText(/van mit javítani/)).toBeInTheDocument();
     expect(screen.queryByText(/szép munka/)).not.toBeInTheDocument();
   });
@@ -277,6 +323,7 @@ describe("site check page", () => {
     await renderWithI18n(<Page />);
 
     checkSite("pelda.hu");
+    await openTech();
 
     // The headings also appear in "What the check measures" further down.
     expect(await screen.findByText(/Nincs strukturált adat/)).toBeInTheDocument();
@@ -303,6 +350,7 @@ describe("site check page", () => {
     await renderWithI18n(<Page />);
 
     checkSite("pelda.hu");
+    await openTech();
 
     expect(await screen.findByText(/SEO-alapokat most nem sikerült lekérni/)).toBeInTheDocument();
     expect(screen.getAllByText("Technikai részletek")).toHaveLength(1);
@@ -332,6 +380,7 @@ describe("site check page", () => {
     await renderWithI18n(<Page />);
 
     checkSite("pelda.hu");
+    await openTech();
 
     expect(await screen.findByText("Így látja a telefon")).toBeInTheDocument();
     expect(screen.getByText("0,4 mp")).toBeInTheDocument();

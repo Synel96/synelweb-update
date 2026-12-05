@@ -1,8 +1,8 @@
-import * as React from "react"
-import { ChevronLeft, ChevronRight, MoreHorizontal } from "lucide-react"
+import * as React from "react";
+import { ChevronLeft, ChevronRight, MoreHorizontal } from "lucide-react";
 
-import { cn } from "@/lib/utils"
-import { Button, buttonVariants } from "@/components/ui/button"
+import { cn } from "@/lib/utils";
+import { Button, buttonVariants } from "@/components/ui/button";
 
 function Pagination({ className, ...props }: React.ComponentProps<"nav">) {
   return (
@@ -13,7 +13,7 @@ function Pagination({ className, ...props }: React.ComponentProps<"nav">) {
       className={cn("mx-auto flex w-full justify-center", className)}
       {...props}
     />
-  )
+  );
 }
 
 function PaginationContent({ className, ...props }: React.ComponentProps<"ul">) {
@@ -23,16 +23,16 @@ function PaginationContent({ className, ...props }: React.ComponentProps<"ul">) 
       className={cn("flex flex-row items-center gap-1", className)}
       {...props}
     />
-  )
+  );
 }
 
 function PaginationItem({ ...props }: React.ComponentProps<"li">) {
-  return <li data-slot="pagination-item" {...props} />
+  return <li data-slot="pagination-item" {...props} />;
 }
 
 type PaginationLinkProps = {
-  isActive?: boolean
-} & React.ComponentProps<"button">
+  isActive?: boolean;
+} & React.ComponentProps<"button">;
 
 function PaginationLink({
   className,
@@ -55,7 +55,7 @@ function PaginationLink({
       )}
       {...props}
     />
-  )
+  );
 }
 
 function PaginationPrevious({
@@ -73,7 +73,7 @@ function PaginationPrevious({
       <ChevronLeft className="size-4" />
       <span>{children ?? "Previous"}</span>
     </PaginationLink>
-  )
+  );
 }
 
 function PaginationNext({
@@ -91,7 +91,7 @@ function PaginationNext({
       <span>{children ?? "Next"}</span>
       <ChevronRight className="size-4" />
     </PaginationLink>
-  )
+  );
 }
 
 function PaginationEllipsis({ className, ...props }: React.ComponentProps<"span">) {
@@ -105,7 +105,7 @@ function PaginationEllipsis({ className, ...props }: React.ComponentProps<"span"
       <MoreHorizontal className="size-4" />
       <span className="sr-only">More pages</span>
     </span>
-  )
+  );
 }
 
 export {
@@ -116,4 +116,4 @@ export {
   PaginationPrevious,
   PaginationNext,
   PaginationEllipsis,
-}
+};

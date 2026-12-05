@@ -40,7 +40,12 @@ describe("index +data", () => {
     getProjects.mockRejectedValue(new Error("network down"));
     getReviews.mockResolvedValue([]);
     const result = await data({ lang: "de" });
-    expect(result).toEqual({ projects: [], fetchError: true, reviews: [], reviewsFetchError: false });
+    expect(result).toEqual({
+      projects: [],
+      fetchError: true,
+      reviews: [],
+      reviewsFetchError: false,
+    });
   });
 
   it("returns an empty list and reviewsFetchError:true when the reviews API call fails, independently of projects", async () => {

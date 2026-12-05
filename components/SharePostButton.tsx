@@ -114,7 +114,7 @@ export default function SharePostButton({
       </button>
 
       {showFallback ? (
-        <div className="absolute right-0 top-full z-20 mt-2 w-64 rounded-2xl border border-white/15 bg-[#0d1426] p-3 shadow-[0_20px_42px_-20px_rgba(0,0,0,0.8)]">
+        <div className="absolute top-full right-0 z-20 mt-2 w-64 rounded-2xl border border-white/15 bg-[#0d1426] p-3 shadow-[0_20px_42px_-20px_rgba(0,0,0,0.8)]">
           <p className="mb-2 text-xs font-semibold tracking-[0.08em] text-white/70 uppercase">
             {fallbackTitle}
           </p>

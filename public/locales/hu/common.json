@@ -1560,7 +1560,8 @@
         "tooLong": "Ez a beszélgetés elérte a hosszkorlátot. Kezdj egy újat, vagy a részletekért vedd fel a kapcsolatot Szilveszterrel."
       },
       "open": "Kérdezd Synát, az AI-asszisztenst",
-      "close": "Chat bezárása"
+      "close": "Chat bezárása",
+      "privacy": "Adatkezelés"
     },
     "why": {
       "label": "Miért éri meg?",

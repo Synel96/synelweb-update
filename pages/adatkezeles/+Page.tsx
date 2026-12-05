@@ -1,4 +1,4 @@
-const LAST_UPDATED = "2026. 11. 19.";
+const LAST_UPDATED = "2026. 12. 05.";
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -108,7 +108,7 @@ export default function Page() {
           </p>
           <p>
             A visszaélések megelőzése érdekében (a mérések számának korlátozásához) a látogató
-            IP-címét legfeljebb egy órán át, átmenetileg kezeljük, majd automatikusan töröljük.
+            IP-címét legfeljebb 24 órán át, átmenetileg kezeljük, majd automatikusan töröljük.
             Jogalap: jogos érdek (GDPR 6. cikk (1) bekezdés f) pont) – a szolgáltatás
             rendeltetésszerű működésének biztosítása.
           </p>
@@ -119,14 +119,59 @@ export default function Page() {
             a böngészőlap bezárásával törlődik.
           </p>
 
+          <p className="pt-4 font-semibold text-white">AI-összefoglaló a weboldal-ellenőrzésnél</p>
+          <p>
+            A mérés után a Google Gemini mesterségesintelligencia-szolgáltatás (lásd a 6. pontot)
+            közérthető összefoglalót és teendőlistát ír a mért eredményekből. Ehhez kizárólag a mért
+            értékeket (pontszámok, betöltési idők, a talált hibák és a sikeres ellenőrzések adatai)
+            adjuk át; az ellenőrzött weboldal címét, a weboldal szövegét és a látogató adatait
+            (például IP-címét) nem. Az összefoglalót legfeljebb 30 percig átmeneti gyorsítótárban
+            tartjuk, hogy ugyanarra a mérésre ne kelljen újra elkészíteni, majd automatikusan
+            töröljük. Jogalap: jogos érdek (GDPR 6. cikk (1) bekezdés f) pont) – az igénybe vett
+            szolgáltatás nyújtása.
+          </p>
+
+          <p className="pt-4 font-semibold text-white">Syna, az AI-asszisztens (chat)</p>
+          <p>
+            A Weboldalon Syna, egy mesterséges intelligencián alapuló chatasszisztens válaszol a
+            SynelWebbel kapcsolatos kérdésekre. A chatablak ezt jelzi is: a válaszokat nem ember,
+            hanem a Google Gemini szolgáltatás (lásd a 6. pontot) írja, és tévedhetnek.
+          </p>
+          <p>
+            Kezelt adatok: a látogató által beírt kérdések és Syna válaszai az adott beszélgetésben,
+            valamint a választott nyelv. A beszélgetést minden új kérdésnél a látogató böngészője
+            küldi el a szerverünknek, amely továbbítja a Google Gemini szolgáltatásnak a válasz
+            elkészítéséhez. A beszélgetéseket mi nem tároljuk: sem adatbázisban, sem naplóban nem
+            őrizzük meg a tartalmukat, a böngészőben pedig csak az oldal újratöltéséig vagy
+            bezárásáig maradnak meg.
+          </p>
+          <p>
+            Kérjük, a chatbe ne írj személyes adatot (például nevet, telefonszámot, e-mail címet
+            vagy egészségügyi adatot). Ha kapcsolatba szeretnél lépni velünk, használd az
+            ajánlatkérő űrlapot vagy a Kapcsolat oldal elérhetőségeit.
+          </p>
+          <p>
+            Cél: a látogatók kérdéseinek megválaszolása és a megfelelő szolgáltatás kiválasztásának
+            segítése. Jogalap: az érintett önkéntes hozzájárulása (GDPR 6. cikk (1) bekezdés a)
+            pont), amelyet a kérdés elküldésével ad meg; a hozzájárulás a chat használatának
+            abbahagyásával bármikor visszavonható.
+          </p>
+          <p>
+            A visszaélések megelőzése érdekében (a kérdések számának korlátozásához) a látogató
+            IP-címét legfeljebb 24 órán át, átmenetileg kezeljük, majd automatikusan töröljük.
+            Jogalap: jogos érdek (GDPR 6. cikk (1) bekezdés f) pont) – a szolgáltatás
+            rendeltetésszerű működésének biztosítása.
+          </p>
+
           <p className="pt-4 font-semibold text-white">Látogatottság-mérés</p>
           <p>
             A Weboldal látogatottságát a Vercel Web Analytics szolgáltatással mérjük, amely nem
             használ cookie-kat, és a látogatókat nem azonosítja: összesített statisztikát készít
             (például oldalmegtekintések, hivatkozó oldalak, eszköztípus), valamint egyes
-            műveletekről (például az ajánlatkérő űrlap lépései, a weboldal-ellenőrzés indítása)
-            személyes adatot nem tartalmazó eseményeket rögzít. Jogalap: jogos érdek (GDPR 6. cikk
-            (1) bekezdés f) pont) – a Weboldal fejlesztése és a szolgáltatások javítása.
+            műveletekről (például az ajánlatkérő űrlap lépései, a weboldal-ellenőrzés indítása, Syna
+            megnyitása és az, hogy egy kérdésre született-e válasz) személyes adatot nem tartalmazó
+            eseményeket rögzít; a chatbe írt kérdések szövegét nem. Jogalap: jogos érdek (GDPR 6.
+            cikk (1) bekezdés f) pont) – a Weboldal fejlesztése és a szolgáltatások javítása.
           </p>
         </Section>
 
@@ -166,7 +211,46 @@ export default function Page() {
           </p>
         </Section>
 
-        <Section title="6. Az érintettek jogai">
+        <Section title="6. Mesterséges intelligencia: Google Gemini">
+          <p>
+            Az AI-összefoglalót és Syna válaszait a Google Gemini API szolgáltatás (Google LLC, 1600
+            Amphitheatre Parkway, Mountain View, CA 94043, USA) készíti. A szolgáltatásnak csak a 3.
+            pontban leírt adatokat adjuk át, a látogató IP-címét és más azonosító adatait nem.
+          </p>
+          <p>
+            A Gemini API-t jelenleg a Google díjmentes keretében használjuk. A Google feltételei
+            szerint a díjmentes keretben beküldött tartalmakat (a kérdéseket és a válaszokat) a
+            Google a saját termékei fejlesztésére is felhasználhatja, és azokat emberi ellenőrök is
+            megtekinthetik; ebben a körben a Google önálló adatkezelőként jár el, és a saját
+            feltételei és adatvédelmi szabályzata az irányadó:{" "}
+            <a
+              href="https://ai.google.dev/gemini-api/terms"
+              target="_blank"
+              rel="noreferrer"
+              className="underline underline-offset-4"
+            >
+              ai.google.dev/gemini-api/terms
+            </a>{" "}
+            és{" "}
+            <a
+              href="https://policies.google.com/privacy"
+              target="_blank"
+              rel="noreferrer"
+              className="underline underline-offset-4"
+            >
+              policies.google.com/privacy
+            </a>
+            . Ezért is kérjük, hogy a chatbe ne írj személyes adatot.
+          </p>
+          <p>
+            Az adatok feldolgozása az Európai Gazdasági Térségen kívül, az Amerikai Egyesült
+            Államokban is történhet. A Google LLC részt vesz az EU–USA adatvédelmi keretrendszerben
+            (EU-U.S. Data Privacy Framework), amelyről az Európai Bizottság megfelelőségi
+            határozatot hozott (GDPR 45. cikk).
+          </p>
+        </Section>
+
+        <Section title="7. Az érintettek jogai">
           <p>
             Az érintett a fenti elérhetőségeken (info@synelweb.hu), a GDPR III. fejezetében (15–22.
             cikk) foglalt jogai alapján bármikor:
@@ -187,7 +271,7 @@ export default function Page() {
           </ul>
         </Section>
 
-        <Section title="7. Jogorvoslati lehetőségek">
+        <Section title="8. Jogorvoslati lehetőségek">
           <p>
             Amennyiben úgy ítéli meg, hogy adatainak kezelése sérti a GDPR rendelkezéseit, a GDPR
             77. cikke és az Infotv. alapján panasszal élhet a Nemzeti Adatvédelmi és
@@ -210,7 +294,7 @@ export default function Page() {
           </p>
         </Section>
 
-        <Section title="8. A tájékoztató módosítása">
+        <Section title="9. A tájékoztató módosítása">
           <p>
             Amennyiben a Weboldalon kezelt adatok köre vagy célja bővül (például hírlevél
             bevezetésével), jelen tájékoztatót frissítjük, és a Weboldalon közzétesszük annak

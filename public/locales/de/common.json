@@ -1559,7 +1559,8 @@
         "tooLong": "Dieses Gespräch hat seine Längengrenze erreicht. Beginnen Sie ein neues oder nehmen Sie für die Details Kontakt mit Szilveszter auf."
       },
       "open": "Fragen Sie Syna, die KI-Assistentin",
-      "close": "Chat schließen"
+      "close": "Chat schließen",
+      "privacy": "Datenschutz (auf Ungarisch)"
     },
     "why": {
       "label": "Warum es sich lohnt",

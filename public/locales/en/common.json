@@ -1448,6 +1448,18 @@
       "count_other": "{{count}} elements",
       "examples": "Affected elements",
       "none": "The automated check found no accessibility issues."
+    },
+    "summary": {
+      "title": "In plain words",
+      "loading": "Writing a summary…",
+      "actionsTitle": "The most important things to do",
+      "showDetail": "Show the measured result",
+      "aiNote": "AI summary – the detailed, measured results are below.",
+      "effort": {
+        "small": "Small job",
+        "medium": "Medium job",
+        "large": "Big job"
+      }
     }
   },
   "pageH1": {

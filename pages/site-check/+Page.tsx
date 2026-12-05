@@ -29,12 +29,16 @@ import { localizePath } from "@/src/localizedRoutes";
 import { prefersReducedMotion } from "@/src/prefersReducedMotion";
 import { quoteFormHref } from "@/src/quoteForm";
 import {
+  explainSiteCheck,
   runSiteCheck,
   SiteCheckFailure,
   type SiteCheckError,
   type SiteCheckResult,
   type SiteCheckStrategy,
+  type SiteCheckSummary as SiteCheckSummaryData,
 } from "@/src/services/siteCheckService";
+import { siteCheckAnchorId } from "@/src/siteCheckAnchors";
+import { SiteCheckSummary } from "@/components/SiteCheckSummary";
 import type { AppLang } from "@/src/services/serviceCardsService";
 import { storeSiteCheck } from "@/src/siteCheckStorage";
 import { JsonLd } from "@/components/JsonLd";
@@ -127,7 +131,11 @@ export default function Page() {
   const [checkedAt, setCheckedAt] = useState<Date | null>(null);
   const [isMakingPdf, setIsMakingPdf] = useState(false);
   const [pdfFailed, setPdfFailed] = useState(false);
+  const [summary, setSummary] = useState<SiteCheckSummaryData | null>(null);
+  const [isSummarising, setIsSummarising] = useState(false);
   const resultRef = useRef<HTMLDivElement | null>(null);
+  // Only the latest check's summary may land (an older one can finish later).
+  const summaryRequest = useRef(0);
 
   const faqRaw = t("siteCheck.faq.items", { returnObjects: true }) as unknown;
   const faq = Array.isArray(faqRaw)
@@ -161,6 +169,18 @@ export default function Page() {
     resultRef.current?.focus({ preventScroll: true });
   }, [result]);
 
+  // The AI summary comes a few seconds after the measured results, which are
+  // already on screen; when there is none, nothing is shown.
+  const summarise = async (checked: SiteCheckResult) => {
+    const request = ++summaryRequest.current;
+    setSummary(null);
+    setIsSummarising(true);
+    const next = await explainSiteCheck(checked.url, checked.strategy, lang);
+    if (request !== summaryRequest.current) return;
+    setSummary(next);
+    setIsSummarising(false);
+  };
+
   const check = async (
     target: string,
     device: SiteCheckStrategy,
@@ -177,6 +197,7 @@ export default function Page() {
       setCheckedAt(new Date());
       // Kept for the quote form, which offers to attach it.
       storeSiteCheck(next);
+      void summarise(next);
       trackEvent("site_check_run", { strategy: device, result: "success" });
     } catch (failure) {
       const reason = failure instanceof SiteCheckFailure ? failure.reason : "busy";
@@ -193,7 +214,7 @@ export default function Page() {
     setPdfFailed(false);
     try {
       const { downloadSiteCheckReport } = await import("@/src/siteCheckReport");
-      await downloadSiteCheckReport(result, t, lang, checkedAt ?? new Date());
+      await downloadSiteCheckReport(result, t, lang, checkedAt ?? new Date(), summary);
       trackEvent("site_check_pdf", { strategy: result.strategy });
     } catch {
       setPdfFailed(true);
@@ -358,10 +379,16 @@ export default function Page() {
               </p>
             ) : null}
 
+            <SiteCheckSummary summary={summary} loading={isSummarising} />
+
             {/* Equal-width tiles, whatever the length of the label. */}
             <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
               {SCORE_KEYS.map((key) => (
-                <li key={key} className="grid [&>div]:w-full">
+                <li
+                  key={key}
+                  id={siteCheckAnchorId(`score.${key}`)}
+                  className="grid scroll-mt-28 rounded-2xl [&>div]:w-full"
+                >
                   <LighthouseScoreRing
                     label={t(`siteCheck.scores.${key}`)}
                     score={result.scores[key] ?? 0}
@@ -383,7 +410,8 @@ export default function Page() {
                       {result.field.map((metric) => (
                         <li
                           key={metric.id}
-                          className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/4 px-4 py-3 text-sm"
+                          id={siteCheckAnchorId(`field.${metric.id}`)}
+                          className="flex scroll-mt-28 items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/4 px-4 py-3 text-sm"
                         >
                           <span className="text-white/80">
                             {t(`siteCheck.fieldMetrics.${metric.id}`)}
@@ -426,7 +454,8 @@ export default function Page() {
                         return (
                           <li
                             key={metric.id}
-                            className="flex items-center justify-between gap-3 py-2.5 text-sm"
+                            id={siteCheckAnchorId(`metric.${metric.id}`)}
+                            className="flex scroll-mt-28 items-center justify-between gap-3 py-2.5 text-sm"
                           >
                             <span className="flex items-center gap-2.5 text-white/75">
                               <span
@@ -458,7 +487,8 @@ export default function Page() {
                     {result.opportunities.map((item, index) => (
                       <li
                         key={item.id}
-                        className="flex gap-3 rounded-xl border border-white/10 bg-white/4 px-4 py-3 text-sm transition-colors hover:border-white/20"
+                        id={siteCheckAnchorId(`opportunity.${item.id}`)}
+                        className="flex scroll-mt-28 gap-3 rounded-xl border border-white/10 bg-white/4 px-4 py-3 text-sm transition-colors hover:border-white/20"
                       >
                         <span
                           className="flex size-7 shrink-0 items-center justify-center rounded-full bg-linear-135 from-(--color-secondary-warm) to-(--accent) text-xs font-bold text-[#140814] tabular-nums"
@@ -494,7 +524,10 @@ export default function Page() {
             </div>
 
             {result.accessibilityIssues ? (
-              <div className="mt-8 border-t border-white/10 pt-6">
+              <div
+                id={siteCheckAnchorId("a11y")}
+                className="mt-8 scroll-mt-28 border-t border-white/10 pt-6"
+              >
                 <div className="flex items-center gap-3">
                   <SectionIcon Icon={AccessibilityIcon} />
                   <h3 className="text-lg font-semibold text-white">{t("siteCheck.a11y.title")}</h3>
@@ -505,7 +538,8 @@ export default function Page() {
                     {result.accessibilityIssues.map((issue) => (
                       <li
                         key={issue.id}
-                        className="rounded-xl border border-white/10 bg-white/4 px-4 py-3 text-sm"
+                        id={siteCheckAnchorId(`a11y.${issue.id}`)}
+                        className="scroll-mt-28 rounded-xl border border-white/10 bg-white/4 px-4 py-3 text-sm"
                       >
                         <div className="flex items-start justify-between gap-3">
                           <p className="font-medium text-white">{issue.title}</p>

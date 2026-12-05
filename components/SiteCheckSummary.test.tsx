@@ -1,0 +1,71 @@
+import { describe, expect, it, vi } from "vitest";
+import { fireEvent, screen, within } from "@testing-library/react";
+import { renderWithI18n } from "../test/render";
+import { SiteCheckSummary } from "./SiteCheckSummary";
+import { siteCheckAnchorId } from "@/src/siteCheckAnchors";
+import type { SiteCheckSummary as Summary } from "@/src/services/siteCheckService";
+
+const SUMMARY: Summary = {
+  summary: "Az oldal lassú, és sütifigyelmeztetés nélkül követi a látogatókat.",
+  actions: [
+    { title: "Tegyél ki sütibannert", why: "Bírság.", effort: "small", refs: ["privacy.consent"] },
+    { title: "Gyorsítsd az oldalt", why: "Ügyfelek.", effort: "large", refs: ["tech.pageWeight"] },
+    { title: "Javítsd a címet", why: "Google.", effort: "medium", refs: ["seo.title"] },
+  ],
+};
+
+describe("SiteCheckSummary", () => {
+  it("shows a skeleton while the summary is written", async () => {
+    await renderWithI18n(<SiteCheckSummary summary={null} loading />);
+
+    expect(screen.getByText("Összefoglaló készül…")).toBeInTheDocument();
+  });
+
+  it("shows nothing when there is no summary", async () => {
+    const { container } = await renderWithI18n(<SiteCheckSummary summary={null} loading={false} />);
+
+    expect(container.querySelector("section")).toBeNull();
+    expect(screen.queryByText("Közérthetően")).toBeNull();
+  });
+
+  it("shows the summary, the numbered actions in order with their effort and the AI note", async () => {
+    const { container } = await renderWithI18n(
+      <SiteCheckSummary summary={SUMMARY} loading={false} />
+    );
+
+    expect(screen.getByRole("heading", { name: "Közérthetően" })).toBeInTheDocument();
+    expect(screen.getByText(SUMMARY.summary)).toBeInTheDocument();
+    const items = within(screen.getByRole("list")).getAllByRole("listitem");
+    expect(items.map((item) => item.textContent)).toEqual([
+      expect.stringMatching(/^1Tegyél ki sütibannertKis munka/),
+      expect.stringMatching(/^2Gyorsítsd az oldaltNagy munka/),
+      expect.stringMatching(/^3Javítsd a címetKözepes munka/),
+    ]);
+    expect(
+      screen.getByText("AI-összefoglaló – a részletes, mért eredmények lent.")
+    ).toBeInTheDocument();
+    expect(container.querySelector('[aria-live="polite"]')).not.toBeNull();
+  });
+
+  it("speaks English and German too", async () => {
+    await renderWithI18n(<SiteCheckSummary summary={SUMMARY} loading={false} />, "en");
+    expect(screen.getByText("In plain words")).toBeInTheDocument();
+    expect(screen.getByText("Small job")).toBeInTheDocument();
+  });
+
+  it("jumps to the measured item an action refers to, opening its section", async () => {
+    const details = document.createElement("details");
+    const target = document.createElement("li");
+    target.id = siteCheckAnchorId("tech.pageWeight");
+    target.scrollIntoView = vi.fn();
+    details.appendChild(target);
+    document.body.appendChild(details);
+
+    await renderWithI18n(<SiteCheckSummary summary={SUMMARY} loading={false} />);
+    fireEvent.click(screen.getByRole("button", { name: /Gyorsítsd az oldalt/ }));
+
+    expect(details.open).toBe(true);
+    expect(target.scrollIntoView).toHaveBeenCalled();
+    details.remove();
+  });
+});

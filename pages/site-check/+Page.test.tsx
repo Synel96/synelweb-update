@@ -1,18 +1,21 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { fireEvent, screen } from "@testing-library/react";
+import { fireEvent, screen, waitFor } from "@testing-library/react";
 import { renderWithI18n } from "../../test/render";
 
 const { usePageContext } = vi.hoisted(() => ({ usePageContext: vi.fn() }));
 vi.mock("vike-react/usePageContext", () => ({ usePageContext }));
 
-const { runSiteCheck, trackEvent } = vi.hoisted(() => ({
+const { runSiteCheck, explainSiteCheck, trackEvent, downloadSiteCheckReport } = vi.hoisted(() => ({
   runSiteCheck: vi.fn(),
+  explainSiteCheck: vi.fn(),
   trackEvent: vi.fn(),
+  downloadSiteCheckReport: vi.fn(),
 }));
 vi.mock("@/src/services/siteCheckService", async (importOriginal) => {
   const actual = await importOriginal<typeof import("@/src/services/siteCheckService")>();
-  return { ...actual, runSiteCheck };
+  return { ...actual, runSiteCheck, explainSiteCheck };
 });
+vi.mock("@/src/siteCheckReport", () => ({ downloadSiteCheckReport }));
 vi.mock("@/src/analytics", () => ({ trackEvent }));
 
 import Page from "./+Page";
@@ -50,6 +53,7 @@ function checkSite(url: string) {
 describe("site check page", () => {
   beforeEach(() => {
     usePageContext.mockReturnValue({ lang: "hu" });
+    explainSiteCheck.mockResolvedValue(null);
     Element.prototype.scrollIntoView = vi.fn();
   });
   afterEach(() => vi.clearAllMocks());
@@ -83,6 +87,57 @@ describe("site check page", () => {
       "https://pelda.hu"
     );
     expect(screen.getByRole("button", { name: /PDF riport letöltése/ })).toBeInTheDocument();
+  });
+
+  it("adds the AI summary above the results once it arrives", async () => {
+    runSiteCheck.mockResolvedValue(RESULT);
+    let finish: (value: unknown) => void = () => {};
+    explainSiteCheck.mockReturnValue(new Promise((resolve) => (finish = resolve)));
+    await renderWithI18n(<Page />);
+
+    checkSite("pelda.hu");
+
+    // The measured results don't wait for the summary.
+    expect(await screen.findByText("pelda.hu · Mobil")).toBeInTheDocument();
+    expect(screen.getByText("Összefoglaló készül…")).toBeInTheDocument();
+    expect(explainSiteCheck).toHaveBeenCalledWith("https://pelda.hu", "mobile", "hu");
+
+    const summary = {
+      summary: "Lassú oldal, de a többi rendben.",
+      actions: [
+        {
+          title: "Gyorsítsd a betöltést",
+          why: "Elvesző ügyfelek.",
+          effort: "medium",
+          refs: ["opportunity.render-blocking-resources"],
+        },
+      ],
+    };
+    finish(summary);
+
+    expect(await screen.findByText("Lassú oldal, de a többi rendben.")).toBeInTheDocument();
+    expect(screen.queryByText("Összefoglaló készül…")).toBeNull();
+    expect(screen.getByText("Közepes munka")).toBeInTheDocument();
+    // The action points at a measured item on the page.
+    expect(document.getElementById("sc-opportunity-render-blocking-resources")).not.toBeNull();
+
+    // The PDF gets the summary that is on screen.
+    fireEvent.click(screen.getByRole("button", { name: /PDF riport letöltése/ }));
+    await waitFor(() => expect(downloadSiteCheckReport).toHaveBeenCalled());
+    expect(downloadSiteCheckReport.mock.calls[0][4]).toEqual(summary);
+  });
+
+  it("shows no summary card when there is no summary", async () => {
+    runSiteCheck.mockResolvedValue(RESULT);
+    explainSiteCheck.mockResolvedValue(null);
+    await renderWithI18n(<Page />);
+
+    checkSite("pelda.hu");
+
+    expect(await screen.findByText("pelda.hu · Mobil")).toBeInTheDocument();
+    await waitFor(() => expect(screen.queryByText("Összefoglaló készül…")).toBeNull());
+    expect(screen.queryByText("Közérthetően")).toBeNull();
+    expect(screen.queryByRole("alert")).toBeNull();
   });
 
   it("explains a site that can't be loaded", async () => {

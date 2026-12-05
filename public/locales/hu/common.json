@@ -1450,6 +1450,18 @@
       "count_other": "{{count}} elem",
       "examples": "Érintett elemek",
       "none": "Az automatikus ellenőrzés nem talált akadálymentességi hibát."
+    },
+    "summary": {
+      "title": "Közérthetően",
+      "loading": "Összefoglaló készül…",
+      "actionsTitle": "A legfontosabb teendők",
+      "showDetail": "Mutasd a mért eredményt",
+      "aiNote": "AI-összefoglaló – a részletes, mért eredmények lent.",
+      "effort": {
+        "small": "Kis munka",
+        "medium": "Közepes munka",
+        "large": "Nagy munka"
+      }
     }
   },
   "pageH1": {

@@ -1449,6 +1449,18 @@
       "count_other": "{{count}} Elemente",
       "examples": "Betroffene Elemente",
       "none": "Die automatische Prüfung hat keine Barrierefreiheitsprobleme gefunden."
+    },
+    "summary": {
+      "title": "Einfach erklärt",
+      "loading": "Zusammenfassung wird erstellt…",
+      "actionsTitle": "Die wichtigsten Aufgaben",
+      "showDetail": "Gemessenes Ergebnis zeigen",
+      "aiNote": "KI-Zusammenfassung – die detaillierten Messergebnisse finden Sie unten.",
+      "effort": {
+        "small": "Kleiner Aufwand",
+        "medium": "Mittlerer Aufwand",
+        "large": "Großer Aufwand"
+      }
     }
   },
   "pageH1": {

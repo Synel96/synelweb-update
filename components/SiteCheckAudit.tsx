@@ -25,6 +25,7 @@ import {
 } from "@/src/siteCheckAudit";
 import type { AuditItem, AuditStatus, SitePlatform } from "@/src/services/siteCheckService";
 import type { AppLang } from "@/src/services/serviceCardsService";
+import { siteCheckAnchorId } from "@/src/siteCheckAnchors";
 
 // Each status has its colour: the icon, a tinted badge, a faint card tint
 // and a stripe on the card's left edge.
@@ -96,7 +97,8 @@ function AuditRow({
 
   return (
     <li
-      className={`relative flex gap-3 overflow-hidden rounded-xl border py-3 pr-4 pl-5 text-sm transition-colors hover:border-white/20 ${card}`}
+      id={siteCheckAnchorId(`${group}.${item.id}`)}
+      className={`relative flex scroll-mt-28 gap-3 overflow-hidden rounded-xl border py-3 pr-4 pl-5 text-sm transition-colors hover:border-white/20 ${card}`}
     >
       <span className={`absolute inset-y-0 left-0 w-1 ${stripe}`} aria-hidden="true" />
       <Icon className={`mt-0.5 size-[1.05rem] shrink-0 ${className}`} aria-hidden="true" />
@@ -163,7 +165,8 @@ export function SiteCheckAudit({
 
   return (
     <details
-      className="group/audit mt-6 rounded-2xl border border-white/10 bg-white/3 transition-colors open:bg-white/[0.045]"
+      id={siteCheckAnchorId(group)}
+      className="group/audit mt-6 scroll-mt-28 rounded-2xl border border-white/10 bg-white/3 transition-colors open:bg-white/[0.045]"
       open={hasProblems}
     >
       <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-4 sm:px-5 [&::-webkit-details-marker]:hidden">

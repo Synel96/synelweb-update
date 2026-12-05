@@ -1,0 +1,277 @@
+/* The site check's progress animation: a little browser window being scanned
+   by a warm beam while colour blobs drift behind it; in the AI phase the beam
+   gives way to lines being "written" in pink and violet. */
+
+.scp-stage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  background: radial-gradient(120% 90% at 50% 0%, #1a1240 0%, #0b0f19 70%);
+  aspect-ratio: 4 / 3;
+}
+
+/* Drifting colour blobs (aurora). */
+.scp-blob {
+  position: absolute;
+  z-index: -1;
+  width: 60%;
+  aspect-ratio: 1;
+  border-radius: 9999px;
+  filter: blur(38px);
+  opacity: 0.55;
+  animation: scp-drift 9s ease-in-out infinite alternate;
+}
+.scp-blob--amber {
+  background: #f59e0b;
+  left: -15%;
+  top: -20%;
+}
+.scp-blob--pink {
+  background: #ff007f;
+  right: -20%;
+  top: 20%;
+  animation-delay: -3s;
+}
+.scp-blob--violet {
+  background: #7c3aed;
+  left: 15%;
+  bottom: -35%;
+  animation-delay: -6s;
+}
+.scp-stage[data-phase="summarising"] .scp-blob--amber {
+  background: #a855f7;
+}
+.scp-stage[data-phase="summarising"] .scp-blob--violet {
+  background: #22d3ee;
+  opacity: 0.4;
+}
+
+/* The browser window. */
+.scp-window {
+  position: absolute;
+  inset: 16% 12% 14%;
+  border: 1px solid rgb(255 255 255 / 14%);
+  border-radius: 0.9rem;
+  background: rgb(11 15 25 / 72%);
+  box-shadow: 0 20px 50px -20px rgb(255 0 127 / 45%);
+  overflow: hidden;
+  backdrop-filter: blur(6px);
+}
+.scp-bar {
+  display: flex;
+  gap: 0.3rem;
+  padding: 0.5rem 0.6rem;
+  border-bottom: 1px solid rgb(255 255 255 / 8%);
+}
+.scp-bar i {
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 9999px;
+  background: rgb(255 255 255 / 25%);
+}
+.scp-bar i:nth-child(1) {
+  background: #f43f5e;
+}
+.scp-bar i:nth-child(2) {
+  background: #f59e0b;
+}
+.scp-bar i:nth-child(3) {
+  background: #34d399;
+}
+
+.scp-body {
+  display: grid;
+  gap: 0.4rem;
+  padding: 0.7rem;
+}
+.scp-line {
+  height: 0.42rem;
+  border-radius: 9999px;
+  background: rgb(255 255 255 / 12%);
+}
+.scp-line--hero {
+  height: 1.6rem;
+  border-radius: 0.4rem;
+  background: linear-gradient(110deg, rgb(245 158 11 / 30%), rgb(255 0 127 / 30%));
+}
+.scp-line:nth-child(3) {
+  width: 85%;
+}
+.scp-line:nth-child(4) {
+  width: 65%;
+}
+.scp-line:nth-child(5) {
+  width: 75%;
+}
+
+/* AI phase: the lines are written one after another, in a moving gradient. */
+.scp-stage[data-phase="summarising"] .scp-line:not(.scp-line--hero) {
+  background: linear-gradient(90deg, #f59e0b, #ff007f, #a855f7, #f59e0b);
+  background-size: 300% 100%;
+  transform-origin: left;
+  animation:
+    scp-write 2.4s ease-in-out infinite,
+    scp-flow 3s linear infinite;
+}
+.scp-stage[data-phase="summarising"] .scp-line:nth-child(3) {
+  animation-delay: 0.3s, 0s;
+}
+.scp-stage[data-phase="summarising"] .scp-line:nth-child(4) {
+  animation-delay: 0.6s, 0s;
+}
+.scp-stage[data-phase="summarising"] .scp-line:nth-child(5) {
+  animation-delay: 0.9s, 0s;
+}
+
+/* The scanning beam. */
+.scp-beam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 38%;
+  top: -40%;
+  background: linear-gradient(180deg, transparent, rgb(245 158 11 / 22%) 70%, rgb(255 0 127 / 70%));
+  border-bottom: 2px solid #ff4fa3;
+  box-shadow: 0 6px 18px rgb(255 0 127 / 60%);
+  animation: scp-scan 2.6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+.scp-stage[data-phase="summarising"] .scp-beam {
+  display: none;
+}
+
+/* Sparks circling the window. */
+.scp-orbit {
+  position: absolute;
+  inset: 8%;
+  animation: scp-spin 7s linear infinite;
+}
+.scp-orbit--slow {
+  inset: 2%;
+  animation-duration: 12s;
+  animation-direction: reverse;
+}
+.scp-spark {
+  position: absolute;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 9999px;
+  background: #ffd27a;
+  box-shadow: 0 0 12px 3px rgb(245 158 11 / 80%);
+}
+.scp-spark:nth-child(1) {
+  top: 0;
+  left: 50%;
+}
+.scp-spark:nth-child(2) {
+  bottom: 10%;
+  right: 0;
+  background: #ff7ab8;
+  box-shadow: 0 0 12px 3px rgb(255 0 127 / 80%);
+}
+.scp-spark:nth-child(3) {
+  bottom: 0;
+  left: 15%;
+  background: #c4a1ff;
+  box-shadow: 0 0 12px 3px rgb(124 58 237 / 80%);
+}
+.scp-stage[data-phase="summarising"] .scp-orbit {
+  animation-duration: 3.5s;
+}
+
+/* The progress bar: a moving gradient with a shine. */
+.scp-bar-fill {
+  position: relative;
+  height: 100%;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #f59e0b, #f43f5e, #ff007f, #a855f7, #f59e0b);
+  background-size: 300% 100%;
+  animation: scp-flow 4s linear infinite;
+  transition: width 0.7s ease-out;
+  overflow: hidden;
+}
+.scp-bar-fill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 55%) 50%, transparent 70%);
+  transform: translateX(-100%);
+  animation: scp-shine 1.8s ease-in-out infinite;
+}
+
+.scp-step-enter {
+  animation: scp-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes scp-drift {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    transform: translate(18%, 12%) scale(1.15);
+  }
+}
+@keyframes scp-scan {
+  0% {
+    top: -40%;
+  }
+  60%,
+  100% {
+    top: 105%;
+  }
+}
+@keyframes scp-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes scp-write {
+  0% {
+    transform: scaleX(0.05);
+    opacity: 0.4;
+  }
+  45%,
+  80% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 0.4;
+  }
+}
+@keyframes scp-flow {
+  to {
+    background-position: 300% 0;
+  }
+}
+@keyframes scp-shine {
+  to {
+    transform: translateX(100%);
+  }
+}
+@keyframes scp-pop {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scp-blob,
+  .scp-beam,
+  .scp-orbit,
+  .scp-bar-fill,
+  .scp-bar-fill::after,
+  .scp-step-enter,
+  .scp-stage[data-phase="summarising"] .scp-line:not(.scp-line--hero) {
+    animation: none;
+  }
+  .scp-beam {
+    display: none;
+  }
+}

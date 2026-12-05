@@ -129,6 +129,9 @@ export type SiteCheckSummary = {
 
 // Above the backend's 45 s Gemini timeout, so the server gives up first.
 const EXPLAIN_TIMEOUT_MS = 60_000;
+// The site check page shows the results with their AI summary once both are
+// in, waiting at most this long; a slower summary lands on the results later.
+export const SUMMARY_WAIT_MS = 25_000;
 // The server answers 202 while another request is already writing the same
 // summary: ask again a little later, a few times.
 const EXPLAIN_RETRIES = 3;

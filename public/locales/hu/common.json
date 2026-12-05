@@ -1053,7 +1053,12 @@
       "Akadálymentesség ellenőrzése…",
       "Eredmények összesítése…"
     ],
-    "progressHint": "A mérés általában 15–40 másodpercig tart.",
+    "progressTitle": "Elemzés folyamatban",
+    "progressAi": "AI-összefoglaló írása…",
+    "progressAiTitle": "A mérés kész – az AI most írja az összefoglalót",
+    "progressElapsed": "{{seconds}} mp",
+    "progressDone": "kész",
+    "progressHint": "A mérés és az összefoglaló együtt általában 20–60 másodperc.",
     "errors": {
       "invalid": "Ez nem tűnik weboldalcímnek. Próbáld így: pelda.hu",
       "unreachable": "Ezt az oldalt nem sikerült betölteni. Ellenőrizd a címet, vagy próbáld újra kicsit később.",

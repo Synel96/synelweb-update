@@ -148,6 +148,7 @@ export default function Page() {
   const [pendingItem, setPendingItem] = useState<string | null>(null);
   const progressRef = useRef<HTMLDivElement | null>(null);
   const viewRef = useRef<HTMLDivElement | null>(null);
+  const summaryRef = useRef<HTMLDivElement | null>(null);
   const [phase, setPhase] = useState<SiteCheckPhase>("measuring");
   const [elapsedSeconds, setElapsedSeconds] = useState(0);
   const resultRef = useRef<HTMLDivElement | null>(null);
@@ -196,8 +197,9 @@ export default function Page() {
   const openView = (next: SiteCheckView) => {
     setView(next);
     trackEvent("site_check_view", { view: next });
+    // The AI summary is a chat: bring Syna's window up to fill the screen.
     window.requestAnimationFrame(() =>
-      viewRef.current?.scrollIntoView({
+      (next === "ai" ? summaryRef : viewRef).current?.scrollIntoView({
         block: "start",
         behavior: prefersReducedMotion() ? "auto" : "smooth",
       })
@@ -474,15 +476,17 @@ export default function Page() {
 
             <div>
               {view === "ai" ? (
-                <SiteCheckSummary
-                  summary={summary}
-                  loading={isSummarising}
-                  failed={summaryFailed}
-                  onShowDetail={(ref) => {
-                    setPendingItem(ref);
-                    setView("tech");
-                  }}
-                />
+                <div ref={summaryRef} className="mt-8 scroll-mt-20">
+                  <SiteCheckSummary
+                    summary={summary}
+                    loading={isSummarising}
+                    failed={summaryFailed}
+                    onShowDetail={(ref) => {
+                      setPendingItem(ref);
+                      setView("tech");
+                    }}
+                  />
+                </div>
               ) : null}
 
               {view === "tech" ? (

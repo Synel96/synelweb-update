@@ -137,7 +137,7 @@ export function SiteCheckSummary({
 
   return (
     <section
-      className="mt-8 overflow-hidden rounded-3xl border border-white/10 bg-linear-180 from-white/[0.05] to-white/[0.02]"
+      className="flex min-h-[calc(100svh-6rem)] flex-col overflow-hidden rounded-3xl border border-white/10 bg-linear-180 from-white/[0.05] to-white/[0.02]"
       aria-labelledby="site-check-summary-title"
     >
       <header className="flex items-center gap-3 border-b border-white/8 bg-white/[0.03] px-4 py-3 sm:px-5">
@@ -154,7 +154,7 @@ export function SiteCheckSummary({
       </header>
 
       <div
-        className="space-y-2.5 px-3 py-4 sm:px-5 sm:py-5"
+        className="flex-1 space-y-2.5 px-3 py-4 sm:px-5 sm:py-5"
         role="log"
         aria-live="polite"
         aria-busy={loading || shown < messages.length}

@@ -214,6 +214,24 @@ html {
   }
 }
 
+/* A card that holds other cards (the website check's results) is only a
+   card where there is room for it: on a phone it stays a plain section, so
+   the boxes inside don't nest three deep in a narrow column. */
+@media (width < 40rem) {
+  .fancy-card.card-on-wide {
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    padding-inline: 0;
+  }
+
+  .fancy-card.card-on-wide::before,
+  .fancy-card.card-on-wide::after {
+    display: none;
+  }
+}
+
 @keyframes fancy-card-ring {
   to {
     --fc-angle: 360deg;

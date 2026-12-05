@@ -1058,6 +1058,19 @@
     "progressElapsed": "{{seconds}} s",
     "progressDone": "fertig",
     "progressHint": "Prüfung und Zusammenfassung dauern meist 20–60 Sekunden.",
+    "views": {
+      "prompt": "Die Prüfung ist fertig. Wie möchten Sie das Ergebnis sehen?",
+      "ai": "Verständliche KI-Zusammenfassung",
+      "aiText": "Syna, die KI-Assistentin, erklärt, was gut ist, was zu verbessern ist und was zu tun ist.",
+      "aiState": {
+        "loading": "Wird erstellt…",
+        "ready": "Fertig",
+        "failed": "Gerade nicht verfügbar"
+      },
+      "tech": "Technischer Bericht",
+      "techText": "Alle Messwerte: Punktzahlen, Kennzahlen, SEO, Datenschutz, Technik.",
+      "pdfText": "Das ganze Ergebnis als PDF zum Herunterladen und Teilen."
+    },
     "errors": {
       "invalid": "Das sieht nicht nach einer Website-Adresse aus. Versuch es so: beispiel.at",
       "unreachable": "Diese Seite konnte nicht geladen werden. Prüfe die Adresse oder versuch es etwas später erneut.",
@@ -1460,6 +1473,8 @@
       "loading": "Zusammenfassung wird erstellt…",
       "actionsTitle": "Die wichtigsten Aufgaben",
       "showDetail": "Gemessenes Ergebnis zeigen",
+      "assistant": "Syna",
+      "assistantRole": "KI-Assistentin · hat die Messung angesehen",
       "how": "So geht's:",
       "aiNote": "KI-Zusammenfassung – die detaillierten Messergebnisse finden Sie unten.",
       "failed": "Eine KI-Zusammenfassung konnte diesmal nicht erstellt werden. Die Messergebnisse unten sind vollständig – versuchen Sie es in ein paar Minuten erneut.",

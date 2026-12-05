@@ -38,9 +38,10 @@ import {
   type SiteCheckStrategy,
   type SiteCheckSummary as SiteCheckSummaryData,
 } from "@/src/services/siteCheckService";
-import { siteCheckAnchorId } from "@/src/siteCheckAnchors";
+import { scrollToSiteCheckItem, siteCheckAnchorId } from "@/src/siteCheckAnchors";
 import { SiteCheckSummary } from "@/components/SiteCheckSummary";
 import { SiteCheckProgress, type SiteCheckPhase } from "@/components/SiteCheckProgress";
+import { SiteCheckViewPicker, type SiteCheckView } from "@/components/SiteCheckViewPicker";
 import type { AppLang } from "@/src/services/serviceCardsService";
 import { storeSiteCheck } from "@/src/siteCheckStorage";
 import { JsonLd } from "@/components/JsonLd";
@@ -141,6 +142,12 @@ export default function Page() {
   const [isSummarising, setIsSummarising] = useState(false);
   // The summary was asked for and none came: the card says so.
   const [summaryFailed, setSummaryFailed] = useState(false);
+  // Which part of the result is open: none until the visitor picks one.
+  const [view, setView] = useState<SiteCheckView | null>(null);
+  // A measured item an AI action asked to show, once the report is open.
+  const [pendingItem, setPendingItem] = useState<string | null>(null);
+  const progressRef = useRef<HTMLDivElement | null>(null);
+  const viewRef = useRef<HTMLDivElement | null>(null);
   const [phase, setPhase] = useState<SiteCheckPhase>("measuring");
   const [elapsedSeconds, setElapsedSeconds] = useState(0);
   const resultRef = useRef<HTMLDivElement | null>(null);
@@ -169,6 +176,33 @@ export default function Page() {
     }, PROGRESS_STEP_MS);
     return () => window.clearInterval(timer);
   }, [isChecking, progressSteps.length]);
+
+  // The progress card takes the form's place: keep it on screen.
+  useEffect(() => {
+    if (!isChecking) return;
+    progressRef.current?.scrollIntoView({
+      block: "center",
+      behavior: prefersReducedMotion() ? "auto" : "smooth",
+    });
+  }, [isChecking]);
+
+  // An AI action's "show the measured result": open the report, then go there.
+  useEffect(() => {
+    if (view !== "tech" || !pendingItem) return;
+    scrollToSiteCheckItem(pendingItem, !prefersReducedMotion());
+    setPendingItem(null);
+  }, [view, pendingItem]);
+
+  const openView = (next: SiteCheckView) => {
+    setView(next);
+    trackEvent("site_check_view", { view: next });
+    window.requestAnimationFrame(() =>
+      viewRef.current?.scrollIntoView({
+        block: "start",
+        behavior: prefersReducedMotion() ? "auto" : "smooth",
+      })
+    );
+  };
 
   // Seconds since the check started, shown on the progress card.
   useEffect(() => {
@@ -202,6 +236,7 @@ export default function Page() {
       wait(SUMMARY_WAIT_MS).then(() => null),
     ]);
     if (request !== summaryRequest.current) return;
+    setView(null);
     setResult(checked);
     setCheckedAt(new Date());
     if (early) {
@@ -304,74 +339,77 @@ export default function Page() {
           {t("siteCheck.intro")}
         </p>
 
-        <form
-          onSubmit={handleSubmit}
-          className="fancy-card mx-auto mt-8 max-w-2xl rounded-3xl p-4 text-left sm:p-5"
-          aria-busy={isChecking}
-        >
-          <label htmlFor={inputId} className="sr-only">
-            {t("siteCheck.urlLabel")}
-          </label>
-          <div className="flex flex-col gap-3 sm:flex-row">
-            <input
-              id={inputId}
-              type="text"
-              inputMode="url"
-              autoCapitalize="none"
-              autoCorrect="off"
-              spellCheck={false}
-              maxLength={500}
-              required
-              value={url}
-              onChange={(event) => setUrl(event.target.value)}
-              placeholder={t("siteCheck.urlPlaceholder")}
-              className="min-w-0 flex-1 rounded-xl border border-white/15 bg-black/25 px-4 py-3 text-base text-white placeholder:text-white/40 focus:border-(--accent) focus:outline-none"
-            />
-            <button
-              type="submit"
-              disabled={isChecking}
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-linear-to-r from-(--color-secondary-warm) to-(--accent) px-6 py-3 text-sm font-bold text-[#140814] transition-transform hover:-translate-y-0.5 disabled:cursor-wait disabled:opacity-70"
-            >
-              {isChecking ? (
-                <LoaderCircleIcon className="size-4 animate-spin" aria-hidden="true" />
-              ) : (
-                <GaugeIcon className="size-4" aria-hidden="true" />
-              )}
-              {isChecking ? t("siteCheck.checking") : t("siteCheck.submit")}
-            </button>
-          </div>
-          <fieldset className="mt-3 flex items-center gap-2">
-            <legend className="sr-only">{t("siteCheck.strategy.label")}</legend>
-            {(["mobile", "desktop"] as const).map((device) => {
-              const Icon = device === "mobile" ? SmartphoneIcon : MonitorIcon;
-              const isActive = strategy === device;
-              return (
-                <label
-                  key={device}
-                  className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm transition-colors has-focus-visible:outline-2 has-focus-visible:outline-(--ring) ${
-                    isActive
-                      ? "border-(--accent)/70 bg-(--accent)/15 text-white"
-                      : "border-white/15 text-white/70 hover:border-white/30"
-                  }`}
-                >
-                  <input
-                    type="radio"
-                    name={`${inputId}-strategy`}
-                    value={device}
-                    checked={isActive}
-                    onChange={() => setStrategy(device)}
-                    disabled={isChecking}
-                    className="sr-only"
-                  />
-                  <Icon className="size-4" aria-hidden="true" />
-                  {t(`siteCheck.strategy.${device}`)}
-                </label>
-              );
-            })}
-          </fieldset>
-        </form>
+        {/* While the check runs, the progress card takes the form's place. */}
+        {!isChecking ? (
+          <form
+            onSubmit={handleSubmit}
+            className="fancy-card mx-auto mt-8 max-w-2xl rounded-3xl p-4 text-left sm:p-5"
+            aria-busy={isChecking}
+          >
+            <label htmlFor={inputId} className="sr-only">
+              {t("siteCheck.urlLabel")}
+            </label>
+            <div className="flex flex-col gap-3 sm:flex-row">
+              <input
+                id={inputId}
+                type="text"
+                inputMode="url"
+                autoCapitalize="none"
+                autoCorrect="off"
+                spellCheck={false}
+                maxLength={500}
+                required
+                value={url}
+                onChange={(event) => setUrl(event.target.value)}
+                placeholder={t("siteCheck.urlPlaceholder")}
+                className="min-w-0 flex-1 rounded-xl border border-white/15 bg-black/25 px-4 py-3 text-base text-white placeholder:text-white/40 focus:border-(--accent) focus:outline-none"
+              />
+              <button
+                type="submit"
+                disabled={isChecking}
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-linear-to-r from-(--color-secondary-warm) to-(--accent) px-6 py-3 text-sm font-bold text-[#140814] transition-transform hover:-translate-y-0.5 disabled:cursor-wait disabled:opacity-70"
+              >
+                {isChecking ? (
+                  <LoaderCircleIcon className="size-4 animate-spin" aria-hidden="true" />
+                ) : (
+                  <GaugeIcon className="size-4" aria-hidden="true" />
+                )}
+                {isChecking ? t("siteCheck.checking") : t("siteCheck.submit")}
+              </button>
+            </div>
+            <fieldset className="mt-3 flex items-center gap-2">
+              <legend className="sr-only">{t("siteCheck.strategy.label")}</legend>
+              {(["mobile", "desktop"] as const).map((device) => {
+                const Icon = device === "mobile" ? SmartphoneIcon : MonitorIcon;
+                const isActive = strategy === device;
+                return (
+                  <label
+                    key={device}
+                    className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm transition-colors has-focus-visible:outline-2 has-focus-visible:outline-(--ring) ${
+                      isActive
+                        ? "border-(--accent)/70 bg-(--accent)/15 text-white"
+                        : "border-white/15 text-white/70 hover:border-white/30"
+                    }`}
+                  >
+                    <input
+                      type="radio"
+                      name={`${inputId}-strategy`}
+                      value={device}
+                      checked={isActive}
+                      onChange={() => setStrategy(device)}
+                      disabled={isChecking}
+                      className="sr-only"
+                    />
+                    <Icon className="size-4" aria-hidden="true" />
+                    {t(`siteCheck.strategy.${device}`)}
+                  </label>
+                );
+              })}
+            </fieldset>
+          </form>
+        ) : null}
 
-        <div aria-live="polite" className="mx-auto mt-5 max-w-2xl">
+        <div ref={progressRef} aria-live="polite" className="mx-auto mt-8 max-w-2xl scroll-mt-28">
           {isChecking ? (
             <SiteCheckProgress
               steps={progressSteps}
@@ -392,11 +430,11 @@ export default function Page() {
       </section>
 
       {result ? (
-        <section className="mx-auto w-full max-w-5xl px-6 pb-16 sm:pb-20">
+        <section className="mx-auto w-full max-w-5xl px-5 pb-16 sm:px-6 sm:pb-20">
           <div
             ref={resultRef}
             tabIndex={-1}
-            className="fancy-card scroll-mt-28 rounded-3xl p-6 outline-none sm:p-8"
+            className="fancy-card card-on-wide scroll-mt-28 rounded-3xl py-2 outline-none sm:p-8"
           >
             <p className="text-xs font-semibold tracking-[0.18em] text-(--color-secondary-warm) uppercase">
               {t("siteCheck.resultTitle")}
@@ -419,244 +457,280 @@ export default function Page() {
               </p>
             ) : null}
 
-            <SiteCheckSummary summary={summary} loading={isSummarising} failed={summaryFailed} />
-
-            {/* Equal-width tiles, whatever the length of the label. */}
-            <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
-              {SCORE_KEYS.map((key) => (
-                <li
-                  key={key}
-                  id={siteCheckAnchorId(`score.${key}`)}
-                  className="grid scroll-mt-28 rounded-2xl [&>div]:w-full"
-                >
-                  <LighthouseScoreRing
-                    label={t(`siteCheck.scores.${key}`)}
-                    score={result.scores[key] ?? 0}
-                  />
-                </li>
-              ))}
-            </ul>
-
-            <div className="mt-8 grid gap-6 lg:grid-cols-2">
-              <div>
-                <div className="flex items-center gap-3">
-                  <SectionIcon Icon={UsersIcon} />
-                  <h3 className="text-lg font-semibold text-white">{t("siteCheck.fieldTitle")}</h3>
-                </div>
-                {result.field.length > 0 ? (
-                  <>
-                    <p className="mt-2 text-xs text-white/55">{t("siteCheck.fieldHint")}</p>
-                    <ul className="mt-3 space-y-2">
-                      {result.field.map((metric) => (
-                        <li
-                          key={metric.id}
-                          id={siteCheckAnchorId(`field.${metric.id}`)}
-                          className="flex scroll-mt-28 items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/4 px-4 py-3 text-sm"
-                        >
-                          <span className="text-white/80">
-                            {t(`siteCheck.fieldMetrics.${metric.id}`)}
-                          </span>
-                          <span className="flex shrink-0 items-center gap-2">
-                            <span className="font-semibold whitespace-nowrap text-white">
-                              {formatField(metric.id, metric.percentile, lang)}
-                            </span>
-                            {metric.category ? (
-                              <span
-                                className={`rounded-full border px-2 py-0.5 text-xs font-semibold ${
-                                  CATEGORY_CLASS[metric.category] ?? "border-white/15 text-white/70"
-                                }`}
-                              >
-                                {t(`siteCheck.fieldCategory.${metric.category}`, {
-                                  defaultValue: metric.category,
-                                })}
-                              </span>
-                            ) : null}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                  </>
-                ) : (
-                  <p className="mt-2 text-sm leading-6 text-white/65">{t("siteCheck.fieldNone")}</p>
-                )}
-
-                {result.lab.length > 0 ? (
-                  <>
-                    <div className="mt-7 flex items-center gap-3">
-                      <SectionIcon Icon={GaugeIcon} />
-                      <h3 className="text-lg font-semibold text-white">
-                        {t("siteCheck.labTitle")}
-                      </h3>
-                    </div>
-                    <ul className="mt-3 divide-y divide-white/8 rounded-xl border border-white/10 bg-white/4 px-4">
-                      {result.lab.map((metric) => {
-                        const tone = labTone(metric.score);
-                        return (
-                          <li
-                            key={metric.id}
-                            id={siteCheckAnchorId(`metric.${metric.id}`)}
-                            className="flex scroll-mt-28 items-center justify-between gap-3 py-2.5 text-sm"
-                          >
-                            <span className="flex items-center gap-2.5 text-white/75">
-                              <span
-                                className={`size-1.5 shrink-0 rounded-full ${tone.dot}`}
-                                aria-hidden="true"
-                              />
-                              {metric.title}
-                            </span>
-                            <span className={`font-semibold tabular-nums ${tone.text}`}>
-                              {metric.value}
-                            </span>
-                          </li>
-                        );
-                      })}
-                    </ul>
-                  </>
-                ) : null}
-              </div>
-
-              <div>
-                <div className="flex items-center gap-3">
-                  <SectionIcon Icon={RocketIcon} />
-                  <h3 className="text-lg font-semibold text-white">
-                    {t("siteCheck.opportunitiesTitle")}
-                  </h3>
-                </div>
-                {result.opportunities.length > 0 ? (
-                  <ol className="mt-3 space-y-2">
-                    {result.opportunities.map((item, index) => (
-                      <li
-                        key={item.id}
-                        id={siteCheckAnchorId(`opportunity.${item.id}`)}
-                        className="flex scroll-mt-28 gap-3 rounded-xl border border-white/10 bg-white/4 px-4 py-3 text-sm transition-colors hover:border-white/20"
-                      >
-                        <span
-                          className="flex size-7 shrink-0 items-center justify-center rounded-full bg-linear-135 from-(--color-secondary-warm) to-(--accent) text-xs font-bold text-[#140814] tabular-nums"
-                          aria-hidden="true"
-                        >
-                          {index + 1}
-                        </span>
-                        <div className="min-w-0">
-                          <p className="font-medium text-white">{item.title}</p>
-                          <p className="mt-1.5 inline-flex items-center gap-1 rounded-full border border-amber-300/30 bg-amber-400/10 px-2 py-0.5 text-xs font-semibold text-amber-200">
-                            <ZapIcon className="size-3" aria-hidden="true" />
-                            {item.savingsMs >= 100
-                              ? t("siteCheck.savings", {
-                                  seconds: formatSeconds(item.savingsMs, lang),
-                                })
-                              : (item.clsSavings ?? 0) > 0
-                                ? t("siteCheck.clsSavings")
-                                : t("siteCheck.genericSavings")}
-                          </p>
-                        </div>
-                      </li>
-                    ))}
-                  </ol>
-                ) : (
-                  <p className="mt-2 text-sm text-white/65">
-                    {/* Only praise a page that actually scores well. */}
-                    {(performance ?? 0) >= 90
-                      ? t("siteCheck.noOpportunities")
-                      : t("siteCheck.noOpportunitiesWeak")}
-                  </p>
-                )}
-              </div>
+            <div ref={viewRef} className="scroll-mt-24">
+              <SiteCheckViewPicker
+                view={view}
+                onSelect={openView}
+                summaryState={isSummarising ? "loading" : summary ? "ready" : "failed"}
+                onPdf={() => void downloadPdf()}
+                isMakingPdf={isMakingPdf}
+              />
             </div>
+            {pdfFailed ? (
+              <p role="alert" className="mt-3 text-sm text-red-200">
+                {t("siteCheck.pdf.failed")}
+              </p>
+            ) : null}
 
-            {result.accessibilityIssues ? (
-              <div
-                id={siteCheckAnchorId("a11y")}
-                className="mt-8 scroll-mt-28 border-t border-white/10 pt-6"
-              >
-                <div className="flex items-center gap-3">
-                  <SectionIcon Icon={AccessibilityIcon} />
-                  <h3 className="text-lg font-semibold text-white">{t("siteCheck.a11y.title")}</h3>
-                </div>
-                <p className="mt-2 text-xs text-white/55">{t("siteCheck.a11y.hint")}</p>
-                {result.accessibilityIssues.length > 0 ? (
-                  <ul className="mt-3 grid gap-2 lg:grid-cols-2">
-                    {result.accessibilityIssues.map((issue) => (
+            <div>
+              {view === "ai" ? (
+                <SiteCheckSummary
+                  summary={summary}
+                  loading={isSummarising}
+                  failed={summaryFailed}
+                  onShowDetail={(ref) => {
+                    setPendingItem(ref);
+                    setView("tech");
+                  }}
+                />
+              ) : null}
+
+              {view === "tech" ? (
+                <>
+                  {/* Equal-width tiles, whatever the length of the label. */}
+                  <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+                    {SCORE_KEYS.map((key) => (
                       <li
-                        key={issue.id}
-                        id={siteCheckAnchorId(`a11y.${issue.id}`)}
-                        className="scroll-mt-28 rounded-xl border border-white/10 bg-white/4 px-4 py-3 text-sm"
+                        key={key}
+                        id={siteCheckAnchorId(`score.${key}`)}
+                        className="grid scroll-mt-28 rounded-2xl [&>div]:w-full"
                       >
-                        <div className="flex items-start justify-between gap-3">
-                          <p className="font-medium text-white">{issue.title}</p>
-                          {issue.count > 0 ? (
-                            <span className="shrink-0 rounded-full border border-rose-300/30 bg-rose-400/10 px-2 py-0.5 text-xs font-semibold whitespace-nowrap text-rose-200">
-                              {t("siteCheck.a11y.count", { count: issue.count })}
-                            </span>
-                          ) : null}
-                        </div>
-                        {issue.description ? (
-                          <p className="mt-1.5 text-xs leading-5 text-white/60">
-                            {issue.description}
-                          </p>
-                        ) : null}
-                        {issue.examples.length > 0 ? (
-                          <ul className="mt-2 space-y-1" aria-label={t("siteCheck.a11y.examples")}>
-                            {issue.examples.map((example, index) => (
-                              <li key={index}>
-                                <code className="block truncate rounded-md bg-black/30 px-2 py-1 font-mono text-[11px] text-white/75">
-                                  {example}
-                                </code>
-                              </li>
-                            ))}
-                          </ul>
-                        ) : null}
+                        <LighthouseScoreRing
+                          label={t(`siteCheck.scores.${key}`)}
+                          score={result.scores[key] ?? 0}
+                        />
                       </li>
                     ))}
                   </ul>
-                ) : (
-                  <p className="mt-3 text-sm text-white/65">{t("siteCheck.a11y.none")}</p>
-                )}
-              </div>
-            ) : null}
 
-            {result.screenshots ? (
-              <SiteCheckScreens
-                screenshots={result.screenshots}
-                strategy={result.strategy}
-                lang={lang}
-              />
-            ) : null}
-            {result.seo === null ? (
-              <p className="mt-8 border-t border-white/10 pt-6 text-sm text-white/65">
-                {t("siteCheck.audit.seoUnavailable")}
-              </p>
-            ) : result.seo ? (
-              <>
-                {result.seo.platform ? <SiteCheckPlatform platform={result.seo.platform} /> : null}
-                <SiteCheckAudit
-                  group="seo"
-                  items={result.seo.checks}
-                  lang={lang}
-                  note={result.seo.clientRendered ? t("siteCheck.audit.clientRendered") : undefined}
-                />
-              </>
-            ) : null}
-            {result.seo?.privacy && result.seo.privacy.length > 0 ? (
-              <SiteCheckAudit group="privacy" items={result.seo.privacy} lang={lang} />
-            ) : null}
-            {result.tech && result.tech.length > 0 ? (
-              <SiteCheckAudit group="tech" items={result.tech} lang={lang} />
-            ) : null}
+                  <div className="mt-8 grid gap-6 lg:grid-cols-2">
+                    <div>
+                      <div className="flex items-center gap-3">
+                        <SectionIcon Icon={UsersIcon} />
+                        <h3 className="text-lg font-semibold text-white">
+                          {t("siteCheck.fieldTitle")}
+                        </h3>
+                      </div>
+                      {result.field.length > 0 ? (
+                        <>
+                          <p className="mt-2 text-xs text-white/55">{t("siteCheck.fieldHint")}</p>
+                          <ul className="mt-3 space-y-2">
+                            {result.field.map((metric) => (
+                              <li
+                                key={metric.id}
+                                id={siteCheckAnchorId(`field.${metric.id}`)}
+                                className="flex scroll-mt-28 items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/4 px-4 py-3 text-sm"
+                              >
+                                <span className="text-white/80">
+                                  {t(`siteCheck.fieldMetrics.${metric.id}`)}
+                                </span>
+                                <span className="flex shrink-0 items-center gap-2">
+                                  <span className="font-semibold whitespace-nowrap text-white">
+                                    {formatField(metric.id, metric.percentile, lang)}
+                                  </span>
+                                  {metric.category ? (
+                                    <span
+                                      className={`rounded-full border px-2 py-0.5 text-xs font-semibold ${
+                                        CATEGORY_CLASS[metric.category] ??
+                                        "border-white/15 text-white/70"
+                                      }`}
+                                    >
+                                      {t(`siteCheck.fieldCategory.${metric.category}`, {
+                                        defaultValue: metric.category,
+                                      })}
+                                    </span>
+                                  ) : null}
+                                </span>
+                              </li>
+                            ))}
+                          </ul>
+                        </>
+                      ) : (
+                        <p className="mt-2 text-sm leading-6 text-white/65">
+                          {t("siteCheck.fieldNone")}
+                        </p>
+                      )}
+
+                      {result.lab.length > 0 ? (
+                        <>
+                          <div className="mt-7 flex items-center gap-3">
+                            <SectionIcon Icon={GaugeIcon} />
+                            <h3 className="text-lg font-semibold text-white">
+                              {t("siteCheck.labTitle")}
+                            </h3>
+                          </div>
+                          <ul className="mt-3 divide-y divide-white/8 rounded-xl border border-white/10 bg-white/4 px-4">
+                            {result.lab.map((metric) => {
+                              const tone = labTone(metric.score);
+                              return (
+                                <li
+                                  key={metric.id}
+                                  id={siteCheckAnchorId(`metric.${metric.id}`)}
+                                  className="flex scroll-mt-28 items-center justify-between gap-3 py-2.5 text-sm"
+                                >
+                                  <span className="flex items-center gap-2.5 text-white/75">
+                                    <span
+                                      className={`size-1.5 shrink-0 rounded-full ${tone.dot}`}
+                                      aria-hidden="true"
+                                    />
+                                    {metric.title}
+                                  </span>
+                                  <span className={`font-semibold tabular-nums ${tone.text}`}>
+                                    {metric.value}
+                                  </span>
+                                </li>
+                              );
+                            })}
+                          </ul>
+                        </>
+                      ) : null}
+                    </div>
+
+                    <div>
+                      <div className="flex items-center gap-3">
+                        <SectionIcon Icon={RocketIcon} />
+                        <h3 className="text-lg font-semibold text-white">
+                          {t("siteCheck.opportunitiesTitle")}
+                        </h3>
+                      </div>
+                      {result.opportunities.length > 0 ? (
+                        <ol className="mt-3 space-y-2">
+                          {result.opportunities.map((item, index) => (
+                            <li
+                              key={item.id}
+                              id={siteCheckAnchorId(`opportunity.${item.id}`)}
+                              className="flex scroll-mt-28 gap-3 rounded-xl border border-white/10 bg-white/4 px-4 py-3 text-sm transition-colors hover:border-white/20"
+                            >
+                              <span
+                                className="flex size-7 shrink-0 items-center justify-center rounded-full bg-linear-135 from-(--color-secondary-warm) to-(--accent) text-xs font-bold text-[#140814] tabular-nums"
+                                aria-hidden="true"
+                              >
+                                {index + 1}
+                              </span>
+                              <div className="min-w-0">
+                                <p className="font-medium text-white">{item.title}</p>
+                                <p className="mt-1.5 inline-flex items-center gap-1 rounded-full border border-amber-300/30 bg-amber-400/10 px-2 py-0.5 text-xs font-semibold text-amber-200">
+                                  <ZapIcon className="size-3" aria-hidden="true" />
+                                  {item.savingsMs >= 100
+                                    ? t("siteCheck.savings", {
+                                        seconds: formatSeconds(item.savingsMs, lang),
+                                      })
+                                    : (item.clsSavings ?? 0) > 0
+                                      ? t("siteCheck.clsSavings")
+                                      : t("siteCheck.genericSavings")}
+                                </p>
+                              </div>
+                            </li>
+                          ))}
+                        </ol>
+                      ) : (
+                        <p className="mt-2 text-sm text-white/65">
+                          {/* Only praise a page that actually scores well. */}
+                          {(performance ?? 0) >= 90
+                            ? t("siteCheck.noOpportunities")
+                            : t("siteCheck.noOpportunitiesWeak")}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+
+                  {result.accessibilityIssues ? (
+                    <div
+                      id={siteCheckAnchorId("a11y")}
+                      className="mt-8 scroll-mt-28 border-t border-white/10 pt-6"
+                    >
+                      <div className="flex items-center gap-3">
+                        <SectionIcon Icon={AccessibilityIcon} />
+                        <h3 className="text-lg font-semibold text-white">
+                          {t("siteCheck.a11y.title")}
+                        </h3>
+                      </div>
+                      <p className="mt-2 text-xs text-white/55">{t("siteCheck.a11y.hint")}</p>
+                      {result.accessibilityIssues.length > 0 ? (
+                        <ul className="mt-3 grid gap-2 lg:grid-cols-2">
+                          {result.accessibilityIssues.map((issue) => (
+                            <li
+                              key={issue.id}
+                              id={siteCheckAnchorId(`a11y.${issue.id}`)}
+                              className="min-w-0 scroll-mt-28 rounded-xl border border-white/10 bg-white/4 px-4 py-3 text-sm"
+                            >
+                              <div className="flex items-start justify-between gap-3">
+                                <p className="min-w-0 font-medium break-words text-white">
+                                  {issue.title}
+                                </p>
+                                {issue.count > 0 ? (
+                                  <span className="shrink-0 rounded-full border border-rose-300/30 bg-rose-400/10 px-2 py-0.5 text-xs font-semibold whitespace-nowrap text-rose-200">
+                                    {t("siteCheck.a11y.count", { count: issue.count })}
+                                  </span>
+                                ) : null}
+                              </div>
+                              {issue.description ? (
+                                <p className="mt-1.5 text-xs leading-5 text-white/60">
+                                  {issue.description}
+                                </p>
+                              ) : null}
+                              {issue.examples.length > 0 ? (
+                                <ul
+                                  className="mt-2 space-y-1"
+                                  aria-label={t("siteCheck.a11y.examples")}
+                                >
+                                  {issue.examples.map((example, index) => (
+                                    <li key={index}>
+                                      <code className="block truncate rounded-md bg-black/30 px-2 py-1 font-mono text-[11px] text-white/75">
+                                        {example}
+                                      </code>
+                                    </li>
+                                  ))}
+                                </ul>
+                              ) : null}
+                            </li>
+                          ))}
+                        </ul>
+                      ) : (
+                        <p className="mt-3 text-sm text-white/65">{t("siteCheck.a11y.none")}</p>
+                      )}
+                    </div>
+                  ) : null}
+
+                  {result.screenshots ? (
+                    <SiteCheckScreens
+                      screenshots={result.screenshots}
+                      strategy={result.strategy}
+                      lang={lang}
+                    />
+                  ) : null}
+                  {result.seo === null ? (
+                    <p className="mt-8 border-t border-white/10 pt-6 text-sm text-white/65">
+                      {t("siteCheck.audit.seoUnavailable")}
+                    </p>
+                  ) : result.seo ? (
+                    <>
+                      {result.seo.platform ? (
+                        <SiteCheckPlatform platform={result.seo.platform} />
+                      ) : null}
+                      <SiteCheckAudit
+                        group="seo"
+                        items={result.seo.checks}
+                        lang={lang}
+                        note={
+                          result.seo.clientRendered
+                            ? t("siteCheck.audit.clientRendered")
+                            : undefined
+                        }
+                      />
+                    </>
+                  ) : null}
+                  {result.seo?.privacy && result.seo.privacy.length > 0 ? (
+                    <SiteCheckAudit group="privacy" items={result.seo.privacy} lang={lang} />
+                  ) : null}
+                  {result.tech && result.tech.length > 0 ? (
+                    <SiteCheckAudit group="tech" items={result.tech} lang={lang} />
+                  ) : null}
+                </>
+              ) : null}
+            </div>
 
             <div className="mt-6 flex flex-wrap gap-3 border-t border-white/10 pt-5">
-              <button
-                type="button"
-                onClick={() => void downloadPdf()}
-                disabled={isMakingPdf}
-                className="inline-flex items-center gap-2 rounded-xl bg-linear-to-r from-(--color-secondary-warm) to-(--accent) px-4 py-2.5 text-sm font-bold text-[#140814] transition-transform hover:-translate-y-0.5 disabled:cursor-wait disabled:opacity-70"
-              >
-                {isMakingPdf ? (
-                  <LoaderCircleIcon className="size-4 animate-spin" aria-hidden="true" />
-                ) : (
-                  <FileDownIcon className="size-4" aria-hidden="true" />
-                )}
-                {isMakingPdf ? t("siteCheck.pdf.generating") : t("siteCheck.pdf.button")}
-              </button>
               <button
                 type="button"
                 onClick={() => void check(result.url, otherDevice, "other_device")}
@@ -672,11 +746,6 @@ export default function Page() {
                   device: t(`siteCheck.strategy.${otherDevice}`).toLowerCase(),
                 })}
               </button>
-              {pdfFailed ? (
-                <p role="alert" className="w-full text-sm text-red-200">
-                  {t("siteCheck.pdf.failed")}
-                </p>
-              ) : null}
             </div>
           </div>
 

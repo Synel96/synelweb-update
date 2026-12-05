@@ -1059,6 +1059,19 @@
     "progressElapsed": "{{seconds}} mp",
     "progressDone": "kész",
     "progressHint": "A mérés és az összefoglaló együtt általában 20–60 másodperc.",
+    "views": {
+      "prompt": "Kész a mérés. Hogyan nézed meg?",
+      "ai": "Közérthető AI-összefoglaló",
+      "aiText": "Syna, az AI-asszisztens elmondja: mi jó, mi javítandó és mit csinálj.",
+      "aiState": {
+        "loading": "Készül…",
+        "ready": "Elkészült",
+        "failed": "Most nem sikerült"
+      },
+      "tech": "Technikai riport",
+      "techText": "Minden mért érték: pontszámok, mérőszámok, SEO, adatvédelem, technika.",
+      "pdfText": "Az egész eredmény egy letölthető, megosztható PDF-ben."
+    },
     "errors": {
       "invalid": "Ez nem tűnik weboldalcímnek. Próbáld így: pelda.hu",
       "unreachable": "Ezt az oldalt nem sikerült betölteni. Ellenőrizd a címet, vagy próbáld újra kicsit később.",
@@ -1461,6 +1474,8 @@
       "loading": "Összefoglaló készül…",
       "actionsTitle": "A legfontosabb teendők",
       "showDetail": "Mutasd a mért eredményt",
+      "assistant": "Syna",
+      "assistantRole": "AI-asszisztens · átnézte a mérést",
       "how": "Hogyan:",
       "aiNote": "AI-összefoglaló – a részletes, mért eredmények lent.",
       "failed": "Most nem sikerült AI-összefoglalót készíteni. A mért eredmények lent teljesek – próbáld újra pár perc múlva.",

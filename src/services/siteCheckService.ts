@@ -118,6 +118,8 @@ export type SiteCheckEffort = "small" | "medium" | "large";
 export type SiteCheckAction = {
   title: string;
   why: string;
+  // What concretely to change; older answers have none.
+  how?: string;
   effort: SiteCheckEffort;
   refs: string[];
 };
@@ -151,12 +153,13 @@ function asSummary(body: unknown): SiteCheckSummary | null {
       Boolean(action) &&
       typeof action.title === "string" &&
       typeof action.why === "string" &&
+      (action.how === undefined || typeof action.how === "string") &&
       EFFORTS.includes(action.effort) &&
       Array.isArray(action.refs) &&
       action.refs.length > 0 &&
       action.refs.every((ref: unknown) => typeof ref === "string")
   );
-  return { summary, actions: valid.slice(0, 3) };
+  return { summary, actions: valid.slice(0, 5) };
 }
 
 // The summary, or null when there is none (feature off, Gemini failing, the

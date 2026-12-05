@@ -28,6 +28,30 @@ describe("SiteCheckSummary", () => {
     expect(screen.queryByText("Közérthetően")).toBeNull();
   });
 
+  it("shows the summary in paragraphs and what to change for each action", async () => {
+    const detailed: Summary = {
+      summary: "Gyors oldal.\n\nJó a SEO.\n\nHiányzik a sütibanner.",
+      actions: [
+        {
+          title: "Tegyél ki sütibannert",
+          why: "Bírság.",
+          how: "Kérj hozzájárulást a mérőkódok előtt.",
+          effort: "small",
+          refs: ["privacy.consent"],
+        },
+      ],
+    };
+    const { container } = await renderWithI18n(
+      <SiteCheckSummary summary={detailed} loading={false} />
+    );
+
+    expect(screen.getByText("Gyors oldal.").tagName).toBe("P");
+    expect(screen.getByText("Hiányzik a sütibanner.")).toBeInTheDocument();
+    expect(container.querySelectorAll("section p").length).toBeGreaterThanOrEqual(3);
+    expect(screen.getByText("Hogyan:")).toBeInTheDocument();
+    expect(screen.getByText("Kérj hozzájárulást a mérőkódok előtt.")).toBeInTheDocument();
+  });
+
   it("says so when no summary could be written", async () => {
     await renderWithI18n(<SiteCheckSummary summary={null} loading={false} failed />);
 

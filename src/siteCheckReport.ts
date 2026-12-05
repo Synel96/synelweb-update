@@ -5,7 +5,7 @@ import {
   describePlatform,
   sortAuditItems,
 } from "@/src/siteCheckAudit";
-import type { SiteCheckResult } from "@/src/services/siteCheckService";
+import type { SiteCheckResult, SiteCheckSummary } from "@/src/services/siteCheckService";
 import type { AppLang } from "@/src/services/serviceCardsService";
 
 // A branded A4 PDF of a website check, built in the browser. jsPDF and the
@@ -62,7 +62,8 @@ export async function downloadSiteCheckReport(
   result: SiteCheckResult,
   t: TFunction,
   lang: AppLang,
-  checkedAt: Date = new Date()
+  checkedAt: Date = new Date(),
+  summary: SiteCheckSummary | null = null
 ) {
   const [{ jsPDF }, ...fonts] = await Promise.all([
     import("jspdf"),
@@ -108,6 +109,30 @@ export async function downloadSiteCheckReport(
     doc.setDrawColor(COLORS.line[0], COLORS.line[1], COLORS.line[2]);
     doc.line(margin, y, pageWidth - margin, y);
     y += 6;
+  };
+
+  const drawFooter = () => {
+    const top = 297 - 34;
+    doc.setFillColor(COLORS.surface[0], COLORS.surface[1], COLORS.surface[2]);
+    doc.rect(0, top, pageWidth, 34, "F");
+    const saved = y;
+    y = top + 10;
+    text(t("siteCheck.cta.title"), margin, 12, { bold: true, color: [255, 255, 255] });
+    y += 6.5;
+    text(t("siteCheck.pdf.contact"), margin, 9.5, { color: COLORS.warm });
+    y += 9;
+    text(t("siteCheck.pdf.footerNote"), margin, 7.5, {
+      color: [160, 166, 180],
+      maxWidth: contentWidth,
+    });
+    y = saved;
+  };
+  // Starts a new page when the next block wouldn't fit above the footer.
+  const ensureSpace = (needed: number) => {
+    if (y + needed <= 297 - 40) return;
+    drawFooter();
+    doc.addPage();
+    y = 18;
   };
 
   // Header: the wordmark on the brand's dark surface.
@@ -180,6 +205,39 @@ export async function downloadSiteCheckReport(
   });
   y += 27;
 
+  // "In plain words": the AI summary, when the page had one.
+  if (summary) {
+    sectionTitle(t("siteCheck.summary.title"));
+    const lines = text(summary.summary, margin, 10, { maxWidth: contentWidth });
+    y += lines * 4.8;
+    if (summary.actions.length > 0) {
+      y += 2;
+      text(t("siteCheck.summary.actionsTitle"), margin, 9.5, { bold: true });
+      y += 5.5;
+      summary.actions.forEach((action, index) => {
+        ensureSpace(16);
+        const titleLines = text(`${index + 1}. ${action.title}`, margin, 10, {
+          bold: true,
+          maxWidth: contentWidth - 34,
+        });
+        text(t(`siteCheck.summary.effort.${action.effort}`), pageWidth - margin, 8.5, {
+          bold: true,
+          align: "right",
+          color: COLORS.warm,
+        });
+        y += titleLines * 4.6;
+        const whyLines = text(action.why, margin + 4, 8.5, {
+          color: COLORS.muted,
+          maxWidth: contentWidth - 4,
+        });
+        y += whyLines * 4 + 2.4;
+      });
+    }
+    text(t("siteCheck.summary.aiNote"), margin, 7.5, { color: COLORS.muted });
+    y += 2;
+  }
+
+  ensureSpace(30);
   sectionTitle(t("siteCheck.fieldTitle"));
   if (result.field.length > 0) {
     for (const metric of result.field) {
@@ -214,8 +272,10 @@ export async function downloadSiteCheckReport(
   }
 
   if (result.lab.length > 0) {
+    ensureSpace(30);
     sectionTitle(t("siteCheck.labTitle"));
     for (const metric of result.lab) {
+      ensureSpace(7);
       text(metric.title, margin, 10);
       const color =
         metric.score === null
@@ -230,9 +290,11 @@ export async function downloadSiteCheckReport(
     }
   }
 
+  ensureSpace(30);
   sectionTitle(t("siteCheck.opportunitiesTitle"));
   if (result.opportunities.length > 0) {
     result.opportunities.forEach((item, index) => {
+      ensureSpace(14);
       const label =
         item.savingsMs >= 100
           ? t("siteCheck.savings", {
@@ -268,22 +330,6 @@ export async function downloadSiteCheckReport(
     { group: "tech" as const, items: result.tech ?? [], title: "siteCheck.audit.techTitle" },
   ].filter((section) => section.items.length > 0);
   const a11yIssues = result.accessibilityIssues ?? [];
-  const drawFooter = () => {
-    const top = 297 - 34;
-    doc.setFillColor(COLORS.surface[0], COLORS.surface[1], COLORS.surface[2]);
-    doc.rect(0, top, pageWidth, 34, "F");
-    const saved = y;
-    y = top + 10;
-    text(t("siteCheck.cta.title"), margin, 12, { bold: true, color: [255, 255, 255] });
-    y += 6.5;
-    text(t("siteCheck.pdf.contact"), margin, 9.5, { color: COLORS.warm });
-    y += 9;
-    text(t("siteCheck.pdf.footerNote"), margin, 7.5, {
-      color: [160, 166, 180],
-      maxWidth: contentWidth,
-    });
-    y = saved;
-  };
   if (auditSections.length > 0 || a11yIssues.length > 0) {
     drawFooter();
     doc.addPage();

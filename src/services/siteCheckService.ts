@@ -108,3 +108,78 @@ export async function runSiteCheck(
   if (response.status === 429) throw new SiteCheckFailure("throttled");
   throw new SiteCheckFailure("busy");
 }
+
+// The plain-language AI summary of a check (Google Gemini on the server),
+// asked for after the measured results are on screen. Each action points at
+// measured items by reference ("seo.title", "a11y.image-alt"); see
+// siteCheckAnchorId for where they are on the page.
+export type SiteCheckEffort = "small" | "medium" | "large";
+
+export type SiteCheckAction = {
+  title: string;
+  why: string;
+  effort: SiteCheckEffort;
+  refs: string[];
+};
+
+export type SiteCheckSummary = {
+  summary: string;
+  actions: SiteCheckAction[];
+};
+
+const EXPLAIN_TIMEOUT_MS = 30_000;
+// The server answers 202 while another request is already writing the same
+// summary: ask again a little later, a few times.
+const EXPLAIN_RETRIES = 3;
+const EXPLAIN_RETRY_MS = 2_000;
+const EFFORTS: readonly SiteCheckEffort[] = ["small", "medium", "large"];
+
+function wait(ms: number) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function asSummary(body: unknown): SiteCheckSummary | null {
+  if (!body || typeof body !== "object") return null;
+  const { summary, actions } = body as { summary?: unknown; actions?: unknown };
+  if (typeof summary !== "string" || !summary.trim()) return null;
+  const valid = (Array.isArray(actions) ? actions : []).filter(
+    (action): action is SiteCheckAction =>
+      Boolean(action) &&
+      typeof action.title === "string" &&
+      typeof action.why === "string" &&
+      EFFORTS.includes(action.effort) &&
+      Array.isArray(action.refs) &&
+      action.refs.length > 0 &&
+      action.refs.every((ref: unknown) => typeof ref === "string")
+  );
+  return { summary, actions: valid.slice(0, 3) };
+}
+
+// The summary, or null when there is none (feature off, Gemini failing, the
+// check expired, anything else): the page then simply shows no summary.
+export async function explainSiteCheck(
+  url: string,
+  strategy: SiteCheckStrategy,
+  lang: AppLang
+): Promise<SiteCheckSummary | null> {
+  for (let attempt = 0; attempt <= EXPLAIN_RETRIES; attempt += 1) {
+    if (attempt > 0) await wait(EXPLAIN_RETRY_MS);
+    try {
+      const response = await fetchWithTimeout(
+        `${resolveApiBaseUrl()}/api/site-check/explain/`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({ url, strategy, lang }),
+        },
+        EXPLAIN_TIMEOUT_MS
+      );
+      if (response.status === 202) continue;
+      if (!response.ok) return null;
+      return asSummary(await response.json());
+    } catch {
+      return null;
+    }
+  }
+  return null;
+}

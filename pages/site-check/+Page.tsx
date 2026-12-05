@@ -139,6 +139,8 @@ export default function Page() {
   const [pdfFailed, setPdfFailed] = useState(false);
   const [summary, setSummary] = useState<SiteCheckSummaryData | null>(null);
   const [isSummarising, setIsSummarising] = useState(false);
+  // The summary was asked for and none came: the card says so.
+  const [summaryFailed, setSummaryFailed] = useState(false);
   const [phase, setPhase] = useState<SiteCheckPhase>("measuring");
   const [elapsedSeconds, setElapsedSeconds] = useState(0);
   const resultRef = useRef<HTMLDivElement | null>(null);
@@ -204,14 +206,17 @@ export default function Page() {
     setCheckedAt(new Date());
     if (early) {
       setSummary(early.value);
+      setSummaryFailed(early.value === null);
       setIsSummarising(false);
       return;
     }
     setSummary(null);
+    setSummaryFailed(false);
     setIsSummarising(true);
     const late = await pending;
     if (request !== summaryRequest.current) return;
     setSummary(late);
+    setSummaryFailed(late === null);
     setIsSummarising(false);
   };
 
@@ -414,7 +419,7 @@ export default function Page() {
               </p>
             ) : null}
 
-            <SiteCheckSummary summary={summary} loading={isSummarising} />
+            <SiteCheckSummary summary={summary} loading={isSummarising} failed={summaryFailed} />
 
             {/* Equal-width tiles, whatever the length of the label. */}
             <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">

@@ -1460,6 +1460,7 @@
       "actionsTitle": "The most important things to do",
       "showDetail": "Show the measured result",
       "aiNote": "AI summary – the detailed, measured results are below.",
+      "failed": "We couldn't write an AI summary this time. The measured results below are complete – try again in a few minutes.",
       "effort": {
         "small": "Small job",
         "medium": "Medium job",

@@ -28,6 +28,13 @@ describe("SiteCheckSummary", () => {
     expect(screen.queryByText("Közérthetően")).toBeNull();
   });
 
+  it("says so when no summary could be written", async () => {
+    await renderWithI18n(<SiteCheckSummary summary={null} loading={false} failed />);
+
+    expect(screen.getByText(/Most nem sikerült AI-összefoglalót készíteni/)).toBeInTheDocument();
+    expect(screen.queryByText("Közérthetően")).toBeNull();
+  });
+
   it("shows the summary, the numbered actions in order with their effort and the AI note", async () => {
     const { container } = await renderWithI18n(
       <SiteCheckSummary summary={SUMMARY} loading={false} />

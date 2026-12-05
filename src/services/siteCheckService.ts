@@ -127,7 +127,8 @@ export type SiteCheckSummary = {
   actions: SiteCheckAction[];
 };
 
-const EXPLAIN_TIMEOUT_MS = 30_000;
+// Above the backend's 45 s Gemini timeout, so the server gives up first.
+const EXPLAIN_TIMEOUT_MS = 60_000;
 // The server answers 202 while another request is already writing the same
 // summary: ask again a little later, a few times.
 const EXPLAIN_RETRIES = 3;

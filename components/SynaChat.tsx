@@ -193,15 +193,20 @@ export function SynaChat({
               </SynaBubble>
               {entry.declined ? (
                 <SynaBubble photo>
-                  <img
-                    src={ANDOR_PHOTO}
-                    alt={t("aiChatbotPage.chat.andorAlt")}
-                    width={480}
-                    height={853}
-                    loading="lazy"
-                    onLoad={scrollToEnd}
-                    className="block h-auto w-40 rounded-xl sm:w-44"
-                  />
+                  <figure>
+                    <img
+                      src={ANDOR_PHOTO}
+                      alt={t("aiChatbotPage.chat.andorAlt")}
+                      width={480}
+                      height={853}
+                      loading="lazy"
+                      onLoad={scrollToEnd}
+                      className="block h-auto w-40 rounded-xl sm:w-44"
+                    />
+                    <figcaption className="w-40 px-1.5 pt-1.5 pb-0.5 text-sm leading-5 text-white/80 sm:w-44">
+                      {t("aiChatbotPage.chat.andorCaption")}
+                    </figcaption>
+                  </figure>
                 </SynaBubble>
               ) : null}
             </Fragment>

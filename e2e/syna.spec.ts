@@ -80,6 +80,7 @@ test.describe("Syna, the floating assistant", () => {
     // Loaded, and fits in the chat.
     expect(await photo.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
     await expect(photo).toBeInViewport();
+    await expect(page.getByText("Andor, a macskám sem érti a kérdést")).toBeVisible();
   });
 
   test("explains a rate limit", async ({ page }) => {

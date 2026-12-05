@@ -1560,7 +1560,8 @@
       "open": "Ask Syna, the AI assistant",
       "close": "Close chat",
       "privacy": "Privacy policy (Hungarian)",
-      "andorAlt": "Andor, Szilveszter's hairless cat, staring wide-eyed into the camera"
+      "andorAlt": "Andor, Szilveszter's hairless cat, staring wide-eyed into the camera",
+      "andorCaption": "Andor, my cat, doesn't get the question either 🐾"
     },
     "why": {
       "label": "Why it pays off",

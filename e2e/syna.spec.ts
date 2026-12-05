@@ -61,6 +61,27 @@ test.describe("Syna, the floating assistant", () => {
     await expect(input).toHaveValue("Mit tartalmaz az üzemeltetés?");
   });
 
+  test("sends Andor's photo after turning down an off-topic question", async ({ page }) => {
+    await mockApi(page, "assistant/chat/", {
+      body: {
+        reply: "Ebben nem tudok segíteni, de a weboldaladban igen!",
+        cta: "none",
+        declined: true,
+      },
+    });
+    await page.goto("/hu/");
+    await page.getByRole("button", { name: OPEN }).click();
+    const input = page.getByRole("textbox", { name: "Kérdés Synának" });
+    await input.fill("Ki nyerte tegnap a meccset?");
+    await input.press("Enter");
+
+    const photo = page.getByRole("img", { name: /Andor/ });
+    await expect(photo).toBeVisible();
+    // Loaded, and fits in the chat.
+    expect(await photo.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+    await expect(photo).toBeInViewport();
+  });
+
   test("explains a rate limit", async ({ page }) => {
     await mockApi(page, "assistant/chat/", { status: 429, body: {} });
     await page.goto("/hu/szolgaltatasok");

@@ -1460,6 +1460,7 @@
       "loading": "Zusammenfassung wird erstellt…",
       "actionsTitle": "Die wichtigsten Aufgaben",
       "showDetail": "Gemessenes Ergebnis zeigen",
+      "how": "So geht's:",
       "aiNote": "KI-Zusammenfassung – die detaillierten Messergebnisse finden Sie unten.",
       "failed": "Eine KI-Zusammenfassung konnte diesmal nicht erstellt werden. Die Messergebnisse unten sind vollständig – versuchen Sie es in ein paar Minuten erneut.",
       "effort": {

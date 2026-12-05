@@ -55,7 +55,15 @@ export function SiteCheckSummary({
               {t("siteCheck.summary.title")}
             </h3>
           </div>
-          <p className="mt-3 text-base leading-7 text-pretty text-white/85">{summary.summary}</p>
+          <div className="mt-3 space-y-3 text-base leading-7 text-pretty text-white/85">
+            {summary.summary
+              .split(/\n\s*\n/)
+              .map((paragraph) => paragraph.trim())
+              .filter(Boolean)
+              .map((paragraph, index) => (
+                <p key={index}>{paragraph}</p>
+              ))}
+          </div>
 
           {summary.actions.length > 0 ? (
             <>
@@ -86,6 +94,14 @@ export function SiteCheckSummary({
                           </span>
                         </span>
                         <span className="mt-1 block leading-6 text-white/72">{action.why}</span>
+                        {action.how ? (
+                          <span className="mt-1.5 block leading-6 text-white/85">
+                            <span className="font-semibold text-(--color-secondary-warm)">
+                              {t("siteCheck.summary.how")}{" "}
+                            </span>
+                            {action.how}
+                          </span>
+                        ) : null}
                         <span className="mt-1.5 inline-flex items-center gap-1 text-xs font-semibold text-(--accent)">
                           <ArrowDownIcon className="size-3" aria-hidden="true" />
                           {t("siteCheck.summary.showDetail")}

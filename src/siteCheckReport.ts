@@ -230,7 +230,15 @@ export async function downloadSiteCheckReport(
           color: COLORS.muted,
           maxWidth: contentWidth - 4,
         });
-        y += whyLines * 4 + 2.4;
+        y += whyLines * 4;
+        if (action.how) {
+          ensureSpace(8);
+          const howLines = text(`${t("siteCheck.summary.how")} ${action.how}`, margin + 4, 8.5, {
+            maxWidth: contentWidth - 4,
+          });
+          y += howLines * 4;
+        }
+        y += 2.4;
       });
     }
     text(t("siteCheck.summary.aiNote"), margin, 7.5, { color: COLORS.muted });

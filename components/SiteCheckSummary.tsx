@@ -1,4 +1,4 @@
-import { ArrowDownIcon, SparklesIcon } from "lucide-react";
+import { ArrowDownIcon, SparklesIcon, TriangleAlertIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import type { SiteCheckEffort, SiteCheckSummary as Summary } from "@/src/services/siteCheckService";
 import { scrollToSiteCheckItem } from "@/src/siteCheckAnchors";
@@ -11,15 +11,17 @@ const EFFORT_CLASS: Record<SiteCheckEffort, string> = {
 };
 
 // "In plain words": the AI summary above the measured results. While it is
-// being written a skeleton holds its place; when there is none (feature off,
-// Gemini failing) nothing is shown at all. Each action jumps to the first
+// being written a skeleton holds its place; when none could be written
+// (Gemini failing, timing out) a short note says so. Each action jumps to the first
 // measured item it refers to.
 export function SiteCheckSummary({
   summary,
   loading,
+  failed = false,
 }: {
   summary: Summary | null;
   loading: boolean;
+  failed?: boolean;
 }) {
   const { t } = useTranslation();
 
@@ -98,6 +100,11 @@ export function SiteCheckSummary({
 
           <p className="mt-4 text-xs text-white/50">{t("siteCheck.summary.aiNote")}</p>
         </section>
+      ) : failed ? (
+        <p className="mt-6 flex items-start gap-2.5 rounded-2xl border border-amber-300/30 bg-amber-400/8 px-4 py-3 text-sm leading-6 text-amber-100/90">
+          <TriangleAlertIcon className="mt-0.5 size-4 shrink-0 text-amber-300" aria-hidden="true" />
+          {t("siteCheck.summary.failed")}
+        </p>
       ) : null}
     </div>
   );

@@ -1462,6 +1462,7 @@
       "actionsTitle": "A legfontosabb teendők",
       "showDetail": "Mutasd a mért eredményt",
       "aiNote": "AI-összefoglaló – a részletes, mért eredmények lent.",
+      "failed": "Most nem sikerült AI-összefoglalót készíteni. A mért eredmények lent teljesek – próbáld újra pár perc múlva.",
       "effort": {
         "small": "Kis munka",
         "medium": "Közepes munka",

@@ -155,12 +155,13 @@ describe("site check page", () => {
       finish({ summary: "Később jött.", actions: [] });
       expect(await screen.findByText("Később jött.")).toBeInTheDocument();
       expect(screen.queryByText("Összefoglaló készül…")).toBeNull();
+      expect(screen.queryByText(/Most nem sikerült/)).toBeNull();
     } finally {
       vi.useRealTimers();
     }
   });
 
-  it("shows no summary card when there is no summary", async () => {
+  it("says so when no summary could be written", async () => {
     runSiteCheck.mockResolvedValue(RESULT);
     explainSiteCheck.mockResolvedValue(null);
     await renderWithI18n(<Page />);
@@ -170,6 +171,7 @@ describe("site check page", () => {
     expect(await screen.findByText("pelda.hu · Mobil")).toBeInTheDocument();
     await waitFor(() => expect(screen.queryByText("Összefoglaló készül…")).toBeNull());
     expect(screen.queryByText("Közérthetően")).toBeNull();
+    expect(screen.getByText(/Most nem sikerült AI-összefoglalót készíteni/)).toBeInTheDocument();
     expect(screen.queryByRole("alert")).toBeNull();
   });
 

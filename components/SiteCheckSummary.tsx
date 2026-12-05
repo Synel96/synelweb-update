@@ -29,7 +29,7 @@ export function SiteCheckSummary({
     <div aria-live="polite" aria-busy={loading}>
       {loading ? (
         <section
-          className="fancy-card mt-6 rounded-2xl p-5 sm:p-6"
+          className="mt-8 rounded-2xl border-l-2 border-(--accent)/70 bg-white/[0.035] py-5 pr-4 pl-5 sm:pr-6 sm:pl-6"
           aria-label={t("siteCheck.summary.title")}
         >
           <p className="flex items-center gap-2 text-sm font-medium text-white/75">
@@ -44,7 +44,7 @@ export function SiteCheckSummary({
         </section>
       ) : summary ? (
         <section
-          className="fancy-card mt-6 rounded-2xl p-5 sm:p-6"
+          className="mt-8 rounded-2xl border-l-2 border-(--accent)/70 bg-white/[0.035] py-5 pr-4 pl-5 sm:pr-6 sm:pl-6"
           aria-labelledby="site-check-summary-title"
         >
           <div className="flex items-center gap-3">
@@ -70,13 +70,13 @@ export function SiteCheckSummary({
               <h4 className="mt-5 text-sm font-semibold tracking-wide text-white/70 uppercase">
                 {t("siteCheck.summary.actionsTitle")}
               </h4>
-              <ol className="mt-2 space-y-2">
+              <ol className="mt-2 divide-y divide-white/8">
                 {summary.actions.map((action, index) => (
                   <li key={`${index}-${action.title}`}>
                     <button
                       type="button"
                       onClick={() => scrollToSiteCheckItem(action.refs[0], !prefersReducedMotion())}
-                      className="flex w-full gap-3 rounded-xl border border-white/10 bg-white/4 px-4 py-3 text-left text-sm transition-colors hover:border-white/25 focus-visible:border-white/40"
+                      className="-mx-2 flex w-[calc(100%+1rem)] gap-3 rounded-xl px-2 py-4 text-left text-sm transition-colors hover:bg-white/5 focus-visible:bg-white/8"
                     >
                       <span
                         className="flex size-7 shrink-0 items-center justify-center rounded-full bg-linear-135 from-(--color-secondary-warm) to-(--accent) text-xs font-bold text-[#140814] tabular-nums"

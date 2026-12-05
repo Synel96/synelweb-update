@@ -392,11 +392,11 @@ export default function Page() {
       </section>
 
       {result ? (
-        <section className="mx-auto w-full max-w-5xl px-6 pb-16 sm:pb-20">
+        <section className="mx-auto w-full max-w-5xl px-5 pb-16 sm:px-6 sm:pb-20">
           <div
             ref={resultRef}
             tabIndex={-1}
-            className="fancy-card scroll-mt-28 rounded-3xl p-6 outline-none sm:p-8"
+            className="fancy-card card-on-wide scroll-mt-28 rounded-3xl py-2 outline-none sm:p-8"
           >
             <p className="text-xs font-semibold tracking-[0.18em] text-(--color-secondary-warm) uppercase">
               {t("siteCheck.resultTitle")}
@@ -579,10 +579,12 @@ export default function Page() {
                       <li
                         key={issue.id}
                         id={siteCheckAnchorId(`a11y.${issue.id}`)}
-                        className="scroll-mt-28 rounded-xl border border-white/10 bg-white/4 px-4 py-3 text-sm"
+                        className="min-w-0 scroll-mt-28 rounded-xl border border-white/10 bg-white/4 px-4 py-3 text-sm"
                       >
                         <div className="flex items-start justify-between gap-3">
-                          <p className="font-medium text-white">{issue.title}</p>
+                          <p className="min-w-0 font-medium break-words text-white">
+                            {issue.title}
+                          </p>
                           {issue.count > 0 ? (
                             <span className="shrink-0 rounded-full border border-rose-300/30 bg-rose-400/10 px-2 py-0.5 text-xs font-semibold whitespace-nowrap text-rose-200">
                               {t("siteCheck.a11y.count", { count: issue.count })}

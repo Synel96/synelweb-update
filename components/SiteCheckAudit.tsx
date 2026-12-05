@@ -166,10 +166,10 @@ export function SiteCheckAudit({
   return (
     <details
       id={siteCheckAnchorId(group)}
-      className="group/audit mt-6 scroll-mt-28 rounded-2xl border border-white/10 bg-white/3 transition-colors open:bg-white/[0.045]"
+      className="group/audit mt-8 scroll-mt-28 transition-colors sm:mt-6 sm:rounded-2xl sm:border sm:border-white/10 sm:bg-white/3 sm:open:bg-white/[0.045]"
       open={hasProblems}
     >
-      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-4 sm:px-5 [&::-webkit-details-marker]:hidden">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 py-4 sm:px-5 [&::-webkit-details-marker]:hidden">
         <span className="flex min-w-0 items-center gap-3">
           <SectionIcon Icon={GROUP_ICON[group]} />
           <span className="min-w-0">
@@ -204,7 +204,7 @@ export function SiteCheckAudit({
         />
       </summary>
 
-      <div className="px-4 pb-5 sm:px-5">
+      <div className="pb-5 sm:px-5">
         <p className="border-t border-white/8 pt-4 text-sm text-white/65">
           {t(`siteCheck.audit.${group}Text`)}
         </p>
@@ -257,7 +257,7 @@ export function SiteCheckPlatform({ platform }: { platform: SitePlatform }) {
   const { headline, note } = describePlatform(platform, t);
 
   return (
-    <section className="mt-8 flex gap-3 rounded-2xl border border-white/10 bg-white/3 px-4 py-4 sm:px-5">
+    <section className="mt-10 flex gap-3 border-t border-white/8 pt-6 sm:mt-8 sm:rounded-2xl sm:border sm:border-white/10 sm:bg-white/3 sm:px-5 sm:py-4">
       <SectionIcon Icon={LayersIcon} />
       <div className="min-w-0">
         <h3 className="text-base font-semibold text-white">
@@ -290,7 +290,7 @@ export function SiteCheckScreens({
     });
 
   return (
-    <section className="mt-8 rounded-2xl border border-white/10 bg-white/3 px-4 py-5 sm:px-5">
+    <section className="mt-10 border-t border-white/8 pt-6 sm:mt-8 sm:rounded-2xl sm:border sm:border-white/10 sm:bg-white/3 sm:px-5 sm:py-5">
       <div className="flex items-center gap-3">
         <SectionIcon Icon={strategy === "mobile" ? SmartphoneIcon : MonitorIcon} />
         <div>

@@ -8,7 +8,8 @@ export type SynaMessage = { role: SynaRole; text: string };
 export type SynaCta = "none" | "quote" | "contact" | "services" | "siteCheck";
 
 export type SynaAnswer =
-  | { kind: "reply"; reply: string; cta: SynaCta }
+  // declined: she turned the question down, as it isn't about SynelWeb.
+  | { kind: "reply"; reply: string; cta: SynaCta; declined: boolean }
   // No answer now (Gemini out of quota or failing, network trouble).
   | { kind: "failed" }
   // Too many questions in a row from this visitor.
@@ -42,13 +43,18 @@ export async function askSyna(messages: SynaMessage[], lang: AppLang): Promise<S
   }
   if (response.status === 429) return { kind: "busy" };
   try {
-    const data = (await response.json()) as { reply?: unknown; cta?: unknown; error?: unknown };
+    const data = (await response.json()) as {
+      reply?: unknown;
+      cta?: unknown;
+      declined?: unknown;
+      error?: unknown;
+    };
     if (response.status === 400 && data.error === "too_long") return { kind: "tooLong" };
     if (!response.ok || typeof data.reply !== "string" || !data.reply.trim()) {
       return { kind: "failed" };
     }
     const cta = CTAS.includes(data.cta as SynaCta) ? (data.cta as SynaCta) : "none";
-    return { kind: "reply", reply: data.reply.trim(), cta };
+    return { kind: "reply", reply: data.reply.trim(), cta, declined: data.declined === true };
   } catch {
     return { kind: "failed" };
   }

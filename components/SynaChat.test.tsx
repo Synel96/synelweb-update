@@ -31,7 +31,12 @@ describe("SynaChat", () => {
   });
 
   it("asks a suggested question and shows the answer with its next step", async () => {
-    ask.mockResolvedValue({ kind: "reply", reply: "150 000 Ft-tól.", cta: "quote" });
+    ask.mockResolvedValue({
+      kind: "reply",
+      reply: "150 000 Ft-tól.",
+      cta: "quote",
+      declined: false,
+    });
     await renderWithI18n(<SynaChat lang="hu" />);
 
     fireEvent.click(screen.getByRole("button", { name: "Mennyibe kerül egy landing oldal?" }));
@@ -51,9 +56,54 @@ describe("SynaChat", () => {
     expect(screen.queryByRole("button", { name: "Hogyan zajlik egy projekt?" })).toBeNull();
   });
 
+  it("sends Andor's photo after turning down an off-topic question", async () => {
+    ask.mockResolvedValueOnce({
+      kind: "reply",
+      reply: "Ebben nem segíthetek.",
+      cta: "none",
+      declined: true,
+    });
+    ask.mockResolvedValueOnce({
+      kind: "reply",
+      reply: "Négy lépésben.",
+      cta: "none",
+      declined: false,
+    });
+    await renderWithI18n(<SynaChat lang="hu" />);
+
+    fireEvent.change(screen.getByRole("textbox"), { target: { value: "Ki nyerte a meccset?" } });
+    fireEvent.click(screen.getByRole("button", { name: "Küldés" }));
+
+    expect(await screen.findByText("Ebben nem segíthetek.")).toBeInTheDocument();
+    const photos = screen.getAllByRole("img", { name: /Andor/ });
+    expect(photos).toHaveLength(1);
+    expect(photos[0]).toHaveAttribute("src", "/syna/andor.webp");
+
+    // An on-topic answer comes without it, and the photo isn't sent to Syna.
+    fireEvent.change(screen.getByRole("textbox"), {
+      target: { value: "Hogyan zajlik egy projekt?" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Küldés" }));
+    expect(await screen.findByText("Négy lépésben.")).toBeInTheDocument();
+    expect(screen.getAllByRole("img", { name: /Andor/ })).toHaveLength(1);
+    expect(ask).toHaveBeenLastCalledWith(
+      [
+        { role: "user", text: "Ki nyerte a meccset?" },
+        { role: "assistant", text: "Ebben nem segíthetek." },
+        { role: "user", text: "Hogyan zajlik egy projekt?" },
+      ],
+      "hu"
+    );
+  });
+
   it("sends the whole conversation with the next question", async () => {
-    ask.mockResolvedValueOnce({ kind: "reply", reply: "Szia!", cta: "none" });
-    ask.mockResolvedValueOnce({ kind: "reply", reply: "Négy lépésben.", cta: "none" });
+    ask.mockResolvedValueOnce({ kind: "reply", reply: "Szia!", cta: "none", declined: false });
+    ask.mockResolvedValueOnce({
+      kind: "reply",
+      reply: "Négy lépésben.",
+      cta: "none",
+      declined: false,
+    });
     await renderWithI18n(<SynaChat lang="hu" />);
 
     typeAndSend("Szia");
@@ -82,7 +132,7 @@ describe("SynaChat", () => {
   });
 
   it("offers a new conversation when it gets too long", async () => {
-    ask.mockResolvedValue({ kind: "reply", reply: "Válasz", cta: "none" });
+    ask.mockResolvedValue({ kind: "reply", reply: "Válasz", cta: "none", declined: false });
     await renderWithI18n(<SynaChat lang="hu" />);
 
     for (let question = 1; question <= 6; question += 1) {

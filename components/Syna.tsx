@@ -17,11 +17,24 @@ export function SynaAvatar({ small = false }: { small?: boolean }) {
   );
 }
 
-export function SynaBubble({ children, first = false }: { children: ReactNode; first?: boolean }) {
+// photo: a picture she sends after a message, a moment later.
+export function SynaBubble({
+  children,
+  first = false,
+  photo = false,
+}: {
+  children: ReactNode;
+  first?: boolean;
+  photo?: boolean;
+}) {
   return (
-    <div className="syna-in flex items-end gap-2.5">
+    <div className={`flex items-end gap-2.5 ${photo ? "syna-in-late" : "syna-in"}`}>
       <span className="hidden w-7 shrink-0 sm:block">{first ? <SynaAvatar small /> : null}</span>
-      <div className="max-w-full min-w-0 rounded-2xl rounded-bl-md border border-white/10 bg-white/[0.06] px-4 py-3 text-[0.95rem] leading-7 text-pretty text-white/88 sm:max-w-[85%]">
+      <div
+        className={`max-w-full min-w-0 rounded-2xl rounded-bl-md border border-white/10 bg-white/[0.06] text-[0.95rem] leading-7 text-pretty text-white/88 sm:max-w-[85%] ${
+          photo ? "p-1.5" : "px-4 py-3"
+        }`}
+      >
         {children}
       </div>
     </div>

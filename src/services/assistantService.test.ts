@@ -16,10 +16,16 @@ describe("askSyna", () => {
       kind: "reply",
       reply: "Szia!",
       cta: "quote",
+      declined: false,
     });
     const [url, init] = vi.mocked(fetch).mock.calls[0];
     expect(String(url)).toMatch(/\/api\/assistant\/chat\/$/);
     expect(JSON.parse(String(init?.body))).toEqual({ lang: "hu", messages: QUESTION });
+  });
+
+  it("says when she turned the question down", async () => {
+    respond(200, { reply: "Ebben nem segíthetek.", cta: "none", declined: true });
+    await expect(askSyna(QUESTION, "hu")).resolves.toMatchObject({ declined: true });
   });
 
   it("treats an unknown next step as none", async () => {

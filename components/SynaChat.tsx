@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState, type FormEvent } from "react";
+import { Fragment, useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { ArrowRightIcon, RotateCcwIcon, SendHorizontalIcon, XIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { trackEvent } from "@/src/analytics";
@@ -14,7 +14,11 @@ import {
 } from "@/src/services/assistantService";
 import { SynaAvatar, SynaBubble, SynaTyping, SynaUserBubble } from "./Syna";
 
-type Entry = SynaMessage & { cta?: SynaCta };
+type Entry = SynaMessage & { cta?: SynaCta; declined?: boolean };
+
+// After turning down an off-topic question, Syna sends a photo of Andor,
+// Szilveszter's cat.
+const ANDOR_PHOTO = "/syna/andor.webp";
 type Problem = "failed" | "busy" | "tooLong" | null;
 
 function ctaHref(cta: SynaCta, lang: SupportedLang) {
@@ -62,10 +66,11 @@ export function SynaChat({
   }, [autoFocus]);
 
   // Keep the newest message in view, inside the chat window only.
-  useEffect(() => {
+  const scrollToEnd = () => {
     const log = logRef.current;
     if (log) log.scrollTop = log.scrollHeight;
-  }, [entries, pending, problem]);
+  };
+  useEffect(scrollToEnd, [entries, pending, problem]);
 
   const send = async (text: string) => {
     const question = text.trim().slice(0, MAX_SYNA_QUESTION);
@@ -85,7 +90,10 @@ export function SynaChat({
         answer.kind === "reply" ? "reply" : answer.kind === "tooLong" ? "too_long" : answer.kind,
     });
     if (answer.kind === "reply") {
-      setEntries([...conversation, { role: "assistant", text: answer.reply, cta: answer.cta }]);
+      setEntries([
+        ...conversation,
+        { role: "assistant", text: answer.reply, cta: answer.cta, declined: answer.declined },
+      ]);
     } else {
       // Unanswered: the question goes back into the box, to ask again.
       setEntries(entries);
@@ -165,23 +173,38 @@ export function SynaChat({
           }
           const href = entry.cta ? ctaHref(entry.cta, lang) : null;
           return (
-            <SynaBubble key={index} first={entries[index - 1]?.role === "user"}>
-              <p className="whitespace-pre-line">{entry.text}</p>
-              {href && entry.cta ? (
-                <a
-                  href={href}
-                  onClick={() =>
-                    entry.cta === "quote"
-                      ? trackEvent("quote_cta_click", { location: "syna_chat" })
-                      : undefined
-                  }
-                  className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-(--color-secondary-warm) transition-colors hover:text-(--accent)"
-                >
-                  {t(`aiChatbotPage.chat.cta.${entry.cta}`)}
-                  <ArrowRightIcon className="size-3.5" aria-hidden="true" />
-                </a>
+            <Fragment key={index}>
+              <SynaBubble first={entries[index - 1]?.role === "user"}>
+                <p className="whitespace-pre-line">{entry.text}</p>
+                {href && entry.cta ? (
+                  <a
+                    href={href}
+                    onClick={() =>
+                      entry.cta === "quote"
+                        ? trackEvent("quote_cta_click", { location: "syna_chat" })
+                        : undefined
+                    }
+                    className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-(--color-secondary-warm) transition-colors hover:text-(--accent)"
+                  >
+                    {t(`aiChatbotPage.chat.cta.${entry.cta}`)}
+                    <ArrowRightIcon className="size-3.5" aria-hidden="true" />
+                  </a>
+                ) : null}
+              </SynaBubble>
+              {entry.declined ? (
+                <SynaBubble photo>
+                  <img
+                    src={ANDOR_PHOTO}
+                    alt={t("aiChatbotPage.chat.andorAlt")}
+                    width={480}
+                    height={853}
+                    loading="lazy"
+                    onLoad={scrollToEnd}
+                    className="block h-auto w-40 rounded-xl sm:w-44"
+                  />
+                </SynaBubble>
               ) : null}
-            </SynaBubble>
+            </Fragment>
           );
         })}
 

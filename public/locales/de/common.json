@@ -1499,5 +1499,132 @@
     "title": "Website + Google Ads zusammen",
     "text": "Bestellst du die Anzeigenbetreuung zusammen mit der Website, ist die Einrichtung des Google-Ads-Kontos kostenlos.",
     "cta": "Angebot anfordern"
+  },
+  "aiChatbotPage": {
+    "label": "KI-Chatbot-Entwicklung",
+    "title": "Ihr eigener KI-Assistent für Ihre Website",
+    "intro": "Ich entwickle KI-Chatbots für Websites, die aus Ihren eigenen Texten, Leistungen und häufigen Fragen lernen: Sie beantworten Ihren Besuchern rund um die Uhr Fragen und führen sie zur Angebotsanfrage.",
+    "introStrong": "Kein unberechenbarer Roboter, der alles beantwortet: Er spricht nur über Ihre Themen, erfindet keine Preise oder Versprechen und verweist an Sie, wenn er etwas nicht weiß.",
+    "cta": "Angebot anfragen",
+    "tryCta": "Syna ausprobieren",
+    "hubText": "Ein KI-Assistent in Ihrer Website, der nur über Ihr Unternehmen spricht, rund um die Uhr antwortet und Besucher zur Angebotsanfrage führt. Testen Sie Syna live.",
+    "hubLink": "Details und Live-Demo",
+    "demo": {
+      "label": "Live-Demo",
+      "title": "Fragen Sie Syna zu SynelWeb",
+      "text": "Syna ist der eigene KI-Assistent von SynelWeb. Sie funktioniert genau so, wie Ihr Chatbot funktionieren würde: Sie beantwortet nur Fragen zu SynelWeb und lehnt alles andere höflich ab.",
+      "points": [
+        "Empfiehlt anhand Ihrer Idee eine passende Leistung und erklärt, warum",
+        "Nennt den Einstiegspreis, wenn Sie wissen, welche Leistung Sie möchten",
+        "Verweist für den genauen Preis und die Details an mich",
+        "Antwortet auf Deutsch, Englisch und Ungarisch"
+      ]
+    },
+    "chat": {
+      "role": "KI-Assistentin · nur zu SynelWeb",
+      "greeting": "Hallo, ich bin Syna, die KI-Assistentin von SynelWeb! Fragen Sie mich gern zur Website-Erstellung, zu den Leistungen oder zum Ablauf eines Projekts.",
+      "suggestions": [
+        "Welche Website brauche ich?",
+        "Was kostet eine Landingpage?",
+        "Wie läuft ein Projekt ab?",
+        "Was beinhaltet die Betreuung?"
+      ],
+      "suggestionsLabel": "Vorgeschlagene Fragen",
+      "placeholder": "Ihre Frage…",
+      "inputLabel": "Frage an Syna",
+      "send": "Senden",
+      "typing": "Syna schreibt…",
+      "restart": "Neues Gespräch",
+      "note": "Syna ist eine KI und kann sich irren. Gespräche werden nicht gespeichert; bitte geben Sie hier keine persönlichen Daten ein.",
+      "cta": {
+        "quote": "Angebot anfragen",
+        "contact": "Kontakt aufnehmen",
+        "services": "Leistungen und Preise",
+        "siteCheck": "Kostenloser Website-Check"
+      },
+      "problem": {
+        "failed": "Ich konnte gerade nicht antworten. Bitte versuchen Sie es etwas später noch einmal oder schreiben Sie Szilveszter direkt.",
+        "busy": "Sie haben in kurzer Zeit viele Fragen gestellt. Machen wir eine Minute Pause, dann antworte ich gern weiter.",
+        "tooLong": "Dieses Gespräch hat seine Längengrenze erreicht. Beginnen Sie ein neues oder nehmen Sie für die Details Kontakt mit Szilveszter auf."
+      }
+    },
+    "why": {
+      "label": "Warum es sich lohnt",
+      "title": "Er antwortet, wenn Sie keine Zeit haben",
+      "items": {
+        "always": {
+          "title": "Rund um die Uhr erreichbar",
+          "text": "Auch abends und am Wochenende beantwortet er häufige Fragen sofort, damit Besucher nicht zur Konkurrenz weiterziehen."
+        },
+        "onTopic": {
+          "title": "Nur Ihre Themen",
+          "text": "Er spricht über Ihre Leistungen, Preise und Abläufe und lehnt alles andere höflich ab. Er sagt nichts Unpassendes in Ihrem Namen."
+        },
+        "leads": {
+          "title": "Aus Fragen werden Anfragen",
+          "text": "Am Ende des Gesprächs führt er den Besucher zu Ihrem Anfrageformular, einem Anruf oder einer Terminbuchung."
+        }
+      }
+    },
+    "features": {
+      "label": "Was Sie bekommen",
+      "title": "Ein Chatbot für Ihr Unternehmen",
+      "items": {
+        "knowledge": {
+          "title": "Arbeitet mit Ihrem Wissen",
+          "text": "Aus Ihrer Website, Ihrer Preisliste und Ihren häufigen Fragen stelle ich zusammen, was er wissen muss, und halte es aktuell."
+        },
+        "voice": {
+          "title": "In Ihrem Ton",
+          "text": "Per Du oder per Sie, locker oder förmlich: Er spricht so, wie Sie mit Ihren Kunden sprechen würden."
+        },
+        "languages": {
+          "title": "Mehrsprachig",
+          "text": "Er antwortet auf Deutsch, Englisch und Ungarisch, immer in der Sprache des Besuchers."
+        },
+        "guardrails": {
+          "title": "Sicherheitsgrenzen",
+          "text": "Er erfindet keine Preise, Fristen oder Versprechen und lässt sich nicht aus seiner Rolle bringen."
+        },
+        "handover": {
+          "title": "Übergabe an Sie",
+          "text": "Wenn eine Frage über ihn hinausgeht oder ein genaues Angebot nötig ist, verweist er auf Ihre Kontaktmöglichkeiten."
+        },
+        "design": {
+          "title": "Passt zu Ihrer Website",
+          "text": "Ein individuelles Chatfenster in Ihrem Design, auch auf dem Smartphone bequem."
+        }
+      }
+    },
+    "pricing": {
+      "label": "Preis",
+      "title": "Individuelles Angebot",
+      "text": "Der Preis hängt davon ab, was der Chatbot wissen soll, in wie vielen Sprachen er spricht und mit wie viel Besuchern wir rechnen. Schreiben Sie mir in ein paar Sätzen, was Sie machen, und ich schicke Ihnen ein konkretes Angebot."
+    },
+    "faq": {
+      "title": "Häufige Fragen",
+      "items": [
+        {
+          "q": "Kann der Chatbot Dinge erfinden?",
+          "a": "Ich richte ihn so ein, dass er nur aus dem vorgegebenen Wissen antwortet und, wenn er etwas nicht weiß, das sagt und an Sie verweist. Da es sich um künstliche Intelligenz handelt, wird neben seinen Antworten ein kurzer Hinweis angezeigt."
+        },
+        {
+          "q": "Darf er Preise nennen?",
+          "a": "Ja, wenn Sie möchten: zum Beispiel Einstiegspreise aus Ihrer Preisliste, mit dem Hinweis, dass der genaue Preis individuell ist. Wenn nicht, verweist er bei Preisfragen immer auf Ihre Kontaktmöglichkeiten."
+        },
+        {
+          "q": "Was brauchen Sie von mir?",
+          "a": "Eine Beschreibung Ihrer Leistungen, Ihre Preisliste (wenn gewünscht) und die Fragen, die Ihre Kunden am häufigsten stellen. Den Rest stelle ich zusammen."
+        },
+        {
+          "q": "Nur für Websites, die Sie erstellen?",
+          "a": "Am einfachsten lässt er sich in von mir erstellte Websites einbauen, aber auch andere Websites sind möglich. Das klären wir im Gespräch."
+        }
+      ]
+    },
+    "final": {
+      "title": "Holen Sie sich Ihre eigene Syna",
+      "text": "Schreiben Sie mir, was Sie machen und welche Fragen Sie am häufigsten bekommen, und ich zeige Ihnen, wie Ihr Chatbot sie beantworten würde."
+    }
   }
 }

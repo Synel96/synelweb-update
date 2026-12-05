@@ -75,6 +75,11 @@ export const PAGE_SEO: Record<SupportedLang, Record<KnownLogicalPath, SeoEntry>>
       description:
         "CRM and CMS for small and medium-sized businesses: clients, quotes, contracts and your website content in one place. Custom-built, no lock-in.",
     },
+    "/ai-chatbot": {
+      title: "AI Chatbot Development for Your Website | SynelWeb",
+      description:
+        "A custom AI chatbot for your website that answers only about your business, in your voice, and turns questions into enquiries. Try Syna live.",
+    },
     "/site-check": {
       title: "Free Website Test: Lighthouse, SEO, GDPR | SynelWeb",
       description:
@@ -132,6 +137,11 @@ export const PAGE_SEO: Record<SupportedLang, Record<KnownLogicalPath, SeoEntry>>
       description:
         "CRM rendszer és tartalomkezelő kis- és középvállalkozásoknak: ügyfelek, ajánlatok, szerződések és a weboldal tartalma egy helyen. Sopronból, hűségidő nélkül.",
     },
+    "/ai-chatbot": {
+      title: "AI chatbot fejlesztés weboldalra | SynelWeb",
+      description:
+        "Egyedi AI chatbot a weboldaladra: csak a vállalkozásod témáiban válaszol, a te hangodon, és az érdeklődőkből ajánlatkérést csinál. Próbáld ki Synát élőben.",
+    },
     "/site-check": {
       title: "Ingyenes weboldal teszt: Lighthouse, SEO, GDPR | SynelWeb",
       description:
@@ -188,6 +198,11 @@ export const PAGE_SEO: Record<SupportedLang, Record<KnownLogicalPath, SeoEntry>>
       title: "CRM & CMS für kleine und mittlere Unternehmen | SynelWeb",
       description:
         "CRM- und Content-Management-System für KMU: Kunden, Angebote, Verträge und Website-Inhalte an einem Ort. Eigenentwicklung.",
+    },
+    "/ai-chatbot": {
+      title: "KI-Chatbot-Entwicklung für Ihre Website | SynelWeb",
+      description:
+        "Ein individueller KI-Chatbot für Ihre Website: antwortet nur zu Ihrem Unternehmen, in Ihrem Ton, und macht aus Fragen Anfragen. Testen Sie Syna live.",
     },
     "/site-check": {
       title: "Kostenloser Website-Test: Lighthouse, SEO, DSGVO | SynelWeb",

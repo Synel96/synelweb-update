@@ -116,7 +116,9 @@ describe("withCloudinaryAutoParams", () => {
       withCloudinaryAutoParams(
         `https://res.cloudinary.com/${CLOUD_NAME}/image/upload/c_fill,w_100/pic.jpg`
       )
-    ).toBe(`https://res.cloudinary.com/${CLOUD_NAME}/image/upload/c_fill,w_100,f_auto,q_auto/pic.jpg`);
+    ).toBe(
+      `https://res.cloudinary.com/${CLOUD_NAME}/image/upload/c_fill,w_100,f_auto,q_auto/pic.jpg`
+    );
   });
 
   it("preserves a folder name containing an underscore that isn't a known transformation prefix", () => {
@@ -124,7 +126,9 @@ describe("withCloudinaryAutoParams", () => {
       withCloudinaryAutoParams(
         `https://res.cloudinary.com/${CLOUD_NAME}/image/upload/user_uploads/pic.jpg`
       )
-    ).toBe(`https://res.cloudinary.com/${CLOUD_NAME}/image/upload/f_auto,q_auto/user_uploads/pic.jpg`);
+    ).toBe(
+      `https://res.cloudinary.com/${CLOUD_NAME}/image/upload/f_auto,q_auto/user_uploads/pic.jpg`
+    );
   });
 
   it("leaves a non-Cloudinary URL untouched (aside from trimming)", () => {

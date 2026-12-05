@@ -1498,5 +1498,132 @@
     "title": "Website + Google Ads together",
     "text": "Order ad management with your website and the Google Ads account setup is free.",
     "cta": "Request a quote"
+  },
+  "aiChatbotPage": {
+    "label": "AI chatbot development",
+    "title": "Your own AI assistant for your website",
+    "intro": "I build AI chatbots for websites that learn from your own texts, services and frequently asked questions: they answer your visitors at any hour and guide them towards asking for a quote.",
+    "introStrong": "Not an unpredictable robot that answers anything: it only talks about your topics, never makes up prices or promises, and sends visitors to you when it doesn't know something.",
+    "cta": "Request a quote",
+    "tryCta": "Try Syna",
+    "hubText": "An AI assistant built into your website that only talks about your business, answers day and night and leads visitors to a quote request. Try Syna live.",
+    "hubLink": "Details and live demo",
+    "demo": {
+      "label": "Live demo",
+      "title": "Ask Syna about SynelWeb",
+      "text": "Syna is SynelWeb's own AI assistant. She works exactly the way your chatbot would: she only answers questions about SynelWeb and politely declines everything else.",
+      "points": [
+        "Recommends a service based on your idea, and explains why it fits",
+        "Tells you the starting price once you know which service you want",
+        "Sends you to me for an exact price and the details",
+        "Answers in English, Hungarian and German"
+      ]
+    },
+    "chat": {
+      "role": "AI assistant · SynelWeb only",
+      "greeting": "Hi, I'm Syna, SynelWeb's AI assistant! Ask me anything about building a website, the services or how a project works.",
+      "suggestions": [
+        "What kind of website do I need?",
+        "How much does a landing page cost?",
+        "How does a project work?",
+        "What does maintenance include?"
+      ],
+      "suggestionsLabel": "Suggested questions",
+      "placeholder": "Type your question…",
+      "inputLabel": "Question for Syna",
+      "send": "Send",
+      "typing": "Syna is typing…",
+      "restart": "New chat",
+      "note": "Syna is an AI and can make mistakes. Conversations are not stored; please don't share personal data here.",
+      "cta": {
+        "quote": "Request a quote",
+        "contact": "Get in touch",
+        "services": "Services and prices",
+        "siteCheck": "Free website check"
+      },
+      "problem": {
+        "failed": "I couldn't answer just now. Please try again a little later, or write to Szilveszter directly.",
+        "busy": "You've asked a lot of questions in a short time. Let's take a minute's break, then I'm happy to continue.",
+        "tooLong": "This conversation has reached its length limit. Start a new one, or get in touch with Szilveszter for the details."
+      }
+    },
+    "why": {
+      "label": "Why it pays off",
+      "title": "It answers when you can't",
+      "items": {
+        "always": {
+          "title": "Available day and night",
+          "text": "It answers common questions instantly in the evening and at weekends, so visitors don't move on to a competitor."
+        },
+        "onTopic": {
+          "title": "Only your topics",
+          "text": "It talks about your services, prices and processes and politely declines the rest. It won't say anything silly in your name."
+        },
+        "leads": {
+          "title": "From question to enquiry",
+          "text": "At the end of the conversation it guides the visitor to your quote form, a call or a booking."
+        }
+      }
+    },
+    "features": {
+      "label": "What you get",
+      "title": "A chatbot made for your business",
+      "items": {
+        "knowledge": {
+          "title": "Works from your knowledge",
+          "text": "I put together what it needs to know from your website, your price list and your frequently asked questions, and keep it up to date."
+        },
+        "voice": {
+          "title": "In your voice",
+          "text": "Casual or formal, friendly or businesslike: it speaks the way you would talk to your clients."
+        },
+        "languages": {
+          "title": "Several languages",
+          "text": "It answers in English, Hungarian and German, always in the visitor's language."
+        },
+        "guardrails": {
+          "title": "Safety limits",
+          "text": "It never makes up prices, deadlines or promises, and can't be talked into stepping out of its role."
+        },
+        "handover": {
+          "title": "Hands over to you",
+          "text": "When a question goes beyond it, or an exact quote is needed, it points the visitor to your contact options."
+        },
+        "design": {
+          "title": "Fits your site",
+          "text": "A custom chat window in your brand's look, comfortable on mobile too."
+        }
+      }
+    },
+    "pricing": {
+      "label": "Pricing",
+      "title": "A custom quote",
+      "text": "The price depends on what the chatbot needs to know, how many languages it speaks and the traffic we expect. Tell me in a few sentences what you do, and I'll send you a concrete quote."
+    },
+    "faq": {
+      "title": "Frequently asked questions",
+      "items": [
+        {
+          "q": "Can the chatbot make things up?",
+          "a": "I set it up to answer only from the knowledge it is given, and to say so and refer visitors to you when it doesn't know something. As it is artificial intelligence, a short notice is shown alongside its answers."
+        },
+        {
+          "q": "Can it quote prices?",
+          "a": "Yes, if you want: for example starting prices from your price list, adding that the exact price is individual. If you'd rather not, it always points to your contact options when asked about prices."
+        },
+        {
+          "q": "What do you need from me?",
+          "a": "A description of your services, your price list (if you want) and the questions your clients ask most often. I put together the rest."
+        },
+        {
+          "q": "Is it only for websites you build?",
+          "a": "It fits most easily into sites I've built, but it can be added to other websites too. We'll look at that when we talk."
+        }
+      ]
+    },
+    "final": {
+      "title": "Get your own Syna",
+      "text": "Tell me what you do and which questions you get most often, and I'll show you how your chatbot would answer them."
+    }
   }
 }

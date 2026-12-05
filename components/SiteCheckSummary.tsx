@@ -1,5 +1,5 @@
-import { useEffect, useState, type ReactNode } from "react";
-import { ArrowDownIcon, SparklesIcon } from "lucide-react";
+import { useEffect, useState } from "react";
+import { ArrowDownIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import type {
   SiteCheckAction,
@@ -8,7 +8,7 @@ import type {
 } from "@/src/services/siteCheckService";
 import { scrollToSiteCheckItem } from "@/src/siteCheckAnchors";
 import { prefersReducedMotion } from "@/src/prefersReducedMotion";
-import "./SiteCheckSummary.css";
+import { SynaAvatar as Avatar, SynaBubble as Bubble, SynaTyping as Typing } from "./Syna";
 
 const EFFORT_CLASS: Record<SiteCheckEffort, string> = {
   small: "border-emerald-300/35 bg-emerald-400/10 text-emerald-200",
@@ -47,48 +47,6 @@ function typingMs(message: Message) {
         ? message.action.why.length
         : 20;
   return Math.min(1500, 450 + length * 4);
-}
-
-function Avatar({ small = false }: { small?: boolean }) {
-  return (
-    <span
-      className={`relative flex shrink-0 items-center justify-center rounded-full bg-linear-135 from-(--color-secondary-warm) via-(--accent) to-violet-500 text-[#140814] shadow-[0_0_18px_rgb(255_0_127/0.45)] ${
-        small ? "size-7" : "size-11"
-      }`}
-      aria-hidden="true"
-    >
-      <SparklesIcon className={small ? "size-3.5" : "size-5"} />
-    </span>
-  );
-}
-
-function Bubble({ children, first = false }: { children: ReactNode; first?: boolean }) {
-  return (
-    <div className="syna-in flex items-end gap-2.5">
-      <span className="hidden w-7 shrink-0 sm:block">{first ? <Avatar small /> : null}</span>
-      <div className="max-w-full min-w-0 rounded-2xl rounded-bl-md border border-white/10 bg-white/[0.06] px-4 py-3 text-[0.95rem] leading-7 text-pretty text-white/88 sm:max-w-[85%]">
-        {children}
-      </div>
-    </div>
-  );
-}
-
-function Typing({ label }: { label?: string }) {
-  return (
-    <div className="syna-in flex items-end gap-2.5" aria-hidden={label ? undefined : true}>
-      <span className="hidden w-7 shrink-0 sm:block">
-        <Avatar small />
-      </span>
-      <div className="flex items-center gap-3 rounded-2xl rounded-bl-md border border-white/10 bg-white/[0.06] px-4 py-3">
-        <span className="flex gap-1">
-          <span className="syna-dot" />
-          <span className="syna-dot [animation-delay:0.15s]" />
-          <span className="syna-dot [animation-delay:0.3s]" />
-        </span>
-        {label ? <span className="text-sm text-white/65">{label}</span> : null}
-      </div>
-    </div>
-  );
 }
 
 // The AI summary as a chat with Syna, the site check's AI assistant: the

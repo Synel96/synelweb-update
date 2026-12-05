@@ -1060,7 +1060,7 @@
     "views": {
       "prompt": "The check is done. How would you like to see it?",
       "ai": "Plain-language AI summary",
-      "aiText": "What's good, what to fix and what to do – in simple words.",
+      "aiText": "Syna, the AI assistant, tells you what's good, what to fix and what to do.",
       "aiState": {
         "loading": "Writing…",
         "ready": "Ready",
@@ -1472,6 +1472,8 @@
       "loading": "Writing a summary…",
       "actionsTitle": "The most important things to do",
       "showDetail": "Show the measured result",
+      "assistant": "Syna",
+      "assistantRole": "AI assistant · has looked at your check",
       "how": "How:",
       "aiNote": "AI summary – the detailed, measured results are below.",
       "failed": "We couldn't write an AI summary this time. The measured results below are complete – try again in a few minutes.",

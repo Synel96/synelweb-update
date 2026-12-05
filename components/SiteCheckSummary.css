@@ -1,0 +1,46 @@
+/* Syna's chat: messages slide in, the "typing…" dots bounce. */
+
+.syna-in {
+  animation: syna-in 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.syna-dot {
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #f59e0b, #ff007f);
+  animation: syna-bounce 1s ease-in-out infinite;
+}
+
+@keyframes syna-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes syna-bounce {
+  0%,
+  60%,
+  100% {
+    opacity: 0.45;
+    transform: translateY(0);
+  }
+
+  30% {
+    opacity: 1;
+    transform: translateY(-0.25rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .syna-in,
+  .syna-dot {
+    animation: none;
+  }
+}

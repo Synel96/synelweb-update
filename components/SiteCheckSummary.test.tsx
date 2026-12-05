@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { fireEvent, screen, within } from "@testing-library/react";
+import { act, fireEvent, screen, within } from "@testing-library/react";
 import { renderWithI18n } from "../test/render";
 import { SiteCheckSummary } from "./SiteCheckSummary";
 import { siteCheckAnchorId } from "@/src/siteCheckAnchors";
@@ -25,7 +25,7 @@ describe("SiteCheckSummary", () => {
     const { container } = await renderWithI18n(<SiteCheckSummary summary={null} loading={false} />);
 
     expect(container.querySelector("section")).toBeNull();
-    expect(screen.queryByText("Közérthetően")).toBeNull();
+    expect(screen.queryByText("Syna")).toBeNull();
   });
 
   it("shows the summary in paragraphs and what to change for each action", async () => {
@@ -52,11 +52,36 @@ describe("SiteCheckSummary", () => {
     expect(screen.getByText("Kérj hozzájárulást a mérőkódok előtt.")).toBeInTheDocument();
   });
 
+  it("types the messages one by one, then shows them at once next time", async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    try {
+      const view = await renderWithI18n(
+        <SiteCheckSummary summary={SUMMARY} loading={false} animate />
+      );
+      expect(screen.queryByText(SUMMARY.summary)).toBeNull();
+
+      // Each message waits for the one before it.
+      for (let step = 0; step < 10; step += 1) {
+        await act(() => vi.advanceTimersByTimeAsync(2_000));
+      }
+      expect(screen.getByText(SUMMARY.summary)).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: /Javítsd a címet/ })).toBeInTheDocument();
+
+      // Switching tabs back: already typed, so no waiting.
+      view.unmount();
+      await renderWithI18n(<SiteCheckSummary summary={SUMMARY} loading={false} animate />);
+      expect(screen.getByText(SUMMARY.summary)).toBeInTheDocument();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it("says so when no summary could be written", async () => {
     await renderWithI18n(<SiteCheckSummary summary={null} loading={false} failed />);
 
+    // Syna says so herself.
     expect(screen.getByText(/Most nem sikerült AI-összefoglalót készíteni/)).toBeInTheDocument();
-    expect(screen.queryByText("Közérthetően")).toBeNull();
+    expect(screen.getByRole("heading", { name: "Syna" })).toBeInTheDocument();
   });
 
   it("shows the summary, the numbered actions in order with their effort and the AI note", async () => {
@@ -64,9 +89,9 @@ describe("SiteCheckSummary", () => {
       <SiteCheckSummary summary={SUMMARY} loading={false} />
     );
 
-    expect(screen.getByRole("heading", { name: "Közérthetően" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Syna" })).toBeInTheDocument();
     expect(screen.getByText(SUMMARY.summary)).toBeInTheDocument();
-    const items = within(screen.getByRole("list")).getAllByRole("listitem");
+    const items = within(screen.getByRole("log")).getAllByRole("button");
     expect(items.map((item) => item.textContent)).toEqual([
       expect.stringMatching(/^1Tegyél ki sütibannertKis munka/),
       expect.stringMatching(/^2Gyorsítsd az oldaltNagy munka/),
@@ -80,7 +105,7 @@ describe("SiteCheckSummary", () => {
 
   it("speaks English and German too", async () => {
     await renderWithI18n(<SiteCheckSummary summary={SUMMARY} loading={false} />, "en");
-    expect(screen.getByText("In plain words")).toBeInTheDocument();
+    expect(screen.getByText(/AI assistant/)).toBeInTheDocument();
     expect(screen.getByText("Small job")).toBeInTheDocument();
   });
 

@@ -21,7 +21,8 @@ const vercelConfig = JSON.parse(readFileSync(resolve(__dirname, "..", "vercel.js
 };
 
 const redirects = vercelConfig.redirects;
-const destinationOf = (source: string) => redirects.find((rule) => rule.source === source)?.destination;
+const destinationOf = (source: string) =>
+  redirects.find((rule) => rule.source === source)?.destination;
 
 // Addresses of earlier versions of synelweb.hu that Google still has (Search
 // Console, Nov 2026). Without a redirect they were 404s, and whatever ranking
@@ -54,7 +55,9 @@ describe("vercel.json redirects", () => {
   });
 
   it("only send old addresses to pages that exist, at their current address", () => {
-    const plain = redirects.filter((rule) => !rule.source.includes(":") && rule.destination.startsWith("/"));
+    const plain = redirects.filter(
+      (rule) => !rule.source.includes(":") && rule.destination.startsWith("/")
+    );
     for (const rule of plain) {
       const path = rule.destination.split("#")[0];
       const { lang, logicalPath } = resolveLanguageAndLogicalPath(path);

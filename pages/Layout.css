@@ -165,6 +165,7 @@ html {
   z-index: -1;
   border-radius: inherit;
   pointer-events: none;
+
   /* Kept subtle: a hint of light under the pointer, not a lamp. */
   background: radial-gradient(
     380px circle at var(--fc-x, 50%) var(--fc-y, 0%),

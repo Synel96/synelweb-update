@@ -38,6 +38,7 @@ type Events = {
   site_check_pdf: { strategy: string };
   site_check_view: { view: "ai" | "tech" };
   // Never the question itself: only that one was asked, and how it went.
+  syna_open: { page: string };
   syna_question: { result: "reply" | "failed" | "busy" | "too_long" };
   quote_form_submit: { mode: string; service: string; result: "success" | "error" | "throttled" };
   contact_click: { method: ContactMethod; location: string };

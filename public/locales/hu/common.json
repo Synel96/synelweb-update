@@ -1547,7 +1547,9 @@
         "failed": "Most nem sikerült válaszolnom, próbáld újra egy kicsit később, vagy írj közvetlenül Szilveszternek.",
         "busy": "Sok kérdés érkezett tőled rövid idő alatt. Pihenjünk egy percet, utána szívesen folytatom.",
         "tooLong": "Ez a beszélgetés elérte a hosszkorlátot. Kezdj egy újat, vagy a részletekért vedd fel a kapcsolatot Szilveszterrel."
-      }
+      },
+      "open": "Kérdezd Synát, az AI-asszisztenst",
+      "close": "Chat bezárása"
     },
     "why": {
       "label": "Miért éri meg?",

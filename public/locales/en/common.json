@@ -1545,7 +1545,9 @@
         "failed": "I couldn't answer just now. Please try again a little later, or write to Szilveszter directly.",
         "busy": "You've asked a lot of questions in a short time. Let's take a minute's break, then I'm happy to continue.",
         "tooLong": "This conversation has reached its length limit. Start a new one, or get in touch with Szilveszter for the details."
-      }
+      },
+      "open": "Ask Syna, the AI assistant",
+      "close": "Close chat"
     },
     "why": {
       "label": "Why it pays off",

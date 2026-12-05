@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState, type FormEvent } from "react";
-import { ArrowRightIcon, RotateCcwIcon, SendHorizontalIcon } from "lucide-react";
+import { useEffect, useId, useRef, useState, type FormEvent } from "react";
+import { ArrowRightIcon, RotateCcwIcon, SendHorizontalIcon, XIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { trackEvent } from "@/src/analytics";
 import type { SupportedLang } from "@/src/i18n-config";
@@ -30,8 +30,23 @@ function ctaHref(cta: SynaCta, lang: SupportedLang) {
 // (Google Gemini, through the backend); under an answer she may offer the
 // next step, such as asking for a quote. A conversation holds at most
 // MAX_SYNA_MESSAGES messages; then she offers a new one.
-export function SynaChat({ lang }: { lang: SupportedLang }) {
+//
+// On the chatbot page it is a card; as the floating assistant (`fill`) it
+// fills its panel, with a close button (`onClose`).
+export function SynaChat({
+  lang,
+  fill = false,
+  onClose,
+  autoFocus = false,
+}: {
+  lang: SupportedLang;
+  fill?: boolean;
+  onClose?: () => void;
+  autoFocus?: boolean;
+}) {
   const { t } = useTranslation();
+  const titleId = useId();
+  const inputId = useId();
   const [entries, setEntries] = useState<Entry[]>([]);
   const [draft, setDraft] = useState("");
   const [pending, setPending] = useState(false);
@@ -41,6 +56,10 @@ export function SynaChat({ lang }: { lang: SupportedLang }) {
   const suggestions = t("aiChatbotPage.chat.suggestions", { returnObjects: true });
   // Room for one more question and its answer?
   const full = entries.length + 2 > MAX_SYNA_MESSAGES || problem === "tooLong";
+
+  useEffect(() => {
+    if (autoFocus) inputRef.current?.focus({ preventScroll: true });
+  }, [autoFocus]);
 
   // Keep the newest message in view, inside the chat window only.
   useEffect(() => {
@@ -89,13 +108,15 @@ export function SynaChat({ lang }: { lang: SupportedLang }) {
 
   return (
     <section
-      className="fancy-card flex flex-col overflow-hidden rounded-3xl"
-      aria-labelledby="syna-chat-title"
+      className={`flex flex-col overflow-hidden ${
+        fill ? "h-full bg-[#120a16]/95 backdrop-blur-xl" : "fancy-card rounded-3xl"
+      }`}
+      aria-labelledby={titleId}
     >
       <header className="flex items-center gap-3 border-b border-white/8 bg-white/[0.03] px-4 py-3 sm:px-5">
         <SynaAvatar />
         <div className="min-w-0 flex-1">
-          <h2 id="syna-chat-title" className="text-base font-semibold text-white">
+          <h2 id={titleId} className="text-base font-semibold text-white">
             {t("siteCheck.summary.assistant")}
           </h2>
           <p className="flex items-center gap-1.5 text-xs text-white/60">
@@ -107,17 +128,29 @@ export function SynaChat({ lang }: { lang: SupportedLang }) {
           <button
             type="button"
             onClick={restart}
-            className="inline-flex items-center gap-1.5 rounded-full border border-white/12 p-2 text-xs font-semibold text-white/75 transition-colors hover:border-white/30 hover:text-white sm:px-3 sm:py-1.5"
+            className={`inline-flex items-center gap-1.5 rounded-full border border-white/12 p-2 text-xs font-semibold text-white/75 transition-colors hover:border-white/30 hover:text-white ${fill ? "" : "sm:px-3 sm:py-1.5"}`}
           >
             <RotateCcwIcon className="size-3.5" aria-hidden="true" />
-            <span className="sr-only sm:not-sr-only">{t("aiChatbotPage.chat.restart")}</span>
+            <span className={fill ? "sr-only" : "sr-only sm:not-sr-only"}>
+              {t("aiChatbotPage.chat.restart")}
+            </span>
+          </button>
+        ) : null}
+        {onClose ? (
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label={t("aiChatbotPage.chat.close")}
+            className="flex size-9 shrink-0 items-center justify-center rounded-full border border-white/12 text-white/75 transition-colors hover:border-white/30 hover:text-white"
+          >
+            <XIcon className="size-4" aria-hidden="true" />
           </button>
         ) : null}
       </header>
 
       <div
         ref={logRef}
-        className="h-[min(30rem,60svh)] space-y-2.5 overflow-y-auto overscroll-contain px-3 py-4 sm:px-5 sm:py-5"
+        className={`${fill ? "min-h-0 flex-1" : "h-[min(30rem,60svh)]"} space-y-2.5 overflow-y-auto overscroll-contain px-3 py-4 sm:px-5 sm:py-5`}
         role="log"
         aria-live="polite"
         aria-busy={pending}
@@ -210,11 +243,11 @@ export function SynaChat({ lang }: { lang: SupportedLang }) {
           </button>
         ) : (
           <>
-            <label htmlFor="syna-question" className="sr-only">
+            <label htmlFor={inputId} className="sr-only">
               {t("aiChatbotPage.chat.inputLabel")}
             </label>
             <textarea
-              id="syna-question"
+              id={inputId}
               ref={inputRef}
               value={draft}
               onChange={(event) => setDraft(event.target.value)}

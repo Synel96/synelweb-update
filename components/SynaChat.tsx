@@ -274,7 +274,10 @@ export function SynaChat({
         )}
       </form>
       <p className="px-4 pb-3 text-[0.7rem] leading-5 text-white/45 sm:px-5">
-        {t("aiChatbotPage.chat.note")}
+        {t("aiChatbotPage.chat.note")}{" "}
+        <a href="/adatkezeles" className="underline underline-offset-2 hover:text-white/70">
+          {t("aiChatbotPage.chat.privacy")}
+        </a>
       </p>
     </section>
   );

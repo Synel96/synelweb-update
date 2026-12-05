@@ -1558,7 +1558,8 @@
         "tooLong": "This conversation has reached its length limit. Start a new one, or get in touch with Szilveszter for the details."
       },
       "open": "Ask Syna, the AI assistant",
-      "close": "Close chat"
+      "close": "Close chat",
+      "privacy": "Privacy policy (Hungarian)"
     },
     "why": {
       "label": "Why it pays off",

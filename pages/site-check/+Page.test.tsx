@@ -19,7 +19,11 @@ vi.mock("@/src/siteCheckReport", () => ({ downloadSiteCheckReport }));
 vi.mock("@/src/analytics", () => ({ trackEvent }));
 
 import Page from "./+Page";
-import { SiteCheckFailure, type SiteCheckResult } from "@/src/services/siteCheckService";
+import {
+  SiteCheckFailure,
+  SUMMARY_WAIT_MS,
+  type SiteCheckResult,
+} from "@/src/services/siteCheckService";
 
 const RESULT: SiteCheckResult = {
   url: "https://pelda.hu",
@@ -89,7 +93,7 @@ describe("site check page", () => {
     expect(screen.getByRole("button", { name: /PDF riport letöltése/ })).toBeInTheDocument();
   });
 
-  it("adds the AI summary above the results once it arrives", async () => {
+  it("shows the results together with the AI summary, with a progress card meanwhile", async () => {
     runSiteCheck.mockResolvedValue(RESULT);
     let finish: (value: unknown) => void = () => {};
     explainSiteCheck.mockReturnValue(new Promise((resolve) => (finish = resolve)));
@@ -97,10 +101,13 @@ describe("site check page", () => {
 
     checkSite("pelda.hu");
 
-    // The measured results don't wait for the summary.
-    expect(await screen.findByText("pelda.hu · Mobil")).toBeInTheDocument();
-    expect(screen.getByText("Összefoglaló készül…")).toBeInTheDocument();
-    expect(explainSiteCheck).toHaveBeenCalledWith("https://pelda.hu", "mobile", "hu");
+    // Measured, now the AI writes: the progress card says so, the results wait.
+    expect(await screen.findByText("AI-összefoglaló írása…")).toBeInTheDocument();
+    await waitFor(() =>
+      expect(explainSiteCheck).toHaveBeenCalledWith("https://pelda.hu", "mobile", "hu")
+    );
+    expect(screen.getByText(/A mérés kész/)).toBeInTheDocument();
+    expect(screen.queryByText("pelda.hu · Mobil")).toBeNull();
 
     const summary = {
       summary: "Lassú oldal, de a többi rendben.",
@@ -115,7 +122,9 @@ describe("site check page", () => {
     };
     finish(summary);
 
-    expect(await screen.findByText("Lassú oldal, de a többi rendben.")).toBeInTheDocument();
+    expect(await screen.findByText("pelda.hu · Mobil")).toBeInTheDocument();
+    expect(screen.getByText("Lassú oldal, de a többi rendben.")).toBeInTheDocument();
+    expect(screen.queryByText("AI-összefoglaló írása…")).toBeNull();
     expect(screen.queryByText("Összefoglaló készül…")).toBeNull();
     expect(screen.getByText("Közepes munka")).toBeInTheDocument();
     // The action points at a measured item on the page.
@@ -125,6 +134,30 @@ describe("site check page", () => {
     fireEvent.click(screen.getByRole("button", { name: /PDF riport letöltése/ }));
     await waitFor(() => expect(downloadSiteCheckReport).toHaveBeenCalled());
     expect(downloadSiteCheckReport.mock.calls[0][4]).toEqual(summary);
+  });
+
+  it("shows the results without waiting for a slow summary, which lands later", async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    try {
+      runSiteCheck.mockResolvedValue(RESULT);
+      let finish: (value: unknown) => void = () => {};
+      explainSiteCheck.mockReturnValue(new Promise((resolve) => (finish = resolve)));
+      await renderWithI18n(<Page />);
+
+      checkSite("pelda.hu");
+      expect(await screen.findByText("AI-összefoglaló írása…")).toBeInTheDocument();
+
+      await vi.advanceTimersByTimeAsync(SUMMARY_WAIT_MS + 100);
+
+      expect(await screen.findByText("pelda.hu · Mobil")).toBeInTheDocument();
+      expect(screen.getByText("Összefoglaló készül…")).toBeInTheDocument();
+
+      finish({ summary: "Később jött.", actions: [] });
+      expect(await screen.findByText("Később jött.")).toBeInTheDocument();
+      expect(screen.queryByText("Összefoglaló készül…")).toBeNull();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it("shows no summary card when there is no summary", async () => {

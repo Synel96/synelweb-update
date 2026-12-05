@@ -1052,7 +1052,12 @@
       "Barrierefreiheit wird geprüft…",
       "Ergebnisse werden zusammengefasst…"
     ],
-    "progressHint": "Eine Prüfung dauert meist 15–40 Sekunden.",
+    "progressTitle": "Analyse läuft",
+    "progressAi": "KI-Zusammenfassung wird geschrieben…",
+    "progressAiTitle": "Gemessen – die KI schreibt die Zusammenfassung",
+    "progressElapsed": "{{seconds}} s",
+    "progressDone": "fertig",
+    "progressHint": "Prüfung und Zusammenfassung dauern meist 20–60 Sekunden.",
     "errors": {
       "invalid": "Das sieht nicht nach einer Website-Adresse aus. Versuch es so: beispiel.at",
       "unreachable": "Diese Seite konnte nicht geladen werden. Prüfe die Adresse oder versuch es etwas später erneut.",

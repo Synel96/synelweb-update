@@ -1051,7 +1051,12 @@
       "Checking accessibility…",
       "Summing up the results…"
     ],
-    "progressHint": "A check usually takes 15–40 seconds.",
+    "progressTitle": "Analysis in progress",
+    "progressAi": "Writing the AI summary…",
+    "progressAiTitle": "Measured – the AI is writing your summary",
+    "progressElapsed": "{{seconds}} s",
+    "progressDone": "done",
+    "progressHint": "The check and its summary usually take 20–60 seconds.",
     "errors": {
       "invalid": "That doesn't look like a website address. Try: example.com",
       "unreachable": "We couldn't load this page. Check the address or try again a bit later.",

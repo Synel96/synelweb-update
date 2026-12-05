@@ -30,6 +30,7 @@ import { prefersReducedMotion } from "@/src/prefersReducedMotion";
 import { quoteFormHref } from "@/src/quoteForm";
 import {
   explainSiteCheck,
+  SUMMARY_WAIT_MS,
   runSiteCheck,
   SiteCheckFailure,
   type SiteCheckError,
@@ -39,6 +40,7 @@ import {
 } from "@/src/services/siteCheckService";
 import { siteCheckAnchorId } from "@/src/siteCheckAnchors";
 import { SiteCheckSummary } from "@/components/SiteCheckSummary";
+import { SiteCheckProgress, type SiteCheckPhase } from "@/components/SiteCheckProgress";
 import type { AppLang } from "@/src/services/serviceCardsService";
 import { storeSiteCheck } from "@/src/siteCheckStorage";
 import { JsonLd } from "@/components/JsonLd";
@@ -66,6 +68,10 @@ const EXTRA_ABOUT: Array<{ key: "seoBasics" | "tech" | "platform"; Icon: LucideI
   { key: "platform", Icon: LayersIcon },
 ];
 const PROGRESS_STEP_MS = 7000;
+
+function wait(ms: number) {
+  return new Promise<void>((resolve) => window.setTimeout(resolve, ms));
+}
 
 function hostOf(url: string) {
   try {
@@ -133,6 +139,8 @@ export default function Page() {
   const [pdfFailed, setPdfFailed] = useState(false);
   const [summary, setSummary] = useState<SiteCheckSummaryData | null>(null);
   const [isSummarising, setIsSummarising] = useState(false);
+  const [phase, setPhase] = useState<SiteCheckPhase>("measuring");
+  const [elapsedSeconds, setElapsedSeconds] = useState(0);
   const resultRef = useRef<HTMLDivElement | null>(null);
   // Only the latest check's summary may land (an older one can finish later).
   const summaryRequest = useRef(0);
@@ -160,6 +168,17 @@ export default function Page() {
     return () => window.clearInterval(timer);
   }, [isChecking, progressSteps.length]);
 
+  // Seconds since the check started, shown on the progress card.
+  useEffect(() => {
+    if (!isChecking) return;
+    const started = Date.now();
+    setElapsedSeconds(0);
+    const timer = window.setInterval(() => {
+      setElapsedSeconds(Math.floor((Date.now() - started) / 1000));
+    }, 1000);
+    return () => window.clearInterval(timer);
+  }, [isChecking]);
+
   useEffect(() => {
     if (!result) return;
     resultRef.current?.scrollIntoView({
@@ -169,15 +188,30 @@ export default function Page() {
     resultRef.current?.focus({ preventScroll: true });
   }, [result]);
 
-  // The AI summary comes a few seconds after the measured results, which are
-  // already on screen; when there is none, nothing is shown.
-  const summarise = async (checked: SiteCheckResult) => {
+  // The measured results and their AI summary appear together: the progress
+  // card stays up while the summary is written. A summary slower than
+  // SUMMARY_WAIT_MS lands on the results later; none at all shows nothing.
+  const showWithSummary = async (checked: SiteCheckResult) => {
     const request = ++summaryRequest.current;
+    setPhase("summarising");
+    const pending = explainSiteCheck(checked.url, checked.strategy, lang);
+    const early = await Promise.race([
+      pending.then((value) => ({ value })),
+      wait(SUMMARY_WAIT_MS).then(() => null),
+    ]);
+    if (request !== summaryRequest.current) return;
+    setResult(checked);
+    setCheckedAt(new Date());
+    if (early) {
+      setSummary(early.value);
+      setIsSummarising(false);
+      return;
+    }
     setSummary(null);
     setIsSummarising(true);
-    const next = await explainSiteCheck(checked.url, checked.strategy, lang);
+    const late = await pending;
     if (request !== summaryRequest.current) return;
-    setSummary(next);
+    setSummary(late);
     setIsSummarising(false);
   };
 
@@ -189,16 +223,15 @@ export default function Page() {
     if (!target.trim() || isChecking) return;
     trackEvent("site_check_start", { strategy: device, trigger });
     setIsChecking(true);
+    setPhase("measuring");
     setError(null);
     setStrategy(device);
     try {
       const next = await runSiteCheck(target.trim(), device, lang);
-      setResult(next);
-      setCheckedAt(new Date());
       // Kept for the quote form, which offers to attach it.
       storeSiteCheck(next);
-      void summarise(next);
       trackEvent("site_check_run", { strategy: device, result: "success" });
+      await showWithSummary(next);
     } catch (failure) {
       const reason = failure instanceof SiteCheckFailure ? failure.reason : "busy";
       setError(reason);
@@ -335,10 +368,12 @@ export default function Page() {
 
         <div aria-live="polite" className="mx-auto mt-5 max-w-2xl">
           {isChecking ? (
-            <div className="text-sm text-white/75">
-              <p className="font-medium text-white">{progressSteps[progressIndex] ?? ""}</p>
-              <p className="mt-1 text-white/55">{t("siteCheck.progressHint")}</p>
-            </div>
+            <SiteCheckProgress
+              steps={progressSteps}
+              stepIndex={progressIndex}
+              phase={phase}
+              elapsedSeconds={elapsedSeconds}
+            />
           ) : null}
           {error ? (
             <p

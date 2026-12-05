@@ -1500,5 +1500,134 @@
     "title": "Weboldal + Google Ads együtt",
     "text": "Ha a weboldal mellé hirdetéskezelést is kérsz, a Google Ads fiók beállítása ingyenes.",
     "cta": "Kérj ajánlatot"
+  },
+  "aiChatbotPage": {
+    "label": "AI chatbot fejlesztés",
+    "title": "Saját AI asszisztens a weboldaladra",
+    "intro": "Olyan AI chatbotot készítek a weboldaladra, amely a te vállalkozásod szövegeiből, szolgáltatásaiból és gyakori kérdéseiből tanul: a nap bármely órájában válaszol a látogatóidnak, és az érdeklődőket az ajánlatkérés felé tereli.",
+    "introStrong": "Nem egy mindenre válaszoló, kiszámíthatatlan robot: csak a te témáidban beszél, nem talál ki árat vagy ígéretet, és ha valamit nem tud, hozzád irányít.",
+    "cta": "Kérj ajánlatot",
+    "tryCta": "Próbáld ki Synát",
+    "hubText": "A weboldaladba épített AI asszisztens, amely csak a te vállalkozásodról beszél, éjjel-nappal válaszol, és az érdeklődőket ajánlatkéréshez vezeti. Próbáld ki Synát élőben.",
+    "hubLink": "Részletek és élő demó",
+    "demo": {
+      "label": "Élő demó",
+      "title": "Kérdezd Synát a SynelWebről",
+      "text": "Syna a SynelWeb saját AI asszisztense. Pontosan úgy működik, ahogy a te chatbotod is működne: csak a SynelWebbel kapcsolatos kérdésekre válaszol, a többit udvariasan visszautasítja.",
+      "points": [
+        "Az elképzelésed alapján ajánl szolgáltatást, és elmondja, miért az illik hozzád",
+        "Ha tudod, melyik szolgáltatás kell, megmondja a kiindulási árat",
+        "A pontos árért és a részletekért hozzám irányít",
+        "Magyarul, angolul és németül is válaszol"
+      ]
+    },
+    "chat": {
+      "role": "AI-asszisztens · csak a SynelWebről",
+      "greeting": "Szia, Syna vagyok, a SynelWeb AI-asszisztense! Kérdezz bátran a weboldal-készítésről, a szolgáltatásokról vagy arról, hogyan zajlik egy projekt.",
+      "suggestions": [
+        "Milyen weboldalra van szükségem?",
+        "Mennyibe kerül egy landing oldal?",
+        "Hogyan zajlik egy projekt?",
+        "Mit tartalmaz az üzemeltetés?"
+      ],
+      "suggestionsLabel": "Javasolt kérdések",
+      "placeholder": "Írd ide a kérdésed…",
+      "inputLabel": "Kérdés Synának",
+      "send": "Küldés",
+      "typing": "Syna gépel…",
+      "restart": "Új beszélgetés",
+      "note": "Syna mesterséges intelligencia, tévedhet. A beszélgetést nem tároljuk; ne írj ide személyes adatot.",
+      "cta": {
+        "quote": "Ajánlatkérés",
+        "contact": "Kapcsolatfelvétel",
+        "services": "Szolgáltatások és árak",
+        "siteCheck": "Ingyenes weboldal-ellenőrzés"
+      },
+      "problem": {
+        "failed": "Most nem sikerült válaszolnom, próbáld újra egy kicsit később, vagy írj közvetlenül Szilveszternek.",
+        "busy": "Sok kérdés érkezett tőled rövid idő alatt. Pihenjünk egy percet, utána szívesen folytatom.",
+        "tooLong": "Ez a beszélgetés elérte a hosszkorlátot. Kezdj egy újat, vagy a részletekért vedd fel a kapcsolatot Szilveszterrel."
+      },
+      "open": "Kérdezd Synát, az AI-asszisztenst",
+      "close": "Chat bezárása"
+    },
+    "why": {
+      "label": "Miért éri meg?",
+      "title": "Válaszol, amikor te nem érsz rá",
+      "items": {
+        "always": {
+          "title": "Éjjel-nappal elérhető",
+          "text": "Hétvégén és este is azonnal válaszol a gyakori kérdésekre, így a látogató nem megy tovább a konkurenciához."
+        },
+        "onTopic": {
+          "title": "Csak a te témáidban",
+          "text": "A te szolgáltatásaidról, áraidról és folyamataidról beszél, a többit udvariasan visszautasítja. Nem mond butaságot a nevedben."
+        },
+        "leads": {
+          "title": "Kérdésből ajánlatkérés",
+          "text": "A beszélgetés végén az ajánlatkérő űrlapra, a hívásra vagy az időpontfoglalásra tereli az érdeklődőt."
+        }
+      }
+    },
+    "features": {
+      "label": "Mit kapsz?",
+      "title": "A vállalkozásodra szabott chatbot",
+      "items": {
+        "knowledge": {
+          "title": "A te tudásodból dolgozik",
+          "text": "A weboldalad szövegeiből, az árlistádból és a gyakori kérdéseidből állítom össze, amit tudnia kell, és frissen tartom."
+        },
+        "voice": {
+          "title": "A te hangodon",
+          "text": "Tegez vagy magáz, lehet közvetlen vagy hivatalos: úgy szól, ahogy te beszélnél az ügyfeleiddel."
+        },
+        "languages": {
+          "title": "Több nyelven",
+          "text": "Magyarul, angolul és németül is válaszol, mindig a látogató nyelvén."
+        },
+        "guardrails": {
+          "title": "Biztonsági korlátok",
+          "text": "Nem talál ki árat, határidőt vagy ígéretet, és nem lehet rábeszélni, hogy kilépjen a szerepéből."
+        },
+        "handover": {
+          "title": "Átadás neked",
+          "text": "Ha egy kérdés túlmutat rajta, vagy pontos árajánlat kell, a kapcsolatfelvétel felé irányítja az érdeklődőt."
+        },
+        "design": {
+          "title": "Illik az oldaladhoz",
+          "text": "Egyedi chatablak a weboldalad arculatában, mobilon is kényelmesen használható."
+        }
+      }
+    },
+    "pricing": {
+      "label": "Ár",
+      "title": "Egyedi ajánlat",
+      "text": "Az ár attól függ, mit kell tudnia a chatbotnak, hány nyelven beszéljen, és mekkora forgalomra számítunk. Írd meg pár mondatban, mivel foglalkozol, és konkrét ajánlatot küldök."
+    },
+    "faq": {
+      "title": "Gyakori kérdések",
+      "items": [
+        {
+          "q": "Kitalálhat dolgokat a chatbot?",
+          "a": "Úgy állítom be, hogy csak a megadott tudásból válaszoljon, és ha valamit nem tud, ezt mondja meg, és hozzád irányítson. Mesterséges intelligenciáról van szó, ezért a válaszai mellett egy rövid figyelmeztetés is megjelenik."
+        },
+        {
+          "q": "Mondhat árakat?",
+          "a": "Igen, ha szeretnéd: például kiindulási árakat az árlistádból, azzal, hogy a pontos ár egyedi. Ha nem szeretnéd, árkérdésnél mindig a kapcsolatfelvételre terel."
+        },
+        {
+          "q": "Mi kell hozzá tőlem?",
+          "a": "A szolgáltatásaid leírása, az árlistád (ha szeretnéd) és a leggyakoribb kérdések, amiket az ügyfeleid feltesznek. A többit én állítom össze."
+        },
+        {
+          "q": "Csak az általad készített weboldalra kérhető?",
+          "a": "Az általam készített oldalakba illeszthető a legegyszerűbben, de más weboldalra is beépíthető. Ezt az egyeztetésen nézzük meg."
+        }
+      ]
+    },
+    "final": {
+      "title": "Legyen neked is saját Synád",
+      "text": "Írd meg, mivel foglalkozol és milyen kérdéseket kapsz a legtöbbször, és megmutatom, hogyan válaszolna rájuk a te chatbotod."
+    }
   }
 }

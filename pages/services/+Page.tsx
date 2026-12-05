@@ -432,6 +432,37 @@ export default function Page() {
         </a>
       </section>
 
+      <section
+        className="mx-auto w-full max-w-6xl px-6 pb-16 sm:pb-20"
+        aria-labelledby="ai-chatbot-block-title"
+        data-reveal
+      >
+        <a
+          href={localizePath("/ai-chatbot", routeLang)}
+          className="fancy-panel group block rounded-3xl p-6 transition-colors hover:border-(--accent)/50 sm:p-10"
+        >
+          <p className="fancy-eyebrow text-xs font-semibold tracking-[0.18em] text-(--accent) uppercase">
+            {t("aiChatbotPage.label")}
+          </p>
+          <h2
+            id="ai-chatbot-block-title"
+            className="mt-3 text-2xl font-semibold tracking-tight text-balance text-white sm:text-3xl"
+          >
+            {t("aiChatbotPage.title")}
+          </h2>
+          <p className="mt-4 max-w-3xl text-sm leading-7 text-white/80 sm:text-base">
+            {t("aiChatbotPage.hubText")}
+          </p>
+          <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold tracking-[0.08em] text-(--accent) uppercase transition-colors group-hover:text-(--primary)">
+            {t("aiChatbotPage.hubLink")}
+            <ArrowRightIcon
+              className="size-4 transition-transform group-hover:translate-x-0.5"
+              aria-hidden="true"
+            />
+          </span>
+        </a>
+      </section>
+
       <section className="mx-auto w-full max-w-6xl px-6 pb-16 sm:pb-20" data-reveal>
         <div className="mx-auto max-w-3xl text-center">
           <p className="text-xs font-semibold tracking-[0.18em] text-(--color-secondary-warm) uppercase">

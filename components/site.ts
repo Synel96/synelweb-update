@@ -51,6 +51,14 @@ export const NAV_LINKS: readonly NavLink[] = [
           de: "CRM & CMS",
         },
       },
+      {
+        href: "/ai-chatbot",
+        label: {
+          hu: "AI chatbot fejlesztés",
+          en: "AI chatbot development",
+          de: "KI-Chatbot-Entwicklung",
+        },
+      },
       // Regional landing pages are for search visitors, not for browsing.
       { href: "/sopron", label: { hu: "Sopron és környéke" }, footerOnly: true },
       { href: "/austria", label: { de: "Burgenland & Wien" }, footerOnly: true },

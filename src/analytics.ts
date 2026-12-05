@@ -21,7 +21,10 @@ export type QuoteCtaLocation =
   | "google_ads_final"
   | "crm_hero"
   | "crm_final"
-  | "site_check";
+  | "site_check"
+  | "ai_chatbot_hero"
+  | "ai_chatbot_final"
+  | "syna_chat";
 
 export type ContactMethod = "phone" | "email" | "facebook" | "linkedin";
 
@@ -34,6 +37,9 @@ type Events = {
   site_check_run: { strategy: string; result: "success" | "error"; reason?: string };
   site_check_pdf: { strategy: string };
   site_check_view: { view: "ai" | "tech" };
+  // Never the question itself: only that one was asked, and how it went.
+  syna_open: { page: string };
+  syna_question: { result: "reply" | "failed" | "busy" | "too_long" };
   quote_form_submit: { mode: string; service: string; result: "success" | "error" | "throttled" };
   contact_click: { method: ContactMethod; location: string };
 };

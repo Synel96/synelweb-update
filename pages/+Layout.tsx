@@ -3,6 +3,7 @@ import { Analytics } from "@vercel/analytics/react";
 import { Footer } from "../components/Footer";
 import { I18nProvider } from "../components/I18nProvider";
 import { MobileStickyCta } from "../components/MobileStickyCta";
+import { SynaFloating } from "../components/SynaFloating";
 import { Navbar } from "../components/Navbar";
 import { PageHeroBackground } from "../components/PageHeroBackground";
 import { PageLoading } from "../components/PageLoading";
@@ -155,6 +156,7 @@ function LayoutInner({ children }: { children: React.ReactNode }) {
         <Footer />
       </PushDrawerBody>
       <MobileStickyCta />
+      <SynaFloating />
       <Analytics />
     </div>
   );

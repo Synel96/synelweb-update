@@ -1358,20 +1358,35 @@
           "label": "Adatkezelési tájékoztató",
           "pass": "Van link az adatkezelési tájékoztatóra.",
           "fail": "Nem találtam adatkezelési tájékoztatót – ez szinte minden oldalon kötelező (GDPR).",
-          "help": "Ha az oldal bármilyen személyes adatot kezel (kapcsolatfelvételi űrlap, hírlevél, analitika), a GDPR szerint közérthető tájékoztatót kell adni róla: mit, miért, meddig és kinek a nevében kezelsz."
+          "help": "Ha az oldal bármilyen személyes adatot kezel (kapcsolatfelvételi űrlap, időpontfoglalás, hírlevél, analitika), a GDPR szerint közérthető tájékoztatót kell adni róla: mit, miért, meddig és kinek a nevében kezelsz – és azt is, hogy a látogató hol tehet panaszt (Magyarországon a NAIH-nál). A vizsgáló meg is nyitja a linket, és megnézi, mi van mögötte.",
+          "passChecked": "Van adatkezelési tájékoztató: betölt, van tartalma, és megnevezi a NAIH-ot, ahol panaszt lehet tenni.",
+          "broken": "Van link az adatkezelési tájékoztatóra, de nem működik (hibaoldalra vagy „nem található” oldalra visz) – így olyan, mintha nem is lenne.",
+          "empty": "Az adatkezelési tájékoztató oldala szinte üres: a menün és a láblécen kívül alig van rajta szöveg.",
+          "placeholder": "Az adatkezelési tájékoztatóban bent maradt egy minta- vagy tervezetszöveg („{{placeholder}}”) – úgy tűnik, élesítés előtt senki nem nézte át.",
+          "noAuthority": "Az adatkezelési tájékoztató nem nevezi meg a NAIH-ot (Nemzeti Adatvédelmi és Információszabadság Hatóság). A GDPR szerint meg kell adni, hol tehet panaszt a látogató.",
+          "noAuthorityOther": "Az adatkezelési tájékoztató nem nevez meg adatvédelmi felügyeleti hatóságot. A GDPR szerint meg kell adni, hol tehet panaszt a látogató."
         },
         "imprint": {
           "label": "Impresszum",
           "pass": "Van impresszum.",
           "warn": "Nem találtam impresszumot (szolgáltatói adatok).",
-          "help": "Vállalkozás weboldalán kötelező feltüntetni a szolgáltató adatait (név, cím, elérhetőség, nyilvántartási szám, adószám, tárhelyszolgáltató). Ausztriában az Impressum különösen szigorú követelmény."
+          "help": "Vállalkozás weboldalán kötelező feltüntetni a szolgáltató adatait (név, cím, elérhetőség, nyilvántartási szám, adószám, tárhelyszolgáltató). Ausztriában az Impressum különösen szigorú követelmény.",
+          "passChecked": "Van impresszum, és megtaláltam benne a fő szolgáltatói adatokat (cím, e-mail, adószám, tárhelyszolgáltató).",
+          "broken": "Van link az impresszumra, de nem működik (hibaoldalra vagy „nem található” oldalra visz).",
+          "empty": "Az impresszum oldala szinte üres: a menün és a láblécen kívül alig van rajta szöveg.",
+          "placeholder": "Az impresszumban bent maradt egy minta- vagy tervezetszöveg („{{placeholder}}”) – úgy tűnik, élesítés előtt senki nem nézte át.",
+          "missing": "Az impresszumból hiányzik: {{missing}}."
         },
         "terms": {
           "label": "ÁSZF",
           "pass": "Van link az általános szerződési feltételekre.",
           "warn": "Webshopnál az ÁSZF kötelező, de nem találtam.",
           "info": "Nem találtam ÁSZF-et – nem webshopnál ez nem feltétlenül kötelező.",
-          "help": "Az ÁSZF rögzíti a vásárlás vagy megrendelés feltételeit (árak, szállítás, elállás, garancia). Webshopnál kötelező, szolgáltatásnál erősen ajánlott."
+          "help": "Az ÁSZF rögzíti a vásárlás vagy megrendelés feltételeit (árak, szállítás, elállás, garancia). Webshopnál kötelező, szolgáltatásnál erősen ajánlott.",
+          "passChecked": "Van ÁSZF, és az oldala betölt, van tartalma.",
+          "broken": "Van link az ÁSZF-re, de nem működik (hibaoldalra vagy „nem található” oldalra visz).",
+          "empty": "Az ÁSZF oldala szinte üres: a menün és a láblécen kívül alig van rajta szöveg.",
+          "placeholder": "Az ÁSZF-ben bent maradt egy minta- vagy tervezetszöveg („{{placeholder}}”)."
         },
         "cookiePolicy": {
           "label": "Süti tájékoztató",
@@ -1390,7 +1405,13 @@
         "desktop": "Így látja az asztali gép"
       },
       "shotsText": "A betöltés pillanatképei: ennyi idő alatt jelenik meg a tartalom.",
-      "frameAt": "{{seconds}} mp"
+      "frameAt": "{{seconds}} mp",
+      "values": {
+        "address": "cím",
+        "email": "e-mail-cím",
+        "taxNumber": "adószám",
+        "hosting": "tárhelyszolgáltató"
+      }
     },
     "h1": "Ingyenes weboldal-ellenőrzés és sebességteszt",
     "faq": {

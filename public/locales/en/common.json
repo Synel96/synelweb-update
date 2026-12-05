@@ -1356,20 +1356,35 @@
           "label": "Privacy notice",
           "pass": "Links to a privacy notice.",
           "fail": "No privacy notice found – required on almost every site (GDPR).",
-          "help": "If a site handles any personal data (contact form, newsletter, analytics), the GDPR requires a clear notice: what, why, how long and on whose behalf."
+          "help": "If the site handles any personal data (contact form, booking, newsletter, analytics), the GDPR requires a clear notice: what, why, for how long and on whose behalf – and where visitors can complain (in Hungary: the NAIH). The checker also opens the link and reads what is behind it.",
+          "passChecked": "There is a privacy notice: it loads, has real content and names the authority where visitors can complain.",
+          "broken": "There is a link to the privacy notice, but it doesn't work (it leads to an error or \"not found\" page) – as if there were none.",
+          "empty": "The privacy notice page is almost empty: hardly any text besides the menu and footer.",
+          "placeholder": "Template or draft text was left in the privacy notice (\"{{placeholder}}\") – it looks like nobody reviewed it before going live.",
+          "noAuthority": "The privacy notice doesn't name the NAIH (Hungarian data protection authority). Under the GDPR it must say where visitors can complain.",
+          "noAuthorityOther": "The privacy notice doesn't name a data protection supervisory authority. Under the GDPR it must say where visitors can complain."
         },
         "imprint": {
           "label": "Imprint",
           "pass": "An imprint is present.",
           "warn": "No imprint (provider details) found.",
-          "help": "A business website must show the provider's details (name, address, contact, registration and tax number, host). In Austria the Impressum is particularly strict."
+          "help": "A business website must show the provider's details (name, address, contact, registration and tax number, host). In Austria the Impressum is particularly strict.",
+          "passChecked": "There is an imprint, with the main provider details (address, e-mail, tax number, hosting provider).",
+          "broken": "There is a link to the imprint, but it doesn't work (it leads to an error or \"not found\" page).",
+          "empty": "The imprint page is almost empty: hardly any text besides the menu and footer.",
+          "placeholder": "Template or draft text was left in the imprint (\"{{placeholder}}\") – it looks like nobody reviewed it before going live.",
+          "missing": "Missing from the imprint: {{missing}}."
         },
         "terms": {
           "label": "Terms",
           "pass": "Links to terms and conditions.",
           "warn": "Terms are required for an online shop, but none were found.",
           "info": "No terms found – not necessarily required outside online shops.",
-          "help": "Terms set the conditions of buying or ordering (prices, delivery, withdrawal, warranty). Required for shops, strongly recommended for services."
+          "help": "Terms set the conditions of buying or ordering (prices, delivery, withdrawal, warranty). Required for shops, strongly recommended for services.",
+          "passChecked": "There are terms and conditions; the page loads and has content.",
+          "broken": "There is a link to the terms, but it doesn't work (it leads to an error or \"not found\" page).",
+          "empty": "The terms page is almost empty: hardly any text besides the menu and footer.",
+          "placeholder": "Template or draft text was left in the terms (\"{{placeholder}}\")."
         },
         "cookiePolicy": {
           "label": "Cookie policy",
@@ -1388,7 +1403,13 @@
         "desktop": "What the desktop sees"
       },
       "shotsText": "Snapshots of the loading: this is how long it takes for the content to appear.",
-      "frameAt": "{{seconds}} s"
+      "frameAt": "{{seconds}} s",
+      "values": {
+        "address": "address",
+        "email": "e-mail address",
+        "taxNumber": "tax number",
+        "hosting": "hosting provider"
+      }
     },
     "h1": "Free website check and speed test",
     "faq": {

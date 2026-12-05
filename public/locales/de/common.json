@@ -1357,20 +1357,35 @@
           "label": "Datenschutzerklärung",
           "pass": "Link zur Datenschutzerklärung vorhanden.",
           "fail": "Keine Datenschutzerklärung gefunden – auf fast jeder Website Pflicht (DSGVO).",
-          "help": "Verarbeitet eine Seite personenbezogene Daten (Kontaktformular, Newsletter, Analyse), verlangt die DSGVO eine verständliche Erklärung: was, wozu, wie lange und in wessen Namen."
+          "help": "Verarbeitet die Website personenbezogene Daten (Kontaktformular, Terminbuchung, Newsletter, Analyse), verlangt die DSGVO eine verständliche Erklärung: was, warum, wie lange und in wessen Namen – und wo man sich beschweren kann (in Österreich bei der Datenschutzbehörde). Der Check öffnet den Link auch und liest, was dahinter steht.",
+          "passChecked": "Es gibt eine Datenschutzerklärung: Sie lädt, hat echten Inhalt und nennt die Behörde, bei der man sich beschweren kann.",
+          "broken": "Es gibt einen Link zur Datenschutzerklärung, aber er funktioniert nicht (Fehler- oder „nicht gefunden“-Seite) – als gäbe es keine.",
+          "empty": "Die Seite der Datenschutzerklärung ist fast leer: kaum Text außer Menü und Footer.",
+          "placeholder": "In der Datenschutzerklärung steht noch Vorlagen- oder Entwurfstext („{{placeholder}}“) – offenbar hat sie vor dem Livegang niemand geprüft.",
+          "noAuthority": "Die Datenschutzerklärung nennt die NAIH (ungarische Datenschutzbehörde) nicht. Laut DSGVO muss angegeben werden, wo man sich beschweren kann.",
+          "noAuthorityOther": "Die Datenschutzerklärung nennt keine Datenschutz-Aufsichtsbehörde. Laut DSGVO muss angegeben werden, wo man sich beschweren kann."
         },
         "imprint": {
           "label": "Impressum",
           "pass": "Impressum vorhanden.",
           "warn": "Kein Impressum (Anbieterangaben) gefunden.",
-          "help": "Auf einer Unternehmenswebsite sind die Anbieterangaben Pflicht (Name, Adresse, Kontakt, Register- und Steuernummer, Hoster). In Österreich ist das Impressum besonders streng geregelt."
+          "help": "Auf einer Unternehmenswebsite sind die Anbieterangaben Pflicht (Name, Adresse, Kontakt, Register- und Steuernummer, Hoster). In Österreich ist das Impressum besonders streng geregelt.",
+          "passChecked": "Es gibt ein Impressum mit den wichtigsten Anbieterdaten (Anschrift, E-Mail, Steuernummer/UID).",
+          "broken": "Es gibt einen Link zum Impressum, aber er funktioniert nicht (Fehler- oder „nicht gefunden“-Seite).",
+          "empty": "Die Impressum-Seite ist fast leer: kaum Text außer Menü und Footer.",
+          "placeholder": "Im Impressum steht noch Vorlagen- oder Entwurfstext („{{placeholder}}“) – offenbar hat es vor dem Livegang niemand geprüft.",
+          "missing": "Im Impressum fehlt: {{missing}}."
         },
         "terms": {
           "label": "AGB",
           "pass": "Link zu den AGB vorhanden.",
           "warn": "Für einen Onlineshop sind AGB nötig, aber keine gefunden.",
           "info": "Keine AGB gefunden – außerhalb von Onlineshops nicht unbedingt Pflicht.",
-          "help": "AGB regeln die Bedingungen von Kauf oder Auftrag (Preise, Lieferung, Rücktritt, Gewährleistung). Für Shops Pflicht, für Dienstleistungen dringend empfohlen."
+          "help": "AGB regeln die Bedingungen von Kauf oder Auftrag (Preise, Lieferung, Rücktritt, Gewährleistung). Für Shops Pflicht, für Dienstleistungen dringend empfohlen.",
+          "passChecked": "Es gibt AGB; die Seite lädt und hat Inhalt.",
+          "broken": "Es gibt einen Link zu den AGB, aber er funktioniert nicht (Fehler- oder „nicht gefunden“-Seite).",
+          "empty": "Die AGB-Seite ist fast leer: kaum Text außer Menü und Footer.",
+          "placeholder": "In den AGB steht noch Vorlagen- oder Entwurfstext („{{placeholder}}“)."
         },
         "cookiePolicy": {
           "label": "Cookie-Richtlinie",
@@ -1389,7 +1404,13 @@
         "desktop": "So sieht es der Desktop"
       },
       "shotsText": "Momentaufnahmen des Ladens: so lange dauert es, bis der Inhalt erscheint.",
-      "frameAt": "{{seconds}} s"
+      "frameAt": "{{seconds}} s",
+      "values": {
+        "address": "Anschrift",
+        "email": "E-Mail-Adresse",
+        "taxNumber": "Steuernummer / UID",
+        "hosting": "Hosting-Anbieter"
+      }
     },
     "h1": "Kostenloser Website-Check und Speedtest",
     "faq": {

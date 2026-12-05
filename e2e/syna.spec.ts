@@ -124,4 +124,18 @@ test.describe("AI chatbot page", () => {
     await demo.getByRole("button", { name: /Új beszélgetés/ }).click();
     await expect(demo.getByText("110 000 Ft-tól")).toHaveCount(0);
   });
+
+  test("lets the page scroll over the chat", async ({ page, isMobile }) => {
+    test.skip(isMobile, "mouse wheel; touch scrolling follows the same CSS");
+    await page.goto("/hu/ai-chatbot-fejlesztes");
+    const log = page.locator("#syna").getByRole("log");
+    await log.scrollIntoViewIfNeeded();
+    await page.evaluate(() => window.scrollBy(0, 100));
+    const before = await page.evaluate(() => window.scrollY);
+
+    const box = (await log.boundingBox())!;
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    await page.mouse.wheel(0, -300);
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(before);
+  });
 });

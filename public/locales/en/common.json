@@ -971,6 +971,17 @@
         }
       }
     },
+    "gallery": {
+      "hero": "The Synelweb CRM overview on a laptop, with the task list on a phone",
+      "deals": "Deals arranged by stage in the Synelweb CRM",
+      "dealsCaption": "Deals by stage: move them on with one drag and see the expected revenue.",
+      "contacts": "Client list with tags in the Synelweb CRM",
+      "contactsCaption": "Clients and companies in one place, with tags and quick search.",
+      "mobile": "The Synelweb CRM overview and deals on a phone",
+      "mobileLabel": "On mobile too",
+      "mobileText": "The same CRM in your pocket: check deals, add tasks and see what's due at a client's, on the road or at home. Installable as an app, with its own icon.",
+      "note": "The screens show sample data."
+    },
     "website": {
       "label": "Together with your website",
       "title": "Manage your website content from the CRM",

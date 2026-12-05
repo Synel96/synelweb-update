@@ -973,6 +973,17 @@
         }
       }
     },
+    "gallery": {
+      "hero": "A Synelweb CRM áttekintő képernyője laptopon, mellette a feladatlista telefonon",
+      "deals": "Ajánlatok fázisokba rendezve a Synelweb CRM-ben",
+      "dealsCaption": "Ajánlatok fázisokban: egy húzással viszed tovább, és látod a várható bevételt.",
+      "contacts": "Ügyféllista címkékkel a Synelweb CRM-ben",
+      "contactsCaption": "Ügyfelek és cégek egy helyen, címkékkel és gyors kereséssel.",
+      "mobile": "A Synelweb CRM áttekintése és ajánlatai telefonon",
+      "mobileLabel": "Mobilon is",
+      "mobileText": "Ugyanaz a CRM a zsebedben: ügyfélnél, úton vagy otthonról is megnézed az ajánlatokat, felveszed a feladatokat, és látod, mi jár le. Telepíthető alkalmazásként, saját ikonnal.",
+      "note": "A képeken mintaadatok szerepelnek."
+    },
     "website": {
       "label": "Weboldallal együtt",
       "title": "A weboldal tartalmát is a CRM-ből kezeled",

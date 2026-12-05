@@ -972,6 +972,17 @@
         }
       }
     },
+    "gallery": {
+      "hero": "Die Übersicht des Synelweb CRM auf dem Laptop, daneben die Aufgabenliste auf dem Smartphone",
+      "deals": "Angebote nach Phasen im Synelweb CRM",
+      "dealsCaption": "Angebote nach Phasen: mit einem Ziehen weiterschieben und den erwarteten Umsatz sehen.",
+      "contacts": "Kundenliste mit Tags im Synelweb CRM",
+      "contactsCaption": "Kunden und Firmen an einem Ort, mit Tags und schneller Suche.",
+      "mobile": "Übersicht und Angebote des Synelweb CRM auf dem Smartphone",
+      "mobileLabel": "Auch mobil",
+      "mobileText": "Dasselbe CRM in der Tasche: Angebote prüfen, Aufgaben anlegen und Fälliges sehen – beim Kunden, unterwegs oder zu Hause. Als App installierbar, mit eigenem Symbol.",
+      "note": "Die Bilder zeigen Beispieldaten."
+    },
     "website": {
       "label": "Zusammen mit der Website",
       "title": "Website-Inhalte direkt im CRM pflegen",

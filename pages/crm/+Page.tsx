@@ -41,6 +41,12 @@ const FEATURES: Array<{ key: string; Icon: LucideIcon }> = [
   { key: "charts", Icon: BarChart3Icon },
 ];
 
+// Real screens of the Synelweb CRM (with sample data), in device frames.
+const SHOWCASE = [
+  { key: "deals", src: "/crm/crm-deals.webp", width: 1400, height: 900 },
+  { key: "contacts", src: "/crm/crm-contacts.webp", width: 1400, height: 900 },
+];
+
 const INDUSTRIES: Array<{ key: string; Icon: LucideIcon }> = [
   { key: "agency", Icon: BuildingIcon },
   { key: "realEstate", Icon: StoreIcon },
@@ -119,6 +125,20 @@ export default function Page() {
             {t("crmPage.cta")}
           </ConversionCtaButton>
         </div>
+        <figure className="mx-auto mt-12 max-w-5xl">
+          <img
+            src="/crm/crm-hero.webp"
+            width={1577}
+            height={998}
+            alt={t("crmPage.gallery.hero")}
+            fetchPriority="high"
+            decoding="async"
+            className="h-auto w-full drop-shadow-[0_30px_60px_rgb(255_0_127/0.18)]"
+          />
+          <figcaption className="mt-2 text-xs text-white/45">
+            {t("crmPage.gallery.note")}
+          </figcaption>
+        </figure>
       </section>
 
       <section className="mx-auto w-full max-w-6xl px-6 pb-16 sm:pb-20" data-reveal>
@@ -157,6 +177,52 @@ export default function Page() {
             </li>
           ))}
         </ul>
+      </section>
+
+      <section className="mx-auto w-full max-w-6xl px-6 pb-16 sm:pb-20" data-reveal>
+        <div className="grid gap-10 md:grid-cols-2 md:gap-8">
+          {SHOWCASE.map(({ key, src, width, height }) => (
+            <figure key={key}>
+              <img
+                src={src}
+                width={width}
+                height={height}
+                alt={t(`crmPage.gallery.${key}`)}
+                loading="lazy"
+                decoding="async"
+                className="h-auto w-full"
+              />
+              <figcaption className="mt-3 text-center text-sm leading-6 text-white/70">
+                {t(`crmPage.gallery.${key}Caption`)}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+
+      <section className="mx-auto w-full max-w-6xl px-6 pb-16 sm:pb-20" data-reveal>
+        <div className="fancy-panel grid items-center gap-8 rounded-3xl p-6 sm:p-10 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+          <img
+            src="/crm/crm-mobile.webp"
+            width={930}
+            height={965}
+            alt={t("crmPage.gallery.mobile")}
+            loading="lazy"
+            decoding="async"
+            className="mx-auto h-auto w-full max-w-sm"
+          />
+          <div>
+            <p className="text-sm font-semibold tracking-[0.22em] text-(--color-secondary-warm) uppercase">
+              {t("crmPage.gallery.mobileLabel")}
+            </p>
+            <h2 className="mt-3 text-2xl font-semibold tracking-tight text-balance text-white sm:text-3xl">
+              {t("crmPage.why.items.mobile.title")}
+            </h2>
+            <p className="mt-4 text-base leading-7 text-white/78">
+              {t("crmPage.gallery.mobileText")}
+            </p>
+          </div>
+        </div>
       </section>
 
       <section className="mx-auto w-full max-w-6xl px-6 pb-16 sm:pb-20" data-reveal>

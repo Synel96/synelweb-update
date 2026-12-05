@@ -61,7 +61,8 @@ test.describe("Syna, the floating assistant", () => {
     await expect(input).toHaveValue("Mit tartalmaz az üzemeltetés?");
   });
 
-  test("sends Andor's photo after turning down an off-topic question", async ({ page }) => {
+  // Andor's photo is off by default (VITE_SYNA_ANDOR, src/features.ts).
+  test("sends no photo after turning down an off-topic question", async ({ page }) => {
     await mockApi(page, "assistant/chat/", {
       body: {
         reply: "Ebben nem tudok segíteni, de a weboldaladban igen!",
@@ -75,12 +76,8 @@ test.describe("Syna, the floating assistant", () => {
     await input.fill("Ki nyerte tegnap a meccset?");
     await input.press("Enter");
 
-    const photo = page.getByRole("img", { name: /Andor/ });
-    await expect(photo).toBeVisible();
-    // Loaded, and fits in the chat.
-    expect(await photo.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
-    await expect(photo).toBeInViewport();
-    await expect(page.getByText("Andor, a macskám sem érti a kérdést")).toBeVisible();
+    await expect(page.getByText("Ebben nem tudok segíteni")).toBeVisible();
+    await expect(page.getByRole("img", { name: /Andor/ })).toHaveCount(0);
   });
 
   test("explains a rate limit", async ({ page }) => {

@@ -2,6 +2,7 @@ import { Fragment, useEffect, useId, useRef, useState, type FormEvent } from "re
 import { ArrowRightIcon, RotateCcwIcon, SendHorizontalIcon, XIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { trackEvent } from "@/src/analytics";
+import { synaAndorPhotoEnabled } from "@/src/features";
 import type { SupportedLang } from "@/src/i18n-config";
 import { localizePath } from "@/src/localizedRoutes";
 import { quoteFormHref } from "@/src/quoteForm";
@@ -16,8 +17,8 @@ import { SynaAvatar, SynaBubble, SynaTyping, SynaUserBubble } from "./Syna";
 
 type Entry = SynaMessage & { cta?: SynaCta; declined?: boolean };
 
-// After turning down an off-topic question, Syna sends a photo of Andor,
-// Szilveszter's cat.
+// After turning down an off-topic question, Syna can send a photo of Andor,
+// Szilveszter's cat (off unless VITE_SYNA_ANDOR=true, see src/features.ts).
 const ANDOR_PHOTO = "/syna/andor.webp";
 type Problem = "failed" | "busy" | "tooLong" | null;
 
@@ -191,7 +192,7 @@ export function SynaChat({
                   </a>
                 ) : null}
               </SynaBubble>
-              {entry.declined ? (
+              {entry.declined && synaAndorPhotoEnabled() ? (
                 <SynaBubble photo>
                   <figure>
                     <img

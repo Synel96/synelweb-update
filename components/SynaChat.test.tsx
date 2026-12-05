@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { renderWithI18n } from "../test/render";
 import { SynaChat } from "./SynaChat";
@@ -18,6 +18,8 @@ function typeAndSend(text: string) {
 }
 
 describe("SynaChat", () => {
+  afterEach(() => vi.unstubAllEnvs());
+
   beforeEach(() => ask.mockReset());
 
   it("greets and offers questions to start with", async () => {
@@ -56,7 +58,22 @@ describe("SynaChat", () => {
     expect(screen.queryByRole("button", { name: "Hogyan zajlik egy projekt?" })).toBeNull();
   });
 
-  it("sends Andor's photo after turning down an off-topic question", async () => {
+  it("sends no photo after turning down a question while Andor is off", async () => {
+    ask.mockResolvedValue({
+      kind: "reply",
+      reply: "Ebben nem segíthetek.",
+      cta: "none",
+      declined: true,
+    });
+    await renderWithI18n(<SynaChat lang="hu" />);
+    fireEvent.change(screen.getByRole("textbox"), { target: { value: "Ki nyerte a meccset?" } });
+    fireEvent.click(screen.getByRole("button", { name: "Küldés" }));
+    expect(await screen.findByText("Ebben nem segíthetek.")).toBeInTheDocument();
+    expect(screen.queryByRole("img", { name: /Andor/ })).toBeNull();
+  });
+
+  it("sends Andor's photo after turning down an off-topic question when switched on", async () => {
+    vi.stubEnv("VITE_SYNA_ANDOR", "true");
     ask.mockResolvedValueOnce({
       kind: "reply",
       reply: "Ebben nem segíthetek.",

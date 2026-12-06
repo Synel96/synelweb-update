@@ -1621,6 +1621,10 @@
       "title": "Häufige Fragen",
       "items": [
         {
+          "q": "Was ist der Unterschied zwischen KI-Chatbot und KI-Assistent?",
+          "a": "Im Alltag meinen beide dasselbe: einen KI-Gesprächspartner auf Ihrer Website. Ich nenne ihn KI-Assistent, weil er nicht nur antwortet: Er empfiehlt anhand der Idee des Besuchers die passende Leistung und führt ihn zum nächsten Schritt, etwa zur Angebotsanfrage."
+        },
+        {
           "q": "Kann der Chatbot Dinge erfinden?",
           "a": "Ich richte ihn so ein, dass er nur aus dem vorgegebenen Wissen antwortet und, wenn er etwas nicht weiß, das sagt und an Sie verweist. Da es sich um künstliche Intelligenz handelt, wird neben seinen Antworten ein kurzer Hinweis angezeigt."
         },

@@ -1620,6 +1620,10 @@
       "title": "Frequently asked questions",
       "items": [
         {
+          "q": "What's the difference between an AI chatbot and an AI assistant?",
+          "a": "In everyday use they mean the same thing: a conversational AI on your website. I call it an AI assistant because it doesn't just answer: it recommends the right service from the visitor's idea and leads them to the next step, such as asking for a quote."
+        },
+        {
           "q": "Can the chatbot make things up?",
           "a": "I set it up to answer only from the knowledge it is given, and to say so and refer visitors to you when it doesn't know something. As it is artificial intelligence, a short notice is shown alongside its answers."
         },

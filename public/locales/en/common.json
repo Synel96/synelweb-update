@@ -264,6 +264,7 @@
       "dontTitle": "What I don't promise",
       "dontText": "I don't guarantee a number of new customers or a return on ad spend. Nobody can honestly promise that, because it depends on search demand, competition, your prices and how you handle the enquiries that come in.",
       "notes": [
+        "Only for websites I have built: a lightning-fast landing page is essential for advertising.",
         "The first 4–6 weeks are a learning phase while the system collects data.",
         "You pay the ad spend directly to Google from your own account – it isn't part of the management fee."
       ]
@@ -292,7 +293,7 @@
       "items": {
         "ownStack": {
           "title": "Integrations only into my own systems",
-          "text": "I work with a custom tech stack, so I only connect a CRM, an AI chatbot or other systems to websites and systems I have built. Those are the only ones I can take full responsibility for, including their security."
+          "text": "I work with a custom tech stack, so I only connect a CRM, an AI chatbot or other systems to websites and systems I have built, and I take on Google Ads management only for those, too. Those are the only ones I can take full responsibility for, including their security."
         },
         "rewrite": {
           "title": "Existing site: a rebuild at a discount",
@@ -859,7 +860,7 @@
     "label": "Google Search ads",
     "title": "Google Ads management for small businesses",
     "intro": "I set up and manage your Google Search ads so you show up exactly when someone is searching for what you offer. Google Ads Search certified, with transparent pricing and a monthly report.",
-    "introStrong": "Because I build websites too, the ad and the page the click lands on come from one hand – that's what makes a campaign really effective.",
+    "introStrong": "I manage ads for websites I have built: a lightning-fast landing page for the clicks to land on is essential for advertising. With the page and the ads from one hand, the campaign works at its best.",
     "cta": "Request a quote",
     "why": {
       "label": "Why search ads?",
@@ -929,6 +930,10 @@
         {
           "q": "Do you only run Google Search ads?",
           "a": "Yes, I specialise in Google Search ads: you show up where purchase intent is strongest."
+        },
+        {
+          "q": "Do you manage ads for websites someone else built?",
+          "a": "No, I only take on Google Ads management for websites I have built. Ads pay off when the click lands on a lightning-fast landing page made for the campaign, and conversion tracking has to be built into the page: I can only take full responsibility for these on my own sites. If you don't have such a page yet, I build it, and in that case setting up the ad account is free."
         }
       ]
     },

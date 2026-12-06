@@ -266,6 +266,7 @@
       "dontTitle": "Amit nem ígérek",
       "dontText": "Konkrét ügyfélszámot vagy megtérülést nem garantálok. Ezt senki nem tudja tisztességesen megígérni, mert a keresési igénytől, a versenytől, az áraidtól és attól is függ, hogyan kezeled a beérkező megkereséseket.",
       "notes": [
+        "Csak az általam készített weboldalhoz vállalom: a hirdetéshez elengedhetetlen egy villámgyors landing oldal.",
         "Az első 4–6 hét tanulási időszak: a rendszer ekkor gyűjti az adatokat.",
         "A hirdetési költést te fizeted közvetlenül a Google-nek, a saját fiókodból – ez nem része a kezelési díjnak."
       ]
@@ -294,7 +295,7 @@
       "items": {
         "ownStack": {
           "title": "Bekötés csak saját rendszerekbe",
-          "text": "Egyedi technológiával dolgozom, ezért CRM-et, AI chatbotot és más rendszert csak az általam fejlesztett weboldalakba és rendszerekbe kötök be. Csak ezekért tudok teljes felelősséget vállalni, a biztonságukat is beleértve."
+          "text": "Egyedi technológiával dolgozom, ezért CRM-et, AI chatbotot és más rendszert csak az általam fejlesztett weboldalakba és rendszerekbe kötök be, és Google Ads kezelést is csak ezekhez vállalok. Csak ezekért tudok teljes felelősséget vállalni, a biztonságukat is beleértve."
         },
         "rewrite": {
           "title": "Meglévő oldal: újraírás kedvezménnyel",
@@ -861,7 +862,7 @@
     "label": "Google keresőhirdetés",
     "title": "Google Ads kezelés kisvállalkozásoknak",
     "intro": "Beállítom és kezelem a Google keresőhirdetéseidet, hogy akkor jelenj meg, amikor valaki éppen a szolgáltatásodra keres. Google Ads Search tanúsítvánnyal, átlátható árakkal és havi riporttal.",
-    "introStrong": "Mivel weboldalt is építek, a hirdetés és az oldal, ahová a kattintás érkezik, egy kézből jön – ettől lesz igazán hatékony a kampány.",
+    "introStrong": "A hirdetéskezelést az általam készített weboldalakhoz vállalom: a hirdetéshez elengedhetetlen egy villámgyors landing oldal, ahová a kattintás érkezik. Ha az oldal és a hirdetés egy kézből jön, ettől lesz igazán hatékony a kampány.",
     "cta": "Kérj ajánlatot",
     "why": {
       "label": "Miért keresőhirdetés?",
@@ -931,6 +932,10 @@
         {
           "q": "Csak a Google keresőben hirdetsz?",
           "a": "Igen, a Google keresési hirdetésekre szakosodtam: ott jelensz meg, ahol a vásárlási szándék a legerősebb."
+        },
+        {
+          "q": "Más által készített weboldalhoz is kezelsz hirdetést?",
+          "a": "Nem, Google Ads kezelést csak az általam készített weboldalakhoz vállalok. A hirdetés akkor éri meg, ha a kattintás egy villámgyors, a kampányhoz igazított landing oldalra érkezik, és a konverziómérést is be kell kötni az oldalba: ezekért csak a saját oldalaimnál tudok teljes felelősséget vállalni. Ha még nincs ilyen oldalad, elkészítem, és ilyenkor a hirdetési fiók beállítása ingyenes."
         }
       ]
     },

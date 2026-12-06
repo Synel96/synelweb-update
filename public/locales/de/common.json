@@ -265,6 +265,7 @@
       "dontTitle": "Was ich nicht verspreche",
       "dontText": "Eine bestimmte Zahl neuer Kunden oder einen garantierten Return verspreche ich nicht. Das kann niemand seriös zusagen, weil es von Nachfrage, Wettbewerb, deinen Preisen und davon abhängt, wie du mit den Anfragen umgehst.",
       "notes": [
+        "Nur für Websites, die ich erstellt habe: Für Werbung ist eine blitzschnelle Landingpage unverzichtbar.",
         "Die ersten 4–6 Wochen sind eine Lernphase, in der das System Daten sammelt.",
         "Das Werbebudget zahlst du direkt an Google, über dein eigenes Konto – es ist nicht Teil der Betreuungsgebühr."
       ]
@@ -293,7 +294,7 @@
       "items": {
         "ownStack": {
           "title": "Anbindung nur an eigene Systeme",
-          "text": "Ich arbeite mit einem individuellen Technologie-Stack und binde CRM, KI-Chatbot und andere Systeme daher nur an Websites und Systeme an, die ich selbst entwickelt habe. Nur für diese kann ich die volle Verantwortung übernehmen, auch für ihre Sicherheit."
+          "text": "Ich arbeite mit einem individuellen Technologie-Stack und binde CRM, KI-Chatbot und andere Systeme daher nur an Websites und Systeme an, die ich selbst entwickelt habe, und übernehme auch Google-Ads-Betreuung nur für diese. Nur für diese kann ich die volle Verantwortung übernehmen, auch für ihre Sicherheit."
         },
         "rewrite": {
           "title": "Bestehende Website: Neuaufbau mit Rabatt",
@@ -860,7 +861,7 @@
     "label": "Google-Suchanzeigen",
     "title": "Google Ads Betreuung für kleine Unternehmen",
     "intro": "Ich richte deine Google-Suchanzeigen ein und betreue sie, damit du genau dann erscheinst, wenn jemand nach deiner Leistung sucht. Mit Google-Ads-Search-Zertifizierung, transparenten Preisen und monatlichem Bericht.",
-    "introStrong": "Weil ich auch Websites baue, kommen Anzeige und Zielseite aus einer Hand – genau das macht eine Kampagne wirklich wirksam.",
+    "introStrong": "Die Anzeigenbetreuung übernehme ich für Websites, die ich erstellt habe: Für Werbung ist eine blitzschnelle Landingpage, auf der der Klick landet, unverzichtbar. Kommen Seite und Anzeigen aus einer Hand, wirkt die Kampagne am besten.",
     "cta": "Angebot anfordern",
     "why": {
       "label": "Warum Suchanzeigen?",
@@ -930,6 +931,10 @@
         {
           "q": "Schaltest du nur Google-Suchanzeigen?",
           "a": "Ja, ich habe mich auf Google-Suchanzeigen spezialisiert: Dort erscheinst du, wo die Kaufabsicht am stärksten ist."
+        },
+        {
+          "q": "Betreuen Sie Anzeigen auch für Websites anderer Anbieter?",
+          "a": "Nein, Google-Ads-Betreuung übernehme ich nur für Websites, die ich erstellt habe. Anzeigen lohnen sich, wenn der Klick auf einer blitzschnellen, auf die Kampagne zugeschnittenen Landingpage landet, und das Conversion-Tracking muss in die Seite eingebaut werden: Dafür kann ich nur bei meinen eigenen Seiten die volle Verantwortung übernehmen. Haben Sie noch keine solche Seite, erstelle ich sie, und die Einrichtung des Werbekontos ist dann kostenlos."
         }
       ]
     },

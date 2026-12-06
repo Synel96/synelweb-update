@@ -179,6 +179,14 @@
         {
           "q": "Betreust du auch Anzeigen für die neue Website?",
           "a": "Ja. Mit Google-Ads-Search-Zertifizierung richte ich Google-Suchanzeigen ein und betreue sie – Website und Kampagne kommen so aus einer Hand und sind aufeinander abgestimmt."
+        },
+        {
+          "q": "Können Sie meine bestehende Website reparieren?",
+          "a": "Eine Website, die jemand anderes erstellt hat, kann ich leider nicht reparieren, da ich für ihren Code keine Verantwortung übernehmen kann. Stattdessen baue ich sie mit individuellem Code neu auf, zu einem vergünstigten Relaunch-Preis. Vorher zeigt Ihnen der kostenlose Website-Check, wo Ihre Seite heute steht."
+        },
+        {
+          "q": "Was brauchen Sie von mir, wenn ich schon eine Website oder Domain habe?",
+          "a": "Sie stellen die nötigen Daten bereit: Zugänge zu Domain und Hosting, bestehende Inhalte und Konten (zum Beispiel Ihr Google-Unternehmensprofil). Ohne sie können Umzug und Livegang nicht starten."
         }
       ]
     }
@@ -278,6 +286,24 @@
         "Monatsgebühren und Zahlungen",
         "Auf dem Handy installierbar"
       ]
+    },
+    "terms": {
+      "label": "Gut zu wissen",
+      "title": "Bevor wir starten",
+      "items": {
+        "ownStack": {
+          "title": "Anbindung nur an eigene Systeme",
+          "text": "Ich arbeite mit einem individuellen Technologie-Stack und binde CRM, KI-Chatbot und andere Systeme daher nur an Websites und Systeme an, die ich selbst entwickelt habe. Nur für diese kann ich die volle Verantwortung übernehmen, auch für ihre Sicherheit."
+        },
+        "rewrite": {
+          "title": "Bestehende Website: Neuaufbau mit Rabatt",
+          "text": "Eine Website, die jemand anderes erstellt hat, kann ich leider nicht reparieren, da ich für ihren Code keine Verantwortung übernehmen kann. Stattdessen baue ich sie mit individuellem Code neu auf, zu einem vergünstigten Relaunch-Preis."
+        },
+        "access": {
+          "title": "Zugangsdaten stellen Sie bereit",
+          "text": "Wenn Sie bereits eine Website oder Domain haben, stellen Sie die nötigen Daten bereit: Zugänge zu Domain und Hosting, bestehende Inhalte und Konten. Ohne sie können Umzug und Livegang nicht starten."
+        }
+      }
     }
   },
   "projectsPage": {
@@ -1034,6 +1060,14 @@
         {
           "q": "Wie lange dauert die Einführung?",
           "a": "Meist wenige Tage: Ich richte es für Ihr Unternehmen ein, übernehme Ihre bestehenden Kundendaten (z. B. aus Excel) und gebe eine kurze Einschulung."
+        },
+        {
+          "q": "Lässt sich ein KI-Chatbot anbinden?",
+          "a": "Ja: Der KI-Chatbot auf Ihrer Website lässt sich an das CRM anbinden und antwortet dann aus den dort gespeicherten, aktuellen Daten (auch Syna, die Assistentin von SynelWeb, liest die Preisliste aus dem CRM). Dafür muss der Chatbot bei jeder Frage deutlich mehr Daten durchgehen, daher sind sein KI-Verbrauch und damit die Monatsgebühr voraussichtlich deutlich höher."
+        },
+        {
+          "q": "Lässt es sich an andere Websites oder Systeme anbinden?",
+          "a": "Nein, ich binde das CRM nur an Websites und Systeme an, die ich selbst entwickelt habe, denn nur für diese kann ich die volle Verantwortung übernehmen, auch für ihre Sicherheit. Eigenständig, ohne Website, kann es jeder nutzen."
         }
       ]
     },
@@ -1615,7 +1649,7 @@
     "pricing": {
       "label": "Preis",
       "title": "Individuelles Angebot",
-      "text": "Der Preis hängt davon ab, was der Chatbot wissen soll, in wie vielen Sprachen er spricht und mit wie viel Besuchern wir rechnen. Schreiben Sie mir in ein paar Sätzen, was Sie machen, und ich schicke Ihnen ein konkretes Angebot."
+      "text": "Der Preis hängt davon ab, was der Chatbot wissen soll, in wie vielen Sprachen er spricht und mit wie viel Besuchern wir rechnen. Schreiben Sie mir in ein paar Sätzen, was Sie machen, und ich schicke Ihnen ein konkretes Angebot. Ist der Chatbot zusätzlich an das CRM angebunden, verarbeitet er bei jeder Frage deutlich mehr Daten, daher ist seine Monatsgebühr voraussichtlich höher."
     },
     "faq": {
       "title": "Häufige Fragen",
@@ -1638,7 +1672,11 @@
         },
         {
           "q": "Nur für Websites, die Sie erstellen?",
-          "a": "Am einfachsten lässt er sich in von mir erstellte Websites einbauen, aber auch andere Websites sind möglich. Das klären wir im Gespräch."
+          "a": "Ja. Ich arbeite mit einem individuellen Technologie-Stack und baue den Chatbot daher nur in Websites und Systeme ein, die ich selbst entwickelt habe: Nur für diese kann ich die volle Verantwortung übernehmen, auch für ihre Sicherheit. Hat jemand anderes Ihre Website erstellt, baue ich sie zu einem vergünstigten Relaunch-Preis neu auf, und der Chatbot kommt in die neue Seite."
+        },
+        {
+          "q": "Lässt er sich an das CRM anbinden?",
+          "a": "Ja: Der Chatbot lässt sich an das SynelWeb-CRM anbinden und antwortet dann aus den dort gespeicherten, aktuellen Daten; so liest auch Syna die Preisliste. Dafür muss er bei jeder Frage deutlich mehr Daten durchgehen, daher sind sein KI-Verbrauch und damit die Monatsgebühr voraussichtlich deutlich höher."
         }
       ]
     },

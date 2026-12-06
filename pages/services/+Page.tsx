@@ -8,10 +8,13 @@ import {
   DatabaseIcon,
   GlobeIcon,
   ImageIcon,
+  KeyRoundIcon,
   MailIcon,
   MapPinIcon,
   PenLineIcon,
+  RefreshCwIcon,
   RocketIcon,
+  ShieldCheckIcon,
   StoreIcon,
   TrendingUpIcon,
   TriangleIcon,
@@ -53,6 +56,14 @@ const SERVICES_BADGES = [
   { key: "googleBusiness", Icon: StoreIcon },
   { key: "trendsResearch", Icon: TrendingUpIcon },
   { key: "cookieFreeAnalytics", Icon: ChartNoAxesColumnIcon },
+] as const;
+
+// How I work, for every service: integrations only into my own systems,
+// a rebuild instead of fixing someone else's site, access details from you.
+const TERMS = [
+  { key: "ownStack", Icon: ShieldCheckIcon },
+  { key: "rewrite", Icon: RefreshCwIcon },
+  { key: "access", Icon: KeyRoundIcon },
 ] as const;
 
 const MAINTENANCE_ITEMS = [
@@ -498,6 +509,39 @@ export default function Page() {
             {t("servicesPage.maintenance.cta")}
           </a>
         </div>
+      </section>
+
+      <section
+        className="mx-auto w-full max-w-6xl px-6 pb-16 sm:pb-20"
+        aria-labelledby="terms-title"
+        data-reveal
+      >
+        <div className="mx-auto max-w-3xl text-center">
+          <p className="text-xs font-semibold tracking-[0.18em] text-(--accent) uppercase">
+            {t("servicesPage.terms.label")}
+          </p>
+          <h2
+            id="terms-title"
+            className="mt-3 text-2xl font-semibold tracking-tight text-white sm:text-3xl"
+          >
+            {t("servicesPage.terms.title")}
+          </h2>
+        </div>
+        <ul className="mt-8 grid gap-4 md:grid-cols-3">
+          {TERMS.map(({ key, Icon }) => (
+            <li key={key} className="fancy-card rounded-2xl p-5 sm:p-6">
+              <span className="fancy-tile flex size-11 items-center justify-center rounded-xl">
+                <Icon className="size-5 text-(--accent)" aria-hidden="true" />
+              </span>
+              <h3 className="mt-4 text-lg font-semibold tracking-tight text-white">
+                {t(`servicesPage.terms.items.${key}.title`)}
+              </h3>
+              <p className="mt-2 text-sm leading-7 text-white/78 sm:text-base">
+                {t(`servicesPage.terms.items.${key}.text`)}
+              </p>
+            </li>
+          ))}
+        </ul>
       </section>
     </>
   );

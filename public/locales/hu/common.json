@@ -1602,7 +1602,15 @@
       "close": "Chat bezárása",
       "privacy": "Adatkezelés",
       "andorAlt": "Andor, Szilveszter szőrtelen cicája, nagy szemekkel a kamerába néz",
-      "andorCaption": "Andor, a macskám sem érti a kérdést 🐾"
+      "andorCaption": "Andor, a macskám sem érti a kérdést 🐾",
+      "quoteCard": {
+        "title": "Ajánlatkérés itt, a chatben",
+        "message": "Amit szeretnél (Syna összefoglalója, átírhatod)",
+        "send": "Ajánlatkérés küldése",
+        "fullForm": "Inkább a részletes űrlap",
+        "error": "Most nem sikerült elküldeni. Próbáld újra, vagy használd a részletes űrlapot.",
+        "throttled": "Rövid időn belül túl sok ajánlatkérés érkezett. Próbáld újra egy kicsit később."
+      }
     },
     "why": {
       "label": "Miért éri meg?",

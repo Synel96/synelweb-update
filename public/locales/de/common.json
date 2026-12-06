@@ -1601,7 +1601,15 @@
       "close": "Chat schließen",
       "privacy": "Datenschutz (auf Ungarisch)",
       "andorAlt": "Andor, Szilveszters Nacktkatze, schaut mit großen Augen in die Kamera",
-      "andorCaption": "Andor, meine Katze, versteht die Frage auch nicht 🐾"
+      "andorCaption": "Andor, meine Katze, versteht die Frage auch nicht 🐾",
+      "quoteCard": {
+        "title": "Angebot direkt hier anfragen",
+        "message": "Was Sie brauchen (Synas Zusammenfassung, gern anpassen)",
+        "send": "Angebotsanfrage senden",
+        "fullForm": "Lieber das ausführliche Formular",
+        "error": "Das hat gerade nicht geklappt. Versuchen Sie es erneut oder nutzen Sie das ausführliche Formular.",
+        "throttled": "Zu viele Anfragen in kurzer Zeit. Bitte versuchen Sie es etwas später erneut."
+      }
     },
     "why": {
       "label": "Warum es sich lohnt",

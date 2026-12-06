@@ -1,4 +1,4 @@
-const LAST_UPDATED = "2026. 12. 05.";
+const LAST_UPDATED = "2026. 12. 06.";
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -149,6 +149,14 @@ export default function Page() {
             Kérjük, a chatbe ne írj személyes adatot (például nevet, telefonszámot, e-mail címet
             vagy egészségügyi adatot). Ha kapcsolatba szeretnél lépni velünk, használd az
             ajánlatkérő űrlapot vagy a Kapcsolat oldal elérhetőségeit.
+          </p>
+          <p>
+            Ha Syna ajánlatkérést javasol, a válasza alatt egy rövid ajánlatkérő űrlap jelenhet meg,
+            amelybe Syna a beszélgetés alapján előre beírja a projekt rövid összefoglalóját (ezt a
+            látogató átírhatja vagy törölheti). Az itt megadott nevet, e-mail címet és üzenetet a
+            látogató böngészője közvetlenül a szerverünknek küldi, ugyanúgy, mint az ajánlatkérő
+            űrlap adatait; ezeket a Google Gemini szolgáltatásnak nem adjuk át. Az adatkezelésre az
+            „Ajánlatkérés (ajánlatkérő űrlap)” pontban leírtak vonatkoznak.
           </p>
           <p>
             Cél: a látogatók kérdéseinek megválaszolása és a megfelelő szolgáltatás kiválasztásának

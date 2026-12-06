@@ -38,6 +38,7 @@ describe("SynaChat", () => {
       reply: "150 000 Ft-tól.",
       cta: "quote",
       declined: false,
+      brief: "",
     });
     await renderWithI18n(<SynaChat lang="hu" />);
 
@@ -64,6 +65,7 @@ describe("SynaChat", () => {
       reply: "Ebben nem segíthetek.",
       cta: "none",
       declined: true,
+      brief: "",
     });
     await renderWithI18n(<SynaChat lang="hu" />);
     fireEvent.change(screen.getByRole("textbox"), { target: { value: "Ki nyerte a meccset?" } });
@@ -79,12 +81,14 @@ describe("SynaChat", () => {
       reply: "Ebben nem segíthetek.",
       cta: "none",
       declined: true,
+      brief: "",
     });
     ask.mockResolvedValueOnce({
       kind: "reply",
       reply: "Négy lépésben.",
       cta: "none",
       declined: false,
+      brief: "",
     });
     await renderWithI18n(<SynaChat lang="hu" />);
 
@@ -114,13 +118,55 @@ describe("SynaChat", () => {
     );
   });
 
+  it("puts the quote card under her latest answer that offers one", async () => {
+    ask.mockResolvedValueOnce({
+      kind: "reply",
+      reply: "A landing oldal illik hozzád.",
+      cta: "quote",
+      declined: false,
+      brief: "Landing oldal kell a fodrászatomnak.",
+    });
+    ask.mockResolvedValueOnce({
+      kind: "reply",
+      reply: "Webshop is lehet.",
+      cta: "quote",
+      declined: false,
+      brief: "Webshop kell a fodrászatomnak.",
+    });
+    await renderWithI18n(<SynaChat lang="hu" />);
+
+    typeAndSend("Fodrászatom van, oldal kellene.");
+    expect(await screen.findByText("A landing oldal illik hozzád.")).toBeInTheDocument();
+    expect(screen.getByLabelText(/Syna összefoglalója/)).toHaveValue(
+      "Landing oldal kell a fodrászatomnak."
+    );
+
+    typeAndSend("És ha termékeket is árulnék?");
+    expect(await screen.findByText("Webshop is lehet.")).toBeInTheDocument();
+    const cards = screen.getAllByLabelText(/Syna összefoglalója/);
+    expect(cards).toHaveLength(1);
+    expect(cards[0]).toHaveValue("Webshop kell a fodrászatomnak.");
+    // The brief stays on this side: never sent back to Syna.
+    expect(ask.mock.calls[1][0][1]).toEqual({
+      role: "assistant",
+      text: "A landing oldal illik hozzád.",
+    });
+  });
+
   it("sends the whole conversation with the next question", async () => {
-    ask.mockResolvedValueOnce({ kind: "reply", reply: "Szia!", cta: "none", declined: false });
+    ask.mockResolvedValueOnce({
+      kind: "reply",
+      reply: "Szia!",
+      cta: "none",
+      declined: false,
+      brief: "",
+    });
     ask.mockResolvedValueOnce({
       kind: "reply",
       reply: "Négy lépésben.",
       cta: "none",
       declined: false,
+      brief: "",
     });
     await renderWithI18n(<SynaChat lang="hu" />);
 
@@ -150,7 +196,13 @@ describe("SynaChat", () => {
   });
 
   it("offers a new conversation when it gets too long", async () => {
-    ask.mockResolvedValue({ kind: "reply", reply: "Válasz", cta: "none", declined: false });
+    ask.mockResolvedValue({
+      kind: "reply",
+      reply: "Válasz",
+      cta: "none",
+      declined: false,
+      brief: "",
+    });
     await renderWithI18n(<SynaChat lang="hu" />);
 
     for (let question = 1; question <= 6; question += 1) {

@@ -159,7 +159,11 @@ export function SynaChat({
 
       <div
         ref={logRef}
-        className={`${fill ? "min-h-0 flex-1" : "h-[min(30rem,60svh)]"} space-y-2.5 overflow-y-auto overscroll-contain px-3 py-4 sm:px-5 sm:py-5`}
+        className={`${
+          // In the floating panel the page behind must not move; on a page,
+          // scrolling over the chat goes on to the page at its ends.
+          fill ? "min-h-0 flex-1 overscroll-contain" : "h-[min(30rem,60svh)]"
+        } space-y-2.5 overflow-y-auto px-3 py-4 sm:px-5 sm:py-5`}
         role="log"
         aria-live="polite"
         aria-busy={pending}

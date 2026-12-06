@@ -1515,7 +1515,7 @@
   "aiChatbotPage": {
     "label": "AI chatbot fejlesztés",
     "title": "Saját AI asszisztens a weboldaladra",
-    "intro": "Olyan AI chatbotot készítek a weboldaladra, amely a te vállalkozásod szövegeiből, szolgáltatásaiból és gyakori kérdéseiből tanul: a nap bármely órájában válaszol a látogatóidnak, és az érdeklődőket az ajánlatkérés felé tereli.",
+    "intro": "Olyan AI chatbotot, saját AI asszisztenst készítek a weboldaladra, amely a te vállalkozásod szövegeiből, szolgáltatásaiból és gyakori kérdéseiből tanul: a nap bármely órájában válaszol a látogatóidnak, és az érdeklődőket az ajánlatkérés felé tereli.",
     "introStrong": "Nem egy mindenre válaszoló, kiszámíthatatlan robot: csak a te témáidban beszél, nem talál ki árat vagy ígéretet, és ha valamit nem tud, hozzád irányít.",
     "cta": "Kérj ajánlatot",
     "tryCta": "Próbáld ki Synát",
@@ -1621,6 +1621,10 @@
     "faq": {
       "title": "Gyakori kérdések",
       "items": [
+        {
+          "q": "Mi a különbség az AI chatbot és az AI asszisztens között?",
+          "a": "A mindennapi szóhasználatban ugyanazt jelentik: egy mesterséges intelligenciával működő beszélgetőpartnert a weboldaladon. Én AI asszisztensnek hívom, mert nem csak válaszol: a látogató elképzelése alapján szolgáltatást ajánl, és a következő lépéshez, például az ajánlatkéréshez vezeti."
+        },
         {
           "q": "Kitalálhat dolgokat a chatbot?",
           "a": "Úgy állítom be, hogy csak a megadott tudásból válaszoljon, és ha valamit nem tud, ezt mondja meg, és hozzád irányítson. Mesterséges intelligenciáról van szó, ezért a válaszai mellett egy rövid figyelmeztetés is megjelenik."

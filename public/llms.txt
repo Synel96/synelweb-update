@@ -1,6 +1,6 @@
 # SynelWeb
 
-> SynelWeb is the one-person web development business of Szilveszter Németh in Sopron, Hungary. It builds custom, fast websites, landing pages and online shops for small businesses in Hungary and Austria (Burgenland, Vienna), without templates or page builders, and manages Google Search ads. Every project includes ongoing hosting and maintenance.
+> SynelWeb is the one-person web development business of Szilveszter Németh in Sopron, Hungary. It builds custom, fast websites, landing pages and online shops for small businesses in Hungary and Austria (Burgenland, Vienna), without templates or page builders, manages Google Search ads, and develops its own CRM and custom AI chatbots (AI assistants) for websites. Every project includes ongoing hosting and maintenance.
 
 Languages: Hungarian (main), English, German. Contact: info@synelweb.hu, +36 30 364 5516. Meetings in person around Sopron, Burgenland and Vienna, or online anywhere.
 
@@ -10,6 +10,11 @@ Languages: Hungarian (main), English, German. Contact: info@synelweb.hu, +36 30 
 - [Services and prices (EN)](https://synelweb.hu/en/services)
 - [Leistungen und Preise (DE)](https://synelweb.hu/de/dienstleistungen)
 - [Google Ads management (HU)](https://synelweb.hu/hu/google-ads-kezeles): Google Ads Search certified setup and management for small businesses
+- [CRM and content management (HU)](https://synelweb.hu/hu/crm-rendszer): own CRM for small businesses: contacts, deals, documents, contracts and monthly fees, tasks, finances; quote requests from the website arrive automatically, and it can edit the website's content
+- [CRM system (EN)](https://synelweb.hu/en/crm-system)
+- [AI chatbot and AI assistant development (HU)](https://synelweb.hu/hu/ai-chatbot-fejlesztes): a custom AI assistant for a business's website that answers only about that business, in its voice, and leads visitors to a quote request; try Syna, SynelWeb's own assistant, live on the page
+- [AI chatbot development (EN)](https://synelweb.hu/en/ai-chatbot-development)
+- [KI-Chatbot-Entwicklung (DE)](https://synelweb.hu/de/ki-chatbot-entwicklung)
 - [Website design in Sopron (HU)](https://synelweb.hu/hu/weboldal-keszites-sopron)
 - [Webdesign for Burgenland and Vienna (DE)](https://synelweb.hu/de/webdesign-burgenland-wien)
 
@@ -17,6 +22,7 @@ Languages: Hungarian (main), English, German. Contact: info@synelweb.hu, +36 30 
 
 - [Free website check (HU)](https://synelweb.hu/hu/weboldal-ellenorzes): Google Lighthouse scores plus SEO basics, technical details and the platform a site is built with, with a PDF report
 - [Free website check (EN)](https://synelweb.hu/en/website-check)
+- Syna, SynelWeb's AI assistant: answers questions about SynelWeb on every page of the site (floating button) and writes the plain-language summary of the website check
 
 ## About and proof
 

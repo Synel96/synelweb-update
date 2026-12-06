@@ -17,6 +17,7 @@ describe("askSyna", () => {
       reply: "Szia!",
       cta: "quote",
       declined: false,
+      brief: "",
     });
     const [url, init] = vi.mocked(fetch).mock.calls[0];
     expect(String(url)).toMatch(/\/api\/assistant\/chat\/$/);
@@ -26,6 +27,18 @@ describe("askSyna", () => {
   it("says when she turned the question down", async () => {
     respond(200, { reply: "Ebben nem segíthetek.", cta: "none", declined: true });
     await expect(askSyna(QUESTION, "hu")).resolves.toMatchObject({ declined: true });
+  });
+
+  it("keeps her project summary only with a quote", async () => {
+    respond(200, { reply: "Ajánlom.", cta: "quote", declined: false, brief: " Webshop kell. " });
+    await expect(askSyna(QUESTION, "hu")).resolves.toMatchObject({ brief: "Webshop kell." });
+    respond(200, {
+      reply: "Itt az árlista.",
+      cta: "services",
+      declined: false,
+      brief: "Webshop kell.",
+    });
+    await expect(askSyna(QUESTION, "hu")).resolves.toMatchObject({ brief: "" });
   });
 
   it("treats an unknown next step as none", async () => {

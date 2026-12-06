@@ -1600,7 +1600,15 @@
       "close": "Close chat",
       "privacy": "Privacy policy (Hungarian)",
       "andorAlt": "Andor, Szilveszter's hairless cat, staring wide-eyed into the camera",
-      "andorCaption": "Andor, my cat, doesn't get the question either 🐾"
+      "andorCaption": "Andor, my cat, doesn't get the question either 🐾",
+      "quoteCard": {
+        "title": "Request a quote right here",
+        "message": "What you need (Syna's summary, feel free to edit)",
+        "send": "Send quote request",
+        "fullForm": "Use the detailed form instead",
+        "error": "It couldn't be sent right now. Try again, or use the detailed form.",
+        "throttled": "Too many requests in a short time. Please try again a little later."
+      }
     },
     "why": {
       "label": "Why it pays off",

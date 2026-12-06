@@ -80,6 +80,51 @@ test.describe("Syna, the floating assistant", () => {
     await expect(page.getByRole("img", { name: /Andor/ })).toHaveCount(0);
   });
 
+  test("takes a quote request right in the chat, straight to the quote API", async ({ page }) => {
+    const asked: Array<Record<string, unknown>> = [];
+    await mockApi(page, "assistant/chat/", (route) => {
+      asked.push(route.request().postDataJSON());
+      return {
+        body: {
+          reply: "Egy landing oldal illik hozzád, online időpontfoglalással.",
+          cta: "quote",
+          declined: false,
+          brief: "Landing oldal kell a fodrászatomnak, online időpontfoglalással.",
+        },
+      };
+    });
+    const sent: Array<Record<string, unknown>> = [];
+    await mockApi(page, "quote-requests/", (route) => {
+      if (route.request().method() === "POST") sent.push(route.request().postDataJSON());
+      return { status: 201, body: { id: 1 } };
+    });
+    await page.goto("/hu/");
+    await page.getByRole("button", { name: OPEN }).click();
+    const input = page.getByRole("textbox", { name: "Kérdés Synának" });
+    await input.fill("Fodrászatom van, oldal kellene foglalással.");
+    await input.press("Enter");
+
+    const chat = page.getByRole("dialog", { name: OPEN });
+    await expect(chat.getByLabel(/Syna összefoglalója/)).toHaveValue(
+      "Landing oldal kell a fodrászatomnak, online időpontfoglalással."
+    );
+    await chat.getByLabel("Név").fill("Teszt Elek");
+    await chat.getByLabel("E-mail").fill("teszt@pelda.hu");
+    await chat.getByRole("checkbox").check();
+    await chat.getByRole("button", { name: "Ajánlatkérés küldése" }).click();
+
+    await expect(chat.getByText("Köszönöm, megkaptam az ajánlatkérésed!")).toBeVisible();
+    expect(sent).toHaveLength(1);
+    expect(sent[0]).toMatchObject({
+      serviceName: "Syna chatből",
+      name: "Teszt Elek",
+      email: "teszt@pelda.hu",
+      consent: true,
+    });
+    // The contact details never went to Syna.
+    expect(JSON.stringify(asked)).not.toContain("teszt@pelda.hu");
+  });
+
   test("explains a rate limit", async ({ page }) => {
     await mockApi(page, "assistant/chat/", { status: 429, body: {} });
     await page.goto("/hu/szolgaltatasok");

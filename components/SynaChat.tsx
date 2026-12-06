@@ -14,8 +14,9 @@ import {
   type SynaMessage,
 } from "@/src/services/assistantService";
 import { SynaAvatar, SynaBubble, SynaTyping, SynaUserBubble } from "./Syna";
+import { SynaQuoteCard } from "./SynaQuoteCard";
 
-type Entry = SynaMessage & { cta?: SynaCta; declined?: boolean };
+type Entry = SynaMessage & { cta?: SynaCta; declined?: boolean; brief?: string };
 
 // After turning down an off-topic question, Syna can send a photo of Andor,
 // Szilveszter's cat (off unless VITE_SYNA_ANDOR=true, see src/features.ts).
@@ -61,6 +62,11 @@ export function SynaChat({
   const suggestions = t("aiChatbotPage.chat.suggestions", { returnObjects: true });
   // Room for one more question and its answer?
   const full = entries.length + 2 > MAX_SYNA_MESSAGES || problem === "tooLong";
+  // The quote card goes under her latest answer that offers one, only there.
+  const quoteCardAt = entries.reduce(
+    (found, entry, index) => (entry.role === "assistant" && entry.brief ? index : found),
+    -1
+  );
 
   useEffect(() => {
     if (autoFocus) inputRef.current?.focus({ preventScroll: true });
@@ -93,7 +99,13 @@ export function SynaChat({
     if (answer.kind === "reply") {
       setEntries([
         ...conversation,
-        { role: "assistant", text: answer.reply, cta: answer.cta, declined: answer.declined },
+        {
+          role: "assistant",
+          text: answer.reply,
+          cta: answer.cta,
+          declined: answer.declined,
+          brief: answer.brief,
+        },
       ]);
     } else {
       // Unanswered: the question goes back into the box, to ask again.
@@ -181,7 +193,9 @@ export function SynaChat({
             <Fragment key={index}>
               <SynaBubble first={entries[index - 1]?.role === "user"}>
                 <p className="whitespace-pre-line">{entry.text}</p>
-                {href && entry.cta ? (
+                {index === quoteCardAt && entry.brief ? (
+                  <SynaQuoteCard key={`quote-${index}`} brief={entry.brief} lang={lang} />
+                ) : href && entry.cta ? (
                   <a
                     href={href}
                     onClick={() =>

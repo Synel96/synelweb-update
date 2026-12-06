@@ -178,6 +178,14 @@
         {
           "q": "Can you also manage ads for the new site?",
           "a": "Yes. As a Google Ads Search certified developer I set up and manage Google Search ads, so the website and the campaign come from one hand and work together."
+        },
+        {
+          "q": "Can you fix my existing website?",
+          "a": "Unfortunately I can't fix a website someone else built, as I can't take responsibility for its code. Instead I rebuild it with custom code, at a discounted renewal price. Before that, the free website check shows where your site stands now."
+        },
+        {
+          "q": "What do you need from me if I already have a website or domain?",
+          "a": "You need to provide the details: access to the domain and hosting, your existing content and accounts (such as your Google Business Profile). Without them the move and the launch cannot start."
         }
       ]
     }
@@ -277,6 +285,24 @@
         "Monthly fees and payments",
         "Installable on your phone"
       ]
+    },
+    "terms": {
+      "label": "Good to know",
+      "title": "Before we start",
+      "items": {
+        "ownStack": {
+          "title": "Integrations only into my own systems",
+          "text": "I work with a custom tech stack, so I only connect a CRM, an AI chatbot or other systems to websites and systems I have built. Those are the only ones I can take full responsibility for, including their security."
+        },
+        "rewrite": {
+          "title": "Existing site: a rebuild at a discount",
+          "text": "Unfortunately I can't fix a website someone else built, as I can't take responsibility for its code. Instead I rebuild it with custom code, at a discounted renewal price."
+        },
+        "access": {
+          "title": "You hand over the access details",
+          "text": "If you already have a website or domain, you need to provide what I need: access to the domain and hosting, your existing content and accounts. Without them the move and the launch cannot start."
+        }
+      }
     }
   },
   "projectsPage": {
@@ -1033,6 +1059,14 @@
         {
           "q": "How long does setup take?",
           "a": "Usually a few days: I set it up for your business, import your existing client data (e.g. from Excel) and give you a short training."
+        },
+        {
+          "q": "Can an AI chatbot be connected to it?",
+          "a": "Yes: the AI chatbot on your website can be connected to the CRM, so it answers from the up-to-date data stored there (Syna, SynelWeb's assistant, reads the price list from the CRM too). The chatbot then has to go through much more data for every question, so its AI usage, and with it the monthly fee, is expected to be considerably higher."
+        },
+        {
+          "q": "Can it be connected to other websites or systems?",
+          "a": "No, I only connect the CRM to websites and systems I have built, as those are the only ones I can take full responsibility for, including their security. On its own, without a website, anyone can use it."
         }
       ]
     },
@@ -1614,7 +1648,7 @@
     "pricing": {
       "label": "Pricing",
       "title": "A custom quote",
-      "text": "The price depends on what the chatbot needs to know, how many languages it speaks and the traffic we expect. Tell me in a few sentences what you do, and I'll send you a concrete quote."
+      "text": "The price depends on what the chatbot needs to know, how many languages it speaks and the traffic we expect. Tell me in a few sentences what you do, and I'll send you a concrete quote. If the chatbot is also connected to the CRM, it processes much more data for every question, so its monthly fee is expected to be higher."
     },
     "faq": {
       "title": "Frequently asked questions",
@@ -1636,8 +1670,12 @@
           "a": "A description of your services, your price list (if you want) and the questions your clients ask most often. I put together the rest."
         },
         {
-          "q": "Is it only for websites you build?",
-          "a": "It fits most easily into sites I've built, but it can be added to other websites too. We'll look at that when we talk."
+          "q": "Is it only available for websites you build?",
+          "a": "Yes. I work with a custom tech stack, so I only build the chatbot into websites and systems I have developed: those are the only ones I can take full responsibility for, including their security. If someone else built your site, I rebuild it at a discounted renewal price, and the chatbot goes into the new site."
+        },
+        {
+          "q": "Can it be connected to the CRM?",
+          "a": "Yes: the chatbot can be connected to the SynelWeb CRM, so it answers from the up-to-date data stored there; that's how Syna reads the price list. It then has to go through much more data for every question, so its AI usage, and with it the monthly fee, is expected to be considerably higher."
         }
       ]
     },

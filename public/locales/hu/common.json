@@ -180,6 +180,14 @@
         {
           "q": "Hirdetést is tudsz kezelni az új oldalhoz?",
           "a": "Igen. Google Ads Search tanúsítvánnyal vállalom a Google keresőhirdetések beállítását és kezelését, így a weboldal és a hirdetés egy kézből, összehangolva készül."
+        },
+        {
+          "q": "Meg tudod javítani a meglévő weboldalamat?",
+          "a": "Más által készített weboldalt sajnos nem tudok megjavítani, mert a kódjáért nem vállalhatok felelősséget. Helyette egyedi kóddal újraírom, kedvezményes felújítási áron. Előtte az ingyenes weboldal-ellenőrzéssel megnézheted, hol tart most az oldalad."
+        },
+        {
+          "q": "Mi kell tőlem, ha már van weboldalam vagy domainem?",
+          "a": "A szükséges adatokat neked kell átadnod: a domain és a tárhely hozzáféréseit, a meglévő tartalmakat és a fiókokat (például a Google Cégprofilt). Ezek nélkül a költöztetés és az élesítés nem tud elindulni."
         }
       ]
     }
@@ -279,6 +287,24 @@
         "Havi díjak és fizetések",
         "Telefonra telepíthető"
       ]
+    },
+    "terms": {
+      "label": "Fontos tudnivalók",
+      "title": "Mielőtt belevágunk",
+      "items": {
+        "ownStack": {
+          "title": "Bekötés csak saját rendszerekbe",
+          "text": "Egyedi technológiával dolgozom, ezért CRM-et, AI chatbotot és más rendszert csak az általam fejlesztett weboldalakba és rendszerekbe kötök be. Csak ezekért tudok teljes felelősséget vállalni, a biztonságukat is beleértve."
+        },
+        "rewrite": {
+          "title": "Meglévő oldal: újraírás kedvezménnyel",
+          "text": "Más által készített weboldalt sajnos nem tudok megjavítani, mert a kódjáért nem vállalhatok felelősséget. Helyette egyedi kóddal újraírom, kedvezményes felújítási áron."
+        },
+        "access": {
+          "title": "A hozzáféréseket te adod át",
+          "text": "Ha már van weboldalad vagy domained, a szükséges adatokat neked kell átadnod: a domain és a tárhely hozzáféréseit, a meglévő tartalmakat és fiókokat. Ezek nélkül a költöztetés és az élesítés nem tud elindulni."
+        }
+      }
     }
   },
   "projectsPage": {
@@ -1035,6 +1061,14 @@
         {
           "q": "Mennyi idő a bevezetés?",
           "a": "Általában néhány nap: beállítom a vállalkozásodra, átviszem a meglévő ügyféladatokat (pl. Excelből), és egy rövid betanítást is tartok."
+        },
+        {
+          "q": "Köthető hozzá AI chatbot?",
+          "a": "Igen: a weboldaladon futó AI chatbot a CRM-hez is köthető, így a CRM-ben tárolt, naprakész adatokból válaszol (Syna, a SynelWeb asszisztense is a CRM-ből olvassa az árlistát). Ehhez a chatbotnak minden kérdésnél jóval több adatot kell átnéznie, ezért az AI-fogyasztása, és így a havi díja is, várhatóan jóval magasabb."
+        },
+        {
+          "q": "Más weboldalba vagy rendszerbe is beköthető?",
+          "a": "Nem, a CRM-et csak az általam fejlesztett weboldalakba és rendszerekbe kötöm be, mert csak ezekért tudok teljes felelősséget vállalni, a biztonságukat is beleértve. Önállóan, weboldal nélkül viszont bárki használhatja."
         }
       ]
     },
@@ -1616,7 +1650,7 @@
     "pricing": {
       "label": "Ár",
       "title": "Egyedi ajánlat",
-      "text": "Az ár attól függ, mit kell tudnia a chatbotnak, hány nyelven beszéljen, és mekkora forgalomra számítunk. Írd meg pár mondatban, mivel foglalkozol, és konkrét ajánlatot küldök."
+      "text": "Az ár attól függ, mit kell tudnia a chatbotnak, hány nyelven beszéljen, és mekkora forgalomra számítunk. Írd meg pár mondatban, mivel foglalkozol, és konkrét ajánlatot küldök. Ha a chatbot a CRM-hez is kapcsolódik, minden kérdésnél jóval több adatot dolgoz fel, ezért a havi díja várhatóan magasabb."
     },
     "faq": {
       "title": "Gyakori kérdések",
@@ -1639,7 +1673,11 @@
         },
         {
           "q": "Csak az általad készített weboldalra kérhető?",
-          "a": "Az általam készített oldalakba illeszthető a legegyszerűbben, de más weboldalra is beépíthető. Ezt az egyeztetésen nézzük meg."
+          "a": "Igen. Egyedi technológiával dolgozom, ezért a chatbotot csak az általam fejlesztett weboldalakba és rendszerekbe építem be: csak ezekért tudok teljes felelősséget vállalni, a biztonságukat is beleértve. Ha más készítette az oldaladat, kedvezményes felújítási áron újraírom, és a chatbot már az új oldalba kerül."
+        },
+        {
+          "q": "Köthető a CRM-hez?",
+          "a": "Igen: a chatbot a SynelWeb CRM-hez is köthető, így a CRM-ben tárolt, naprakész adatokból válaszol; Syna is így olvassa az árlistát. Ehhez minden kérdésnél jóval több adatot kell átnéznie, ezért az AI-fogyasztása, és így a havi díja is, várhatóan jóval magasabb."
         }
       ]
     },

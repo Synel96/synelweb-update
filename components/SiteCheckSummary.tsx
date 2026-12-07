@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
-import { ArrowDownIcon } from "lucide-react";
+import { ArrowDownIcon, ScaleIcon, TrendingDownIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import type {
   SiteCheckAction,
   SiteCheckEffort,
+  SiteCheckRisk,
   SiteCheckSummary as Summary,
 } from "@/src/services/siteCheckService";
 import { scrollToSiteCheckItem } from "@/src/siteCheckAnchors";
@@ -15,6 +16,24 @@ const EFFORT_CLASS: Record<SiteCheckEffort, string> = {
   medium: "border-amber-300/35 bg-amber-400/10 text-amber-200",
   large: "border-rose-300/40 bg-rose-500/12 text-rose-200",
 };
+
+const RISK_STYLE: Record<SiteCheckRisk, { className: string; Icon: typeof ScaleIcon }> = {
+  legal: { className: "border-rose-300/45 bg-rose-500/15 text-rose-100", Icon: ScaleIcon },
+  ranking: { className: "border-sky-300/40 bg-sky-400/12 text-sky-100", Icon: TrendingDownIcon },
+};
+
+function RiskBadge({ risk }: { risk: SiteCheckRisk }) {
+  const { t } = useTranslation();
+  const { className, Icon } = RISK_STYLE[risk];
+  return (
+    <span
+      className={`inline-flex items-center gap-1 rounded-full border px-2 py-px text-[0.68rem] font-semibold tracking-wide ${className}`}
+    >
+      <Icon className="size-3" aria-hidden="true" />
+      {t(`siteCheck.summary.risk.${risk}`)}
+    </span>
+  );
+}
 
 // Summaries already "typed" once: switching tabs back shows them at once.
 const typedOnce = new WeakSet<Summary>();
@@ -165,6 +184,7 @@ export function SiteCheckSummary({
                         >
                           {t(`siteCheck.summary.effort.${action.effort}`)}
                         </span>
+                        {action.risk ? <RiskBadge risk={action.risk} /> : null}
                       </span>
                       <span className="mt-1 block leading-6 text-white/72">{action.why}</span>
                       {action.how ? (

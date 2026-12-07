@@ -114,6 +114,9 @@ export async function runSiteCheck(
 // measured items by reference ("seo.title", "a11y.image-alt"); see
 // siteCheckAnchorId for where they are on the page.
 export type SiteCheckEffort = "small" | "medium" | "large";
+// What is at stake beyond the work: a possible fine or the Google ranking.
+// Set by the server from a fixed table, not by the AI.
+export type SiteCheckRisk = "legal" | "ranking";
 
 export type SiteCheckAction = {
   title: string;
@@ -121,6 +124,7 @@ export type SiteCheckAction = {
   // What concretely to change; older answers have none.
   how?: string;
   effort: SiteCheckEffort;
+  risk?: SiteCheckRisk;
   refs: string[];
 };
 
@@ -139,6 +143,7 @@ export const SUMMARY_WAIT_MS = 25_000;
 const EXPLAIN_RETRIES = 3;
 const EXPLAIN_RETRY_MS = 2_000;
 const EFFORTS: readonly SiteCheckEffort[] = ["small", "medium", "large"];
+const RISKS: readonly SiteCheckRisk[] = ["legal", "ranking"];
 
 function wait(ms: number) {
   return new Promise((resolve) => setTimeout(resolve, ms));
@@ -159,7 +164,13 @@ function asSummary(body: unknown): SiteCheckSummary | null {
       action.refs.length > 0 &&
       action.refs.every((ref: unknown) => typeof ref === "string")
   );
-  return { summary, actions: valid.slice(0, 5) };
+  const labelled = valid.slice(0, 5).map((action) => {
+    // An unknown label is dropped, the action itself kept.
+    if (action.risk === undefined || RISKS.includes(action.risk)) return action;
+    const { risk: _unknown, ...rest } = action;
+    return rest;
+  });
+  return { summary, actions: labelled };
 }
 
 // The summary, or null when there is none (feature off, Gemini failing, the

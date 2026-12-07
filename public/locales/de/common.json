@@ -1532,6 +1532,10 @@
         "small": "Kleiner Aufwand",
         "medium": "Mittlerer Aufwand",
         "large": "Großer Aufwand"
+      },
+      "risk": {
+        "legal": "Bußgeldrisiko",
+        "ranking": "Schadet dem Ranking"
       }
     }
   },

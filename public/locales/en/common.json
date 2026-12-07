@@ -1531,6 +1531,10 @@
         "small": "Small job",
         "medium": "Medium job",
         "large": "Big job"
+      },
+      "risk": {
+        "legal": "Possible fine",
+        "ranking": "Hurts ranking"
       }
     }
   },

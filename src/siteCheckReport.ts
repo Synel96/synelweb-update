@@ -216,11 +216,18 @@ export async function downloadSiteCheckReport(
       y += 5.5;
       summary.actions.forEach((action, index) => {
         ensureSpace(16);
+        // Room on the right for "Possible fine · Medium job".
         const titleLines = text(`${index + 1}. ${action.title}`, margin, 10, {
           bold: true,
-          maxWidth: contentWidth - 34,
+          maxWidth: contentWidth - (action.risk ? 66 : 34),
         });
-        text(t(`siteCheck.summary.effort.${action.effort}`), pageWidth - margin, 8.5, {
+        const label = [
+          action.risk ? t(`siteCheck.summary.risk.${action.risk}`) : "",
+          t(`siteCheck.summary.effort.${action.effort}`),
+        ]
+          .filter(Boolean)
+          .join(" · ");
+        text(label, pageWidth - margin, 8.5, {
           bold: true,
           align: "right",
           color: COLORS.warm,

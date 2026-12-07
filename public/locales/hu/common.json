@@ -1533,6 +1533,10 @@
         "small": "Kis munka",
         "medium": "Közepes munka",
         "large": "Nagy munka"
+      },
+      "risk": {
+        "legal": "Bírságveszély",
+        "ranking": "Rontja a helyezést"
       }
     }
   },

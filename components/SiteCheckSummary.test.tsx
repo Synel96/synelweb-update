@@ -103,6 +103,37 @@ describe("SiteCheckSummary", () => {
     expect(container.querySelector('[aria-live="polite"]')).not.toBeNull();
   });
 
+  it("labels a possible fine and a ranking risk", async () => {
+    await renderWithI18n(
+      <SiteCheckSummary
+        summary={{
+          summary: "Hiányzik az impresszum.",
+          actions: [
+            {
+              title: "Pótold az impresszumot",
+              why: "Bírság.",
+              effort: "small",
+              risk: "legal",
+              refs: ["privacy.imprint"],
+            },
+            {
+              title: "Adj hozzá strukturált adatot",
+              why: "Kattintások.",
+              effort: "medium",
+              risk: "ranking",
+              refs: ["seo.structuredData"],
+            },
+          ],
+        }}
+        loading={false}
+      />
+    );
+    const items = within(screen.getByRole("log")).getAllByRole("button");
+    expect(items[0]).toHaveTextContent("Bírságveszély");
+    expect(items[1]).toHaveTextContent("Rontja a helyezést");
+    expect(items[1]).not.toHaveTextContent("Bírságveszély");
+  });
+
   it("speaks English and German too", async () => {
     await renderWithI18n(<SiteCheckSummary summary={SUMMARY} loading={false} />, "en");
     expect(screen.getByText(/AI assistant/)).toBeInTheDocument();

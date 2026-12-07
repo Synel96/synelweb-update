@@ -91,4 +91,38 @@ describe("explainSiteCheck", () => {
     const summary = await explainSiteCheck("https://pelda.hu", "mobile", "hu");
     expect(summary?.actions.map((a) => a.title)).toEqual(["Gyorsíts"]);
   });
+
+  it("keeps a known risk label and drops an unknown one", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(
+        reply(200, {
+          summary: "Rendben.",
+          actions: [
+            {
+              title: "Impresszum",
+              why: "x",
+              effort: "small",
+              risk: "legal",
+              refs: ["privacy.imprint"],
+            },
+            {
+              title: "Séma",
+              why: "x",
+              effort: "small",
+              risk: "ranking",
+              refs: ["seo.structuredData"],
+            },
+            { title: "Más", why: "x", effort: "small", risk: "doom", refs: ["seo.title"] },
+          ],
+        })
+      )
+    );
+    const summary = await explainSiteCheck("https://pelda.hu", "mobile", "hu");
+    expect(summary?.actions.map((a) => [a.title, a.risk])).toEqual([
+      ["Impresszum", "legal"],
+      ["Séma", "ranking"],
+      ["Más", undefined],
+    ]);
+  });
 });

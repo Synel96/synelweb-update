@@ -53,6 +53,29 @@ test("checks a site and shows the AI summary and the technical report", async ({
   await expect(page.getByText(SUMMARY.summary)).toBeHidden();
 });
 
+test("when the check is done, the three ways to view it are on screen", async ({ page }) => {
+  // Slow, like a real check: the progress card is up for a while.
+  const slowly = (body: unknown, ms: number) => async () => {
+    await new Promise((resolve) => setTimeout(resolve, ms));
+    return { body };
+  };
+  await mockApi(page, "site-check/", slowly(RESULT, 4000));
+  await mockApi(page, "site-check/explain/", slowly(SUMMARY, 3000));
+  await page.goto("/hu/weboldal-ellenorzes");
+  // Safari keeps no scroll anchor when content above the view changes size.
+  await page.addStyleTag({ content: "* { overflow-anchor: none !important; }" });
+  await page.getByRole("textbox", { name: "A weboldal címe" }).fill("pelda.hu");
+  await page.getByRole("button", { name: "Ellenőrzés" }).click();
+
+  const picker = page.getByText("Kész a mérés. Hogyan nézed meg?");
+  await expect(picker).toBeVisible({ timeout: 15000 });
+  // Wait for the smooth scroll to settle, then the buttons must be in view.
+  await page.waitForTimeout(1500);
+  await expect(picker).toBeInViewport();
+  await expect(page.getByRole("button", { name: /Közérthető AI-összefoglaló/ })).toBeInViewport();
+  await expect(page.getByRole("button", { name: /Technikai riport/ })).toBeInViewport();
+});
+
 test("explains an address that can't be checked", async ({ page }) => {
   await mockApi(page, "site-check/", { status: 422, body: { error: "unreachable" } });
   await page.goto("/hu/weboldal-ellenorzes");

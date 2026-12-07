@@ -154,6 +154,8 @@ export default function Page() {
   const resultRef = useRef<HTMLDivElement | null>(null);
   // Only the latest check's summary may land (an older one can finish later).
   const summaryRequest = useRef(0);
+  // A new result waits to be brought into view until the check is over.
+  const revealResult = useRef(false);
 
   const faqRaw = t("siteCheck.faq.items", { returnObjects: true }) as unknown;
   const faq = Array.isArray(faqRaw)
@@ -217,14 +219,22 @@ export default function Page() {
     return () => window.clearInterval(timer);
   }, [isChecking]);
 
+  // When the check is over, go to the three ways to view the result. Only
+  // then: until isChecking turns false the progress card is still up and the
+  // form is hidden, and the page moves when they swap (Safari keeps no scroll
+  // anchor), which used to leave the quote box on screen instead.
   useEffect(() => {
-    if (!result) return;
-    resultRef.current?.scrollIntoView({
-      block: "start",
-      behavior: prefersReducedMotion() ? "auto" : "smooth",
+    if (!result || isChecking || !revealResult.current) return;
+    revealResult.current = false;
+    const frame = window.requestAnimationFrame(() => {
+      viewRef.current?.scrollIntoView({
+        block: "center",
+        behavior: prefersReducedMotion() ? "auto" : "smooth",
+      });
+      resultRef.current?.focus({ preventScroll: true });
     });
-    resultRef.current?.focus({ preventScroll: true });
-  }, [result]);
+    return () => window.cancelAnimationFrame(frame);
+  }, [result, isChecking]);
 
   // The measured results and their AI summary appear together: the progress
   // card stays up while the summary is written. A summary slower than
@@ -239,6 +249,7 @@ export default function Page() {
     ]);
     if (request !== summaryRequest.current) return;
     setView(null);
+    revealResult.current = true;
     setResult(checked);
     setCheckedAt(new Date());
     if (early) {
@@ -250,11 +261,14 @@ export default function Page() {
     setSummary(null);
     setSummaryFailed(false);
     setIsSummarising(true);
-    const late = await pending;
-    if (request !== summaryRequest.current) return;
-    setSummary(late);
-    setSummaryFailed(late === null);
-    setIsSummarising(false);
+    // The check itself is over: the summary lands on the results when it
+    // comes, without keeping the progress card up until then.
+    void pending.then((late) => {
+      if (request !== summaryRequest.current) return;
+      setSummary(late);
+      setSummaryFailed(late === null);
+      setIsSummarising(false);
+    });
   };
 
   const check = async (
@@ -300,6 +314,9 @@ export default function Page() {
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    // Close the phone's keyboard now: closing later resizes the view while
+    // the result is being scrolled to.
+    if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
     void check(url, strategy);
   };
 

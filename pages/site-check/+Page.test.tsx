@@ -167,6 +167,9 @@ describe("site check page", () => {
       await vi.advanceTimersByTimeAsync(SUMMARY_WAIT_MS + 100);
 
       expect(await screen.findByText("pelda.hu · Mobil")).toBeInTheDocument();
+      // The check is over: no progress card left to move the page later.
+      expect(screen.queryByText("AI-összefoglaló írása…")).toBeNull();
+      expect(screen.getByRole("textbox", { name: "A weboldal címe" })).toBeInTheDocument();
       await openAi();
       expect(screen.getByText("Összefoglaló készül…")).toBeInTheDocument();
 
@@ -177,6 +180,23 @@ describe("site check page", () => {
     } finally {
       vi.useRealTimers();
     }
+  });
+
+  it("brings the three ways to view the result into view once the check is over", async () => {
+    runSiteCheck.mockResolvedValue(RESULT);
+    const scrolled: Element[] = [];
+    Element.prototype.scrollIntoView = vi.fn(function (this: Element) {
+      scrolled.push(this);
+    });
+    await renderWithI18n(<Page />);
+
+    checkSite("pelda.hu");
+
+    const picker = await screen.findByText("Kész a mérés. Hogyan nézed meg?");
+    await waitFor(() => expect(scrolled.at(-1)?.contains(picker)).toBe(true));
+    // The buttons themselves, not the whole result card.
+    expect(scrolled.at(-1)?.contains(screen.getByText("pelda.hu · Mobil"))).toBe(false);
+    expect(screen.getByRole("textbox", { name: "A weboldal címe" })).toBeInTheDocument();
   });
 
   it("says so when no summary could be written", async () => {

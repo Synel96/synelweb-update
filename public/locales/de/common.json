@@ -1538,6 +1538,42 @@
         "legal": "Bußgeldrisiko",
         "ranking": "Schadet dem Ranking"
       }
+    },
+    "compare": {
+      "on": "Mit Mitbewerber vergleichen",
+      "off": "Nur meine Website",
+      "submit": "Vergleichen",
+      "ownLabel": "Ihre Website",
+      "rivalLabel": "Website des Mitbewerbers",
+      "rivalPlaceholder": "mitbewerber.de",
+      "errorOn": {
+        "own": "Bei Ihrer Website:",
+        "rival": "Bei der Website des Mitbewerbers:"
+      },
+      "resultFor": "{{own}} vs. {{competitor}} · {{device}}",
+      "scoreboard": "Die Werte beider Websites nebeneinander",
+      "score": "Wert",
+      "own": "Sie",
+      "competitor": "Mitbewerber",
+      "better": "Besser",
+      "whichReport": "Bericht welcher Website",
+      "assistantRole": "KI-Assistentin · hat beide Websites verglichen",
+      "loading": "Vergleich wird erstellt…",
+      "failed": "Der KI-Vergleich konnte gerade nicht erstellt werden. Die Messergebnisse beider Websites finden Sie vollständig im technischen Bericht – versuchen Sie es in ein paar Minuten erneut.",
+      "aiNote": "KI-Vergleich – welche Website besser ist, ergibt sich aus den Messwerten, nicht aus einer Vermutung der KI.",
+      "verdict": {
+        "own": "Technisch ist Ihre Website ({{own}}) in besserem Zustand",
+        "competitor": "Technisch ist die Website des Mitbewerbers ({{competitor}}) in besserem Zustand",
+        "even": "Beide Websites sind technisch etwa gleichauf"
+      },
+      "ownStrengths": "Wo Ihre Website ({{host}}) besser ist",
+      "competitorStrengths": "Wo die Website des Mitbewerbers ({{host}}) besser ist",
+      "views": {
+        "ai": "KI-Vergleich",
+        "aiText": "Syna vergleicht beide Websites: wo Ihre vorn liegt, wo die andere, und welche in besserem Zustand ist.",
+        "techText": "Alle Messwerte beider Websites in getrennten Berichten – mit einem Klick wechseln.",
+        "pdfText": "Der Bericht der gewählten Website als PDF zum Herunterladen."
+      }
     }
   },
   "pageH1": {

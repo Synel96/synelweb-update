@@ -201,3 +201,91 @@ export async function explainSiteCheck(
   }
   return null;
 }
+
+// The visitor's site compared with a competitor's (Google Gemini on the
+// server), after both were checked the usual way. The verdict (which one is
+// technically in better shape) is worked out by the server from the measured
+// values, not by the AI.
+export type SiteCheckVerdict = "own" | "competitor" | "even";
+
+export type SiteCheckPoint = { title: string; detail: string };
+
+export type SiteCheckComparison = {
+  summary: string;
+  verdict: SiteCheckVerdict;
+  ownStrengths: SiteCheckPoint[];
+  competitorStrengths: SiteCheckPoint[];
+};
+
+const VERDICTS: readonly SiteCheckVerdict[] = ["own", "competitor", "even"];
+
+function asPoints(value: unknown): SiteCheckPoint[] {
+  return (Array.isArray(value) ? value : [])
+    .filter(
+      (point): point is SiteCheckPoint =>
+        Boolean(point) &&
+        typeof point.title === "string" &&
+        typeof point.detail === "string" &&
+        Boolean(point.title.trim())
+    )
+    .slice(0, 5);
+}
+
+export function asComparison(body: unknown): SiteCheckComparison | null {
+  if (!body || typeof body !== "object") return null;
+  const { summary, verdict, ownStrengths, competitorStrengths } = body as Record<string, unknown>;
+  if (typeof summary !== "string" || !summary.trim()) return null;
+  if (!VERDICTS.includes(verdict as SiteCheckVerdict)) return null;
+  return {
+    summary,
+    verdict: verdict as SiteCheckVerdict,
+    ownStrengths: asPoints(ownStrengths),
+    competitorStrengths: asPoints(competitorStrengths),
+  };
+}
+
+// The comparison, or null when there is none (as with the summary).
+export async function compareSiteChecks(
+  url: string,
+  competitor: string,
+  strategy: SiteCheckStrategy,
+  lang: AppLang
+): Promise<SiteCheckComparison | null> {
+  for (let attempt = 0; attempt <= EXPLAIN_RETRIES; attempt += 1) {
+    if (attempt > 0) await wait(EXPLAIN_RETRY_MS);
+    try {
+      const response = await fetchWithTimeout(
+        `${resolveApiBaseUrl()}/api/site-check/compare/`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({ url, competitor, strategy, lang }),
+        },
+        EXPLAIN_TIMEOUT_MS
+      );
+      if (response.status === 202) continue;
+      if (!response.ok) return null;
+      return asComparison(await response.json());
+    } catch {
+      return null;
+    }
+  }
+  return null;
+}
+
+// Two checks at once can find the server's few check slots taken: the one
+// told "busy" waits a moment and tries once more.
+export async function runSiteCheckWithRetry(
+  url: string,
+  strategy: SiteCheckStrategy,
+  lang: AppLang,
+  retryMs = 5_000
+): Promise<SiteCheckResult> {
+  try {
+    return await runSiteCheck(url, strategy, lang);
+  } catch (failure) {
+    if (!(failure instanceof SiteCheckFailure) || failure.reason !== "busy") throw failure;
+    await wait(retryMs);
+    return runSiteCheck(url, strategy, lang);
+  }
+}

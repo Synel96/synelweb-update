@@ -14,6 +14,8 @@ import {
   RocketIcon,
   UsersIcon,
   SearchIcon,
+  SwordsIcon,
+  XIcon,
   ShieldCheckIcon,
   SmartphoneIcon,
   ZapIcon,
@@ -29,10 +31,13 @@ import { localizePath } from "@/src/localizedRoutes";
 import { prefersReducedMotion } from "@/src/prefersReducedMotion";
 import { quoteFormHref } from "@/src/quoteForm";
 import {
+  compareSiteChecks,
   explainSiteCheck,
   SUMMARY_WAIT_MS,
   runSiteCheck,
+  runSiteCheckWithRetry,
   SiteCheckFailure,
+  type SiteCheckComparison as SiteCheckComparisonData,
   type SiteCheckError,
   type SiteCheckResult,
   type SiteCheckStrategy,
@@ -40,6 +45,7 @@ import {
 } from "@/src/services/siteCheckService";
 import { scrollToSiteCheckItem, siteCheckAnchorId } from "@/src/siteCheckAnchors";
 import { SiteCheckSummary } from "@/components/SiteCheckSummary";
+import { SiteCheckComparison, SiteCheckScoreboard } from "@/components/SiteCheckComparison";
 import { SiteCheckProgress, type SiteCheckPhase } from "@/components/SiteCheckProgress";
 import { SiteCheckViewPicker, type SiteCheckView } from "@/components/SiteCheckViewPicker";
 import type { AppLang } from "@/src/services/serviceCardsService";
@@ -134,7 +140,18 @@ export default function Page() {
   const [isChecking, setIsChecking] = useState(false);
   const [progressIndex, setProgressIndex] = useState(0);
   const [error, setError] = useState<SiteCheckError | null>(null);
-  const [result, setResult] = useState<SiteCheckResult | null>(null);
+  // The visitor's own site (the only one, unless compared with a competitor).
+  const [ownResult, setOwnResult] = useState<SiteCheckResult | null>(null);
+  // Comparing: the form's second address, the competitor's result, the AI
+  // comparison and which of the two technical reports is shown.
+  const [comparing, setComparing] = useState(false);
+  const [rivalUrl, setRivalUrl] = useState("");
+  const [rival, setRival] = useState<SiteCheckResult | null>(null);
+  const [comparison, setComparison] = useState<SiteCheckComparisonData | null>(null);
+  const [side, setSide] = useState<"own" | "rival">("own");
+  // Which of the two sites a failed comparison failed on.
+  const [errorSite, setErrorSite] = useState<"own" | "rival" | null>(null);
+  const result = side === "rival" && rival ? rival : ownResult;
   const [checkedAt, setCheckedAt] = useState<Date | null>(null);
   const [isMakingPdf, setIsMakingPdf] = useState(false);
   const [pdfFailed, setPdfFailed] = useState(false);
@@ -250,7 +267,10 @@ export default function Page() {
     if (request !== summaryRequest.current) return;
     setView(null);
     revealResult.current = true;
-    setResult(checked);
+    setRival(null);
+    setComparison(null);
+    setSide("own");
+    setOwnResult(checked);
     setCheckedAt(new Date());
     if (early) {
       setSummary(early.value);
@@ -277,21 +297,91 @@ export default function Page() {
     trigger: "form" | "other_device" = "form"
   ) => {
     if (!target.trim() || isChecking) return;
-    trackEvent("site_check_start", { strategy: device, trigger });
+    trackEvent("site_check_start", { strategy: device, trigger, mode: "single" });
     setIsChecking(true);
     setPhase("measuring");
     setError(null);
+    setErrorSite(null);
     setStrategy(device);
     try {
       const next = await runSiteCheck(target.trim(), device, lang);
       // Kept for the quote form, which offers to attach it.
       storeSiteCheck(next);
-      trackEvent("site_check_run", { strategy: device, result: "success" });
+      trackEvent("site_check_run", { strategy: device, result: "success", mode: "single" });
       await showWithSummary(next);
     } catch (failure) {
       const reason = failure instanceof SiteCheckFailure ? failure.reason : "busy";
       setError(reason);
-      trackEvent("site_check_run", { strategy: device, result: "error", reason });
+      trackEvent("site_check_run", { strategy: device, result: "error", reason, mode: "single" });
+    } finally {
+      setIsChecking(false);
+    }
+  };
+
+  // The measured results of both sites and their AI comparison appear
+  // together, like a single check with its summary.
+  const showComparison = async (own: SiteCheckResult, other: SiteCheckResult) => {
+    const request = ++summaryRequest.current;
+    setPhase("summarising");
+    const pending = compareSiteChecks(own.url, other.url, own.strategy, lang);
+    const early = await Promise.race([
+      pending.then((value) => ({ value })),
+      wait(SUMMARY_WAIT_MS).then(() => null),
+    ]);
+    if (request !== summaryRequest.current) return;
+    setView(null);
+    revealResult.current = true;
+    setSide("own");
+    setOwnResult(own);
+    setRival(other);
+    setSummary(null);
+    setCheckedAt(new Date());
+    if (early) {
+      setComparison(early.value);
+      setSummaryFailed(early.value === null);
+      setIsSummarising(false);
+      return;
+    }
+    setComparison(null);
+    setSummaryFailed(false);
+    setIsSummarising(true);
+    void pending.then((late) => {
+      if (request !== summaryRequest.current) return;
+      setComparison(late);
+      setSummaryFailed(late === null);
+      setIsSummarising(false);
+    });
+  };
+
+  // Both sites are checked at once, on the same device.
+  const compareSites = async (
+    own: string,
+    other: string,
+    device: SiteCheckStrategy,
+    trigger: "form" | "other_device" = "form"
+  ) => {
+    if (!own.trim() || !other.trim() || isChecking) return;
+    trackEvent("site_check_start", { strategy: device, trigger, mode: "compare" });
+    setIsChecking(true);
+    setPhase("measuring");
+    setError(null);
+    setErrorSite(null);
+    setStrategy(device);
+    const tagged = (site: "own" | "rival", target: string) =>
+      runSiteCheckWithRetry(target.trim(), device, lang).catch((failure: unknown) => {
+        throw { site, failure };
+      });
+    try {
+      const [mine, theirs] = await Promise.all([tagged("own", own), tagged("rival", other)]);
+      storeSiteCheck(mine);
+      trackEvent("site_check_run", { strategy: device, result: "success", mode: "compare" });
+      await showComparison(mine, theirs);
+    } catch (caught) {
+      const { site, failure } = caught as { site?: "own" | "rival"; failure?: unknown };
+      const reason = failure instanceof SiteCheckFailure ? failure.reason : "busy";
+      setError(reason);
+      setErrorSite(site ?? null);
+      trackEvent("site_check_run", { strategy: device, result: "error", reason, mode: "compare" });
     } finally {
       setIsChecking(false);
     }
@@ -317,7 +407,8 @@ export default function Page() {
     // Close the phone's keyboard now: closing later resizes the view while
     // the result is being scrolled to.
     if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
-    void check(url, strategy);
+    if (comparing) void compareSites(url, rivalUrl, strategy);
+    else void check(url, strategy);
   };
 
   const otherDevice: SiteCheckStrategy = result?.strategy === "mobile" ? "desktop" : "mobile";
@@ -365,24 +456,59 @@ export default function Page() {
             className="fancy-card mx-auto mt-8 max-w-2xl rounded-3xl p-4 text-left sm:p-5"
             aria-busy={isChecking}
           >
-            <label htmlFor={inputId} className="sr-only">
-              {t("siteCheck.urlLabel")}
-            </label>
-            <div className="flex flex-col gap-3 sm:flex-row">
-              <input
-                id={inputId}
-                type="text"
-                inputMode="url"
-                autoCapitalize="none"
-                autoCorrect="off"
-                spellCheck={false}
-                maxLength={500}
-                required
-                value={url}
-                onChange={(event) => setUrl(event.target.value)}
-                placeholder={t("siteCheck.urlPlaceholder")}
-                className="min-w-0 flex-1 rounded-xl border border-white/15 bg-black/25 px-4 py-3 text-base text-white placeholder:text-white/40 focus:border-(--accent) focus:outline-none"
-              />
+            <div
+              className={`flex flex-col gap-3 ${comparing ? "sm:flex-row sm:items-end" : "sm:flex-row"}`}
+            >
+              <div className={`grid min-w-0 flex-1 gap-3 ${comparing ? "sm:grid-cols-2" : ""}`}>
+                <div className="min-w-0">
+                  <label
+                    htmlFor={inputId}
+                    className={
+                      comparing ? "mb-1.5 block text-xs font-semibold text-white/70" : "sr-only"
+                    }
+                  >
+                    {comparing ? t("siteCheck.compare.ownLabel") : t("siteCheck.urlLabel")}
+                  </label>
+                  <input
+                    id={inputId}
+                    type="text"
+                    inputMode="url"
+                    autoCapitalize="none"
+                    autoCorrect="off"
+                    spellCheck={false}
+                    maxLength={500}
+                    required
+                    value={url}
+                    onChange={(event) => setUrl(event.target.value)}
+                    placeholder={t("siteCheck.urlPlaceholder")}
+                    className="w-full min-w-0 rounded-xl border border-white/15 bg-black/25 px-4 py-3 text-base text-white placeholder:text-white/40 focus:border-(--accent) focus:outline-none"
+                  />
+                </div>
+                {comparing ? (
+                  <div className="min-w-0">
+                    <label
+                      htmlFor={`${inputId}-rival`}
+                      className="mb-1.5 block text-xs font-semibold text-white/70"
+                    >
+                      {t("siteCheck.compare.rivalLabel")}
+                    </label>
+                    <input
+                      id={`${inputId}-rival`}
+                      type="text"
+                      inputMode="url"
+                      autoCapitalize="none"
+                      autoCorrect="off"
+                      spellCheck={false}
+                      maxLength={500}
+                      required
+                      value={rivalUrl}
+                      onChange={(event) => setRivalUrl(event.target.value)}
+                      placeholder={t("siteCheck.compare.rivalPlaceholder")}
+                      className="w-full min-w-0 rounded-xl border border-white/15 bg-black/25 px-4 py-3 text-base text-white placeholder:text-white/40 focus:border-(--accent) focus:outline-none"
+                    />
+                  </div>
+                ) : null}
+              </div>
               <button
                 type="submit"
                 disabled={isChecking}
@@ -393,38 +519,61 @@ export default function Page() {
                 ) : (
                   <GaugeIcon className="size-4" aria-hidden="true" />
                 )}
-                {isChecking ? t("siteCheck.checking") : t("siteCheck.submit")}
+                {isChecking
+                  ? t("siteCheck.checking")
+                  : comparing
+                    ? t("siteCheck.compare.submit")
+                    : t("siteCheck.submit")}
               </button>
             </div>
-            <fieldset className="mt-3 flex items-center gap-2">
-              <legend className="sr-only">{t("siteCheck.strategy.label")}</legend>
-              {(["mobile", "desktop"] as const).map((device) => {
-                const Icon = device === "mobile" ? SmartphoneIcon : MonitorIcon;
-                const isActive = strategy === device;
-                return (
-                  <label
-                    key={device}
-                    className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm transition-colors has-focus-visible:outline-2 has-focus-visible:outline-(--ring) ${
-                      isActive
-                        ? "border-(--accent)/70 bg-(--accent)/15 text-white"
-                        : "border-white/15 text-white/70 hover:border-white/30"
-                    }`}
-                  >
-                    <input
-                      type="radio"
-                      name={`${inputId}-strategy`}
-                      value={device}
-                      checked={isActive}
-                      onChange={() => setStrategy(device)}
-                      disabled={isChecking}
-                      className="sr-only"
-                    />
-                    <Icon className="size-4" aria-hidden="true" />
-                    {t(`siteCheck.strategy.${device}`)}
-                  </label>
-                );
-              })}
-            </fieldset>
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+              <fieldset className="flex items-center gap-2">
+                <legend className="sr-only">{t("siteCheck.strategy.label")}</legend>
+                {(["mobile", "desktop"] as const).map((device) => {
+                  const Icon = device === "mobile" ? SmartphoneIcon : MonitorIcon;
+                  const isActive = strategy === device;
+                  return (
+                    <label
+                      key={device}
+                      className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm transition-colors has-focus-visible:outline-2 has-focus-visible:outline-(--ring) ${
+                        isActive
+                          ? "border-(--accent)/70 bg-(--accent)/15 text-white"
+                          : "border-white/15 text-white/70 hover:border-white/30"
+                      }`}
+                    >
+                      <input
+                        type="radio"
+                        name={`${inputId}-strategy`}
+                        value={device}
+                        checked={isActive}
+                        onChange={() => setStrategy(device)}
+                        disabled={isChecking}
+                        className="sr-only"
+                      />
+                      <Icon className="size-4" aria-hidden="true" />
+                      {t(`siteCheck.strategy.${device}`)}
+                    </label>
+                  );
+                })}
+              </fieldset>
+              <button
+                type="button"
+                aria-pressed={comparing}
+                onClick={() => setComparing((on) => !on)}
+                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm font-semibold transition-colors ${
+                  comparing
+                    ? "border-white/15 text-white/70 hover:border-white/30"
+                    : "border-(--color-secondary-warm)/50 bg-(--color-secondary-warm)/10 text-(--color-secondary-warm) hover:border-(--color-secondary-warm)"
+                }`}
+              >
+                {comparing ? (
+                  <XIcon className="size-4" aria-hidden="true" />
+                ) : (
+                  <SwordsIcon className="size-4" aria-hidden="true" />
+                )}
+                {comparing ? t("siteCheck.compare.off") : t("siteCheck.compare.on")}
+              </button>
+            </div>
           </form>
         ) : null}
 
@@ -442,6 +591,9 @@ export default function Page() {
               role="alert"
               className="rounded-xl border border-red-400/40 bg-red-500/10 px-4 py-3 text-sm text-red-100"
             >
+              {errorSite && error !== "throttled"
+                ? t(`siteCheck.compare.errorOn.${errorSite}`) + " "
+                : null}
               {t(`siteCheck.errors.${error}`)}
             </p>
           ) : null}
@@ -459,12 +611,25 @@ export default function Page() {
               {t("siteCheck.resultTitle")}
             </p>
             <h2 className="mt-2 text-2xl font-semibold tracking-tight break-words text-white sm:text-3xl">
-              {t("siteCheck.resultFor", {
-                host: hostOf(result.finalUrl || result.url),
-                device: t(`siteCheck.strategy.${result.strategy}`),
-              })}
+              {rival && ownResult
+                ? t("siteCheck.compare.resultFor", {
+                    own: hostOf(ownResult.finalUrl || ownResult.url),
+                    competitor: hostOf(rival.finalUrl || rival.url),
+                    device: t(`siteCheck.strategy.${result.strategy}`),
+                  })
+                : t("siteCheck.resultFor", {
+                    host: hostOf(result.finalUrl || result.url),
+                    device: t(`siteCheck.strategy.${result.strategy}`),
+                  })}
             </h2>
-            {verdict ? (
+            {rival && ownResult ? (
+              <SiteCheckScoreboard
+                own={ownResult}
+                competitor={rival}
+                ownHost={hostOf(ownResult.finalUrl || ownResult.url)}
+                competitorHost={hostOf(rival.finalUrl || rival.url)}
+              />
+            ) : verdict ? (
               <p
                 className={`mt-4 inline-flex items-start gap-2.5 rounded-xl border px-4 py-2.5 text-sm leading-6 sm:text-base ${VERDICT_CLASS[verdict]}`}
               >
@@ -480,7 +645,10 @@ export default function Page() {
               <SiteCheckViewPicker
                 view={view}
                 onSelect={openView}
-                summaryState={isSummarising ? "loading" : summary ? "ready" : "failed"}
+                summaryState={
+                  isSummarising ? "loading" : (rival ? comparison : summary) ? "ready" : "failed"
+                }
+                compare={Boolean(rival)}
                 onPdf={() => void downloadPdf()}
                 isMakingPdf={isMakingPdf}
               />
@@ -492,7 +660,17 @@ export default function Page() {
             ) : null}
 
             <div>
-              {view === "ai" ? (
+              {view === "ai" && rival && ownResult ? (
+                <div ref={summaryRef} className="mt-8 scroll-mt-20">
+                  <SiteCheckComparison
+                    comparison={comparison}
+                    loading={isSummarising}
+                    failed={summaryFailed}
+                    ownHost={hostOf(ownResult.finalUrl || ownResult.url)}
+                    competitorHost={hostOf(rival.finalUrl || rival.url)}
+                  />
+                </div>
+              ) : view === "ai" ? (
                 <div ref={summaryRef} className="mt-8 scroll-mt-20">
                   <SiteCheckSummary
                     summary={summary}
@@ -508,6 +686,42 @@ export default function Page() {
 
               {view === "tech" ? (
                 <>
+                  {rival && ownResult ? (
+                    <div
+                      role="group"
+                      aria-label={t("siteCheck.compare.whichReport")}
+                      className="mt-6 grid grid-cols-2 gap-2 rounded-2xl border border-white/10 bg-black/20 p-1.5"
+                    >
+                      {(["own", "rival"] as const).map((which) => {
+                        const site = which === "own" ? ownResult : rival;
+                        const active = side === which;
+                        return (
+                          <button
+                            key={which}
+                            type="button"
+                            aria-pressed={active}
+                            onClick={() => setSide(which)}
+                            className={`min-w-0 rounded-xl px-3 py-2 text-left text-sm transition-colors ${
+                              active
+                                ? "bg-linear-135 from-(--color-secondary-warm)/20 to-(--accent)/25 text-white"
+                                : "text-white/65 hover:bg-white/5 hover:text-white"
+                            }`}
+                          >
+                            <span className="block text-[0.7rem] font-semibold tracking-wide uppercase opacity-75">
+                              {t(
+                                which === "own"
+                                  ? "siteCheck.compare.own"
+                                  : "siteCheck.compare.competitor"
+                              )}
+                            </span>
+                            <span className="block truncate font-semibold">
+                              {hostOf(site.finalUrl || site.url)}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  ) : null}
                   {/* Equal-width tiles, whatever the length of the label. */}
                   <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
                     {SCORE_KEYS.map((key) => (
@@ -754,7 +968,11 @@ export default function Page() {
             <div className="mt-6 flex flex-wrap gap-3 border-t border-white/10 pt-5">
               <button
                 type="button"
-                onClick={() => void check(result.url, otherDevice, "other_device")}
+                onClick={() =>
+                  void (rival && ownResult
+                    ? compareSites(ownResult.url, rival.url, otherDevice, "other_device")
+                    : check(result.url, otherDevice, "other_device"))
+                }
                 disabled={isChecking}
                 className="inline-flex items-center gap-2 rounded-xl border border-white/15 px-4 py-2.5 text-sm font-semibold text-white/85 transition-colors hover:border-white/30 hover:text-white disabled:opacity-60"
               >
@@ -785,7 +1003,7 @@ export default function Page() {
               </a>
             </div>
             <ConversionCtaButton
-              href={quoteFormHref(lang, undefined, { site: result.url })}
+              href={quoteFormHref(lang, undefined, { site: (ownResult ?? result).url })}
               onClick={() => trackEvent("quote_cta_click", { location: "site_check" })}
             >
               {t("siteCheck.cta.button")}

@@ -1537,6 +1537,42 @@
         "legal": "Possible fine",
         "ranking": "Hurts ranking"
       }
+    },
+    "compare": {
+      "on": "Compare with a competitor",
+      "off": "Only my site",
+      "submit": "Compare",
+      "ownLabel": "Your website",
+      "rivalLabel": "Competitor's website",
+      "rivalPlaceholder": "competitor.com",
+      "errorOn": {
+        "own": "On your site:",
+        "rival": "On the competitor's site:"
+      },
+      "resultFor": "{{own}} vs. {{competitor}} · {{device}}",
+      "scoreboard": "The two sites' scores side by side",
+      "score": "Score",
+      "own": "You",
+      "competitor": "Competitor",
+      "better": "Better",
+      "whichReport": "Which site's report",
+      "assistantRole": "AI assistant · compared the two sites",
+      "loading": "Writing the comparison…",
+      "failed": "The AI comparison couldn't be written right now. Both sites' measured results are complete in the technical report – try again in a few minutes.",
+      "aiNote": "AI comparison – which site is better is decided from the measured data, not guessed by the AI.",
+      "verdict": {
+        "own": "Technically, your site ({{own}}) is in better shape",
+        "competitor": "Technically, the competitor's site ({{competitor}}) is in better shape",
+        "even": "The two sites are technically about even"
+      },
+      "ownStrengths": "Where your site ({{host}}) is better",
+      "competitorStrengths": "Where the competitor's site ({{host}}) is better",
+      "views": {
+        "ai": "AI comparison",
+        "aiText": "Syna compares the two sites: where yours is ahead, where theirs is, and which is in better shape.",
+        "techText": "Every measured value of both sites, in separate reports – switch between them with one click.",
+        "pdfText": "The selected site's report as a downloadable PDF."
+      }
     }
   },
   "pageH1": {

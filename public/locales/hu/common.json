@@ -1539,6 +1539,42 @@
         "legal": "Bírságveszély",
         "ranking": "Rontja a helyezést"
       }
+    },
+    "compare": {
+      "on": "Összehasonlítás konkurenssel",
+      "off": "Csak a saját oldalam",
+      "submit": "Összehasonlítás",
+      "ownLabel": "A te weboldalad",
+      "rivalLabel": "A konkurens weboldala",
+      "rivalPlaceholder": "konkurens.hu",
+      "errorOn": {
+        "own": "A te oldaladnál:",
+        "rival": "A konkurens oldalánál:"
+      },
+      "resultFor": "{{own}} vs. {{competitor}} · {{device}}",
+      "scoreboard": "A két oldal pontszámai egymás mellett",
+      "score": "Pontszám",
+      "own": "Te",
+      "competitor": "Konkurens",
+      "better": "Jobb",
+      "whichReport": "Melyik oldal riportja",
+      "assistantRole": "AI-asszisztens · összevetette a két oldalt",
+      "loading": "Összehasonlítás készül…",
+      "failed": "Most nem sikerült elkészíteni az AI-összehasonlítást. A két oldal mért eredményei a technikai riportban teljesek – próbáld újra pár perc múlva.",
+      "aiNote": "AI-összehasonlítás – a döntés, hogy melyik oldal jobb, a mért adatokból születik, nem az AI találgatja.",
+      "verdict": {
+        "own": "Technikailag a te oldalad ({{own}}) van jobb állapotban",
+        "competitor": "Technikailag a konkurens oldala ({{competitor}}) van jobb állapotban",
+        "even": "A két oldal technikailag nagyjából egy szinten van"
+      },
+      "ownStrengths": "Miben jobb a te oldalad ({{host}})",
+      "competitorStrengths": "Miben jobb a konkurens oldala ({{host}})",
+      "views": {
+        "ai": "AI-összehasonlítás",
+        "aiText": "Syna összeveti a két oldalt: miben jobb a tiéd, miben a konkurensé, és melyik van jobb állapotban.",
+        "techText": "Mindkét oldal összes mért értéke, külön riportban – egy kattintással váltasz köztük.",
+        "pdfText": "A kiválasztott oldal riportja letölthető PDF-ben."
+      }
     }
   },
   "pageH1": {

@@ -1435,7 +1435,8 @@
         "imprint": {
           "label": "Imprint",
           "pass": "An imprint is present.",
-          "warn": "No imprint (provider details) found.",
+          "passOnPage": "No separate imprint page, but the company details (tax or registration number and contact) are on the page, e.g. in the footer.",
+          "warn": "No imprint found: neither a link to one nor company details (tax, registration number) on the page. They may be elsewhere, which can be enough, but provider details must be easy to find, directly and easily accessible – simplest is an “Imprint” link in the footer.",
           "help": "A business website must show the provider's details (name, address, contact, registration and tax number, host). In Austria the Impressum is particularly strict.",
           "passChecked": "There is an imprint, with the main provider details (address, e-mail, tax number, hosting provider).",
           "broken": "There is a link to the imprint, but it doesn't work (it leads to an error or \"not found\" page).",

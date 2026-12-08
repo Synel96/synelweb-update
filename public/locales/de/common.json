@@ -1436,7 +1436,8 @@
         "imprint": {
           "label": "Impressum",
           "pass": "Impressum vorhanden.",
-          "warn": "Kein Impressum (Anbieterangaben) gefunden.",
+          "passOnPage": "Keine eigene Impressum-Seite, aber die Firmenangaben (Steuer- oder Registernummer und Kontakt) stehen auf der Seite, z. B. in der Fußzeile.",
+          "warn": "Kein Impressum gefunden: weder ein Link darauf noch Firmenangaben (Steuer-, Registernummer) auf der Seite. Stehen sie woanders, kann das genügen, aber die Anbieterangaben müssen leicht erkennbar, unmittelbar erreichbar und ständig verfügbar sein – am einfachsten mit einem „Impressum“-Link in der Fußzeile.",
           "help": "Auf einer Unternehmenswebsite sind die Anbieterangaben Pflicht (Name, Adresse, Kontakt, Register- und Steuernummer, Hoster). In Österreich ist das Impressum besonders streng geregelt.",
           "passChecked": "Es gibt ein Impressum mit den wichtigsten Anbieterdaten (Anschrift, E-Mail, Steuernummer/UID).",
           "broken": "Es gibt einen Link zum Impressum, aber er funktioniert nicht (Fehler- oder „nicht gefunden“-Seite).",

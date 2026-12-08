@@ -393,7 +393,14 @@ export default function Page() {
     setPdfFailed(false);
     try {
       const { downloadSiteCheckReport } = await import("@/src/siteCheckReport");
-      await downloadSiteCheckReport(result, t, lang, checkedAt ?? new Date(), summary);
+      await downloadSiteCheckReport(
+        result,
+        t,
+        lang,
+        checkedAt ?? new Date(),
+        rival ? null : summary,
+        rival && ownResult ? { own: ownResult, competitor: rival, comparison } : null
+      );
       trackEvent("site_check_pdf", { strategy: result.strategy });
     } catch {
       setPdfFailed(true);

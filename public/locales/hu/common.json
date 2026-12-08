@@ -1573,7 +1573,7 @@
         "ai": "AI-összehasonlítás",
         "aiText": "Syna összeveti a két oldalt: miben jobb a tiéd, miben a konkurensé, és melyik van jobb állapotban.",
         "techText": "Mindkét oldal összes mért értéke, külön riportban – egy kattintással váltasz köztük.",
-        "pdfText": "A kiválasztott oldal riportja letölthető PDF-ben."
+        "pdfText": "A két oldal összevetése Syna AI-szövegével, és mindkét oldal teljes riportja egy PDF-ben."
       }
     }
   },

@@ -87,4 +87,50 @@ describe("downloadSiteCheckReport", () => {
     expect(pages.flat()).not.toContain("siteCheck.summary.title");
     expect(pages[0]).toContain("siteCheck.fieldTitle");
   });
+
+  it("puts the comparison first, then both sites' full results on pages of their own", async () => {
+    const competitor: SiteCheckResult = {
+      ...RESULT,
+      url: "https://konkurens.hu",
+      finalUrl: "https://konkurens.hu/",
+      scores: { performance: 90, accessibility: 80, bestPractices: 96, seo: 91 },
+    };
+    await downloadSiteCheckReport(RESULT, t, "hu", new Date("2026-12-05T10:00:00Z"), SUMMARY, {
+      own: RESULT,
+      competitor,
+      comparison: {
+        summary: "A konkurens gyorsabb.\n\nA te oldalad akadálymentesebb.",
+        verdict: "competitor",
+        ownStrengths: [{ title: "Akadálymentesség", detail: "88 vs 80." }],
+        competitorStrengths: [{ title: "Sebesség", detail: "90 vs 42." }],
+      },
+    });
+
+    const [first, own, rival] = pages;
+    expect(pages).toHaveLength(3);
+    expect(first).toContain("siteCheck.compare.resultFor");
+    expect(first).toContain("siteCheck.compare.verdict.competitor");
+    expect(first).toContain("A konkurens gyorsabb.");
+    expect(first).toContain("A te oldalad akadálymentesebb.");
+    expect(first).toContain("• Akadálymentesség");
+    expect(first).toContain("90 vs 42.");
+    expect(first).toContain("siteCheck.compare.aiNote");
+    // The single site's summary isn't repeated in a comparison.
+    expect(pages.flat()).not.toContain("Lassú oldal.");
+    expect(own).toContain("siteCheck.compare.own");
+    expect(own).toContain("siteCheck.fieldTitle");
+    expect(rival).toContain("siteCheck.compare.competitor");
+    expect(rival).toContain("https://konkurens.hu/");
+  });
+
+  it("still has both sites' results without an AI comparison", async () => {
+    await downloadSiteCheckReport(RESULT, t, "hu", new Date(), null, {
+      own: RESULT,
+      competitor: { ...RESULT, url: "https://konkurens.hu", finalUrl: "" },
+      comparison: null,
+    });
+
+    expect(pages.flat()).not.toContain("siteCheck.compare.aiNote");
+    expect(pages).toHaveLength(3);
+  });
 });

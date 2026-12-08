@@ -1571,7 +1571,7 @@
         "ai": "AI comparison",
         "aiText": "Syna compares the two sites: where yours is ahead, where theirs is, and which is in better shape.",
         "techText": "Every measured value of both sites, in separate reports – switch between them with one click.",
-        "pdfText": "The selected site's report as a downloadable PDF."
+        "pdfText": "Syna's AI comparison and both sites' full reports in one PDF."
       }
     }
   },

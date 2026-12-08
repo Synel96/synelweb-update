@@ -201,3 +201,146 @@ export async function explainSiteCheck(
   }
   return null;
 }
+
+// The visitor's site compared with a competitor's (Google Gemini on the
+// server), after both were checked the usual way. The verdict (which one is
+// technically in better shape) is worked out by the server from the measured
+// values, not by the AI.
+export type SiteCheckVerdict = "own" | "competitor" | "even";
+
+export type SiteCheckPoint = { title: string; detail: string };
+
+// The areas the verdict is made of, each scored 0-100 on the server, and
+// how much each one weighs (percent; an area measured on only one site is
+// left out of both totals).
+export const SITE_CHECK_AREAS = ["lighthouse", "seo", "privacy", "tech", "realUsers"] as const;
+export type SiteCheckArea = (typeof SITE_CHECK_AREAS)[number];
+export const SITE_CHECK_AREA_WEIGHTS: Record<SiteCheckArea, number> = {
+  lighthouse: 50,
+  seo: 15,
+  privacy: 15,
+  tech: 10,
+  realUsers: 10,
+};
+
+export type SiteCheckStanding = {
+  total: number | null;
+  areas: Record<SiteCheckArea, number | null>;
+  fails: number;
+  warnings: number;
+};
+
+export type SiteCheckComparison = {
+  // Null when the AI couldn't write it: the measured verdict is still there.
+  summary: string | null;
+  verdict: SiteCheckVerdict;
+  ownStrengths: SiteCheckPoint[];
+  competitorStrengths: SiteCheckPoint[];
+  standing?: { own: SiteCheckStanding; competitor: SiteCheckStanding };
+  // The areas both totals are made of.
+  compared?: SiteCheckArea[];
+};
+
+const VERDICTS: readonly SiteCheckVerdict[] = ["own", "competitor", "even"];
+
+function asPoints(value: unknown): SiteCheckPoint[] {
+  return (Array.isArray(value) ? value : [])
+    .filter(
+      (point): point is SiteCheckPoint =>
+        Boolean(point) &&
+        typeof point.title === "string" &&
+        typeof point.detail === "string" &&
+        Boolean(point.title.trim())
+    )
+    .slice(0, 5);
+}
+
+const asNumber = (value: unknown) => (typeof value === "number" ? value : null);
+
+function asStanding(value: unknown): SiteCheckStanding | null {
+  if (!value || typeof value !== "object") return null;
+  const { total, areas, fails, warnings } = value as Record<string, unknown>;
+  const scored = (areas && typeof areas === "object" ? areas : {}) as Record<string, unknown>;
+  return {
+    total: asNumber(total),
+    areas: Object.fromEntries(
+      SITE_CHECK_AREAS.map((area) => [area, asNumber(scored[area])])
+    ) as Record<SiteCheckArea, number | null>,
+    fails: asNumber(fails) ?? 0,
+    warnings: asNumber(warnings) ?? 0,
+  };
+}
+
+export function asComparison(body: unknown): SiteCheckComparison | null {
+  if (!body || typeof body !== "object") return null;
+  const { summary, verdict, ownStrengths, competitorStrengths, standing, compared } =
+    body as Record<string, unknown>;
+  if (!VERDICTS.includes(verdict as SiteCheckVerdict)) return null;
+  const sides = (standing && typeof standing === "object" ? standing : {}) as Record<
+    string,
+    unknown
+  >;
+  const own = asStanding(sides.own);
+  const competitor = asStanding(sides.competitor);
+  return {
+    summary: typeof summary === "string" && summary.trim() ? summary : null,
+    verdict: verdict as SiteCheckVerdict,
+    ownStrengths: asPoints(ownStrengths),
+    competitorStrengths: asPoints(competitorStrengths),
+    ...(own && competitor ? { standing: { own, competitor } } : {}),
+    ...(Array.isArray(compared)
+      ? {
+          compared: compared.filter((area): area is SiteCheckArea =>
+            SITE_CHECK_AREAS.includes(area as SiteCheckArea)
+          ),
+        }
+      : {}),
+  };
+}
+
+// The comparison, or null when there is none at all (the check expired, the
+// network failed); without the AI's text it still has the measured verdict.
+export async function compareSiteChecks(
+  url: string,
+  competitor: string,
+  strategy: SiteCheckStrategy,
+  lang: AppLang
+): Promise<SiteCheckComparison | null> {
+  for (let attempt = 0; attempt <= EXPLAIN_RETRIES; attempt += 1) {
+    if (attempt > 0) await wait(EXPLAIN_RETRY_MS);
+    try {
+      const response = await fetchWithTimeout(
+        `${resolveApiBaseUrl()}/api/site-check/compare/`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({ url, competitor, strategy, lang }),
+        },
+        EXPLAIN_TIMEOUT_MS
+      );
+      if (response.status === 202) continue;
+      if (!response.ok) return null;
+      return asComparison(await response.json());
+    } catch {
+      return null;
+    }
+  }
+  return null;
+}
+
+// Two checks at once can find the server's few check slots taken: the one
+// told "busy" waits a moment and tries once more.
+export async function runSiteCheckWithRetry(
+  url: string,
+  strategy: SiteCheckStrategy,
+  lang: AppLang,
+  retryMs = 5_000
+): Promise<SiteCheckResult> {
+  try {
+    return await runSiteCheck(url, strategy, lang);
+  } catch (failure) {
+    if (!(failure instanceof SiteCheckFailure) || failure.reason !== "busy") throw failure;
+    await wait(retryMs);
+    return runSiteCheck(url, strategy, lang);
+  }
+}

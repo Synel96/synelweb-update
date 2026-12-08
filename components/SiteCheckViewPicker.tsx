@@ -13,14 +13,19 @@ export function SiteCheckViewPicker({
   summaryState,
   onPdf,
   isMakingPdf,
+  compare = false,
 }: {
   view: SiteCheckView | null;
   onSelect: (view: SiteCheckView) => void;
   summaryState: SiteCheckSummaryState;
   onPdf: () => void;
   isMakingPdf: boolean;
+  // Two sites compared: the AI card is the comparison, the report has both.
+  compare?: boolean;
 }) {
   const { t } = useTranslation();
+  const text = (key: string) =>
+    t(compare ? `siteCheck.compare.views.${key}` : `siteCheck.views.${key}`);
   const compact = view !== null;
 
   const card = (active: boolean) =>
@@ -52,11 +57,9 @@ export function SiteCheckViewPicker({
             <SparklesIcon className={compact ? "size-4" : "size-5"} aria-hidden="true" />
           </span>
           <span className="min-w-0">
-            <span className="block font-semibold text-white">{t("siteCheck.views.ai")}</span>
+            <span className="block font-semibold text-white">{text("ai")}</span>
             {!compact ? (
-              <span className="mt-1 block text-sm leading-6 text-white/65">
-                {t("siteCheck.views.aiText")}
-              </span>
+              <span className="mt-1 block text-sm leading-6 text-white/65">{text("aiText")}</span>
             ) : null}
             <span
               className={`mt-1 inline-flex items-center gap-1.5 text-xs font-semibold ${
@@ -87,9 +90,7 @@ export function SiteCheckViewPicker({
           <span className="min-w-0">
             <span className="block font-semibold text-white">{t("siteCheck.views.tech")}</span>
             {!compact ? (
-              <span className="mt-1 block text-sm leading-6 text-white/65">
-                {t("siteCheck.views.techText")}
-              </span>
+              <span className="mt-1 block text-sm leading-6 text-white/65">{text("techText")}</span>
             ) : null}
           </span>
         </button>
@@ -115,9 +116,7 @@ export function SiteCheckViewPicker({
               {isMakingPdf ? t("siteCheck.pdf.generating") : t("siteCheck.pdf.button")}
             </span>
             {!compact ? (
-              <span className="mt-1 block text-sm leading-6 text-white/65">
-                {t("siteCheck.views.pdfText")}
-              </span>
+              <span className="mt-1 block text-sm leading-6 text-white/65">{text("pdfText")}</span>
             ) : null}
           </span>
         </button>

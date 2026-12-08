@@ -1538,6 +1538,56 @@
         "legal": "Bußgeldrisiko",
         "ranking": "Schadet dem Ranking"
       }
+    },
+    "compare": {
+      "on": "Mit Mitbewerber vergleichen",
+      "off": "Nur meine Website",
+      "submit": "Vergleichen",
+      "ownLabel": "Ihre Website",
+      "rivalLabel": "Website des Mitbewerbers",
+      "rivalPlaceholder": "mitbewerber.de",
+      "errorOn": {
+        "own": "Bei Ihrer Website:",
+        "rival": "Bei der Website des Mitbewerbers:"
+      },
+      "resultFor": "{{own}} vs. {{competitor}} · {{device}}",
+      "scoreboard": "Die Werte beider Websites nebeneinander",
+      "score": "Wert",
+      "own": "Sie",
+      "competitor": "Mitbewerber",
+      "better": "Besser",
+      "whichReport": "Bericht welcher Website",
+      "assistantRole": "KI-Assistentin · hat beide Websites verglichen",
+      "loading": "Vergleich wird erstellt…",
+      "failed": "Der KI-Vergleich konnte gerade nicht erstellt werden. Die Messergebnisse beider Websites finden Sie vollständig im technischen Bericht – versuchen Sie es in ein paar Minuten erneut.",
+      "aiNote": "KI-Vergleich – welche Website besser ist, ergibt sich aus den Messwerten, nicht aus einer Vermutung der KI.",
+      "verdict": {
+        "own": "Technisch ist Ihre Website ({{own}}) in besserem Zustand",
+        "competitor": "Technisch ist die Website des Mitbewerbers ({{competitor}}) in besserem Zustand",
+        "even": "Beide Websites sind technisch etwa gleichauf"
+      },
+      "ownStrengths": "Wo Ihre Website ({{host}}) besser ist",
+      "competitorStrengths": "Wo die Website des Mitbewerbers ({{host}}) besser ist",
+      "views": {
+        "ai": "KI-Vergleich",
+        "aiText": "Syna vergleicht beide Websites: wo Ihre vorn liegt, wo die andere, und welche in besserem Zustand ist.",
+        "techText": "Alle Messwerte beider Websites in getrennten Berichten – mit einem Klick wechseln.",
+        "pdfText": "Synas KI-Vergleich und die vollständigen Berichte beider Websites in einem PDF."
+      },
+      "total": "Gesamtwert",
+      "totalHint": "Aus allen Messwerten, nicht nur Lighthouse",
+      "basisTitle": "Worauf das Ergebnis beruht",
+      "basisText": "Es zählen nicht nur die Lighthouse-Werte: Jeder gemessene Bereich wurde mit 0–100 bewertet und gewichtet. Was nur bei einer Website messbar war, zählt bei keiner.",
+      "area": "Bereich",
+      "leftOut": "zählt nicht",
+      "textFailed": "Der ausführliche KI-Text konnte gerade nicht erstellt werden – das Ergebnis und seine Grundlage sehen Sie unten, die Messwerte im technischen Bericht.",
+      "areas": {
+        "lighthouse": "Lighthouse-Werte",
+        "seo": "SEO-Grundlagen",
+        "privacy": "Datenschutz, Rechtliches",
+        "tech": "Technische Details",
+        "realUsers": "Daten echter Besucher"
+      }
     }
   },
   "pageH1": {

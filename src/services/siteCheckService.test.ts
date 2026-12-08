@@ -1,5 +1,10 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { explainSiteCheck } from "./siteCheckService";
+import {
+  compareSiteChecks,
+  explainSiteCheck,
+  runSiteCheckWithRetry,
+  SiteCheckFailure,
+} from "./siteCheckService";
 
 const SUMMARY = {
   summary: "Az oldal lassú.",
@@ -124,5 +129,99 @@ describe("explainSiteCheck", () => {
       ["Séma", "ranking"],
       ["Más", undefined],
     ]);
+  });
+});
+
+describe("compareSiteChecks", () => {
+  const COMPARISON = {
+    summary: "A te oldalad jobb.",
+    verdict: "own",
+    ownStrengths: [
+      { title: "Gyorsabb", detail: "1,2 s vs 4,1 s." },
+      { title: "", detail: "x" },
+    ],
+    competitorStrengths: "nem lista",
+  };
+
+  it("posts both addresses and keeps only well-formed points", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(reply(200, COMPARISON));
+    vi.stubGlobal("fetch", fetchMock);
+
+    expect(
+      await compareSiteChecks("https://pelda.hu", "https://konkurens.hu", "desktop", "hu")
+    ).toEqual({
+      summary: "A te oldalad jobb.",
+      verdict: "own",
+      ownStrengths: [{ title: "Gyorsabb", detail: "1,2 s vs 4,1 s." }],
+      competitorStrengths: [],
+    });
+    const [url, init] = fetchMock.mock.calls[0];
+    expect(url).toMatch(/\/api\/site-check\/compare\/$/);
+    expect(JSON.parse(init.body)).toEqual({
+      url: "https://pelda.hu",
+      competitor: "https://konkurens.hu",
+      strategy: "desktop",
+      lang: "hu",
+    });
+  });
+
+  it("keeps the measured verdict and its breakdown when the AI wrote no text", async () => {
+    const standing = {
+      own: { total: 81.4, areas: { lighthouse: 90, seo: 75, tech: "x" }, fails: 1, warnings: 2 },
+      competitor: { total: 70, areas: {}, fails: 3, warnings: 0 },
+    };
+    vi.stubGlobal(
+      "fetch",
+      vi
+        .fn()
+        .mockResolvedValue(
+          reply(200, { summary: null, verdict: "own", standing, compared: ["lighthouse", "bogus"] })
+        )
+    );
+
+    const parsed = await compareSiteChecks("a.hu", "b.hu", "mobile", "hu");
+    expect(parsed?.summary).toBeNull();
+    expect(parsed?.verdict).toBe("own");
+    expect(parsed?.compared).toEqual(["lighthouse"]);
+    expect(parsed?.standing?.own).toEqual({
+      total: 81.4,
+      areas: { lighthouse: 90, seo: 75, privacy: null, tech: null, realUsers: null },
+      fails: 1,
+      warnings: 2,
+    });
+  });
+
+  it("returns null without a verdict or with an unknown one", async () => {
+    for (const body of [{ summary: null }, { ...COMPARISON, verdict: "draw" }]) {
+      vi.stubGlobal("fetch", vi.fn().mockResolvedValue(reply(200, body)));
+      expect(await compareSiteChecks("a.hu", "b.hu", "mobile", "hu")).toBeNull();
+    }
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(reply(404, { error: "expired" })));
+    expect(await compareSiteChecks("a.hu", "b.hu", "mobile", "hu")).toBeNull();
+  });
+});
+
+describe("runSiteCheckWithRetry", () => {
+  it("tries once more when the server is busy", async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(reply(503, { error: "busy" }))
+      .mockResolvedValueOnce(reply(200, { url: "https://pelda.hu" }));
+    vi.stubGlobal("fetch", fetchMock);
+
+    expect(await runSiteCheckWithRetry("pelda.hu", "mobile", "hu", 0)).toEqual({
+      url: "https://pelda.hu",
+    });
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  it("doesn't retry other failures", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(reply(422, { error: "unreachable" }));
+    vi.stubGlobal("fetch", fetchMock);
+
+    await expect(runSiteCheckWithRetry("pelda.hu", "mobile", "hu", 0)).rejects.toEqual(
+      new SiteCheckFailure("unreachable")
+    );
+    expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 });

@@ -5,15 +5,24 @@ import { renderWithI18n } from "../../test/render";
 const { usePageContext } = vi.hoisted(() => ({ usePageContext: vi.fn() }));
 vi.mock("vike-react/usePageContext", () => ({ usePageContext }));
 
-const { runSiteCheck, explainSiteCheck, trackEvent, downloadSiteCheckReport } = vi.hoisted(() => ({
+const {
+  runSiteCheck,
+  runSiteCheckWithRetry,
+  explainSiteCheck,
+  compareSiteChecks,
+  trackEvent,
+  downloadSiteCheckReport,
+} = vi.hoisted(() => ({
   runSiteCheck: vi.fn(),
+  runSiteCheckWithRetry: vi.fn(),
   explainSiteCheck: vi.fn(),
+  compareSiteChecks: vi.fn(),
   trackEvent: vi.fn(),
   downloadSiteCheckReport: vi.fn(),
 }));
 vi.mock("@/src/services/siteCheckService", async (importOriginal) => {
   const actual = await importOriginal<typeof import("@/src/services/siteCheckService")>();
-  return { ...actual, runSiteCheck, explainSiteCheck };
+  return { ...actual, runSiteCheck, runSiteCheckWithRetry, explainSiteCheck, compareSiteChecks };
 });
 vi.mock("@/src/siteCheckReport", () => ({ downloadSiteCheckReport }));
 vi.mock("@/src/analytics", () => ({ trackEvent }));
@@ -89,10 +98,12 @@ describe("site check page", () => {
     expect(trackEvent).toHaveBeenCalledWith("site_check_start", {
       strategy: "mobile",
       trigger: "form",
+      mode: "single",
     });
     expect(trackEvent).toHaveBeenCalledWith("site_check_run", {
       strategy: "mobile",
       result: "success",
+      mode: "single",
     });
     // Kept for the quote form.
     expect(JSON.parse(sessionStorage.getItem("synelweb:site-check")!).result.url).toBe(
@@ -248,6 +259,7 @@ describe("site check page", () => {
       strategy: "mobile",
       result: "error",
       reason: "unreachable",
+      mode: "single",
     });
   });
 
@@ -421,5 +433,156 @@ describe("site check page", () => {
       .map((el) => JSON.parse(el.textContent ?? "{}"))
       .find((data) => data["@type"] === "FAQPage");
     expect(faqJsonLd.mainEntity).toHaveLength(6);
+  });
+
+  describe("comparing with a competitor", () => {
+    const RIVAL: SiteCheckResult = {
+      ...RESULT,
+      url: "https://konkurens.hu",
+      finalUrl: "https://konkurens.hu/",
+      scores: { performance: 71, accessibility: 80, bestPractices: 100, seo: 91 },
+      opportunities: [],
+    };
+    const COMPARISON = {
+      summary: "Technikailag a konkurens oldala van jobb állapotban.\n\nA te oldalad lassabb.",
+      verdict: "competitor" as const,
+      ownStrengths: [{ title: "Jobb akadálymentesség", detail: "88 vs 80 pont." }],
+      competitorStrengths: [{ title: "Gyorsabb betöltés", detail: "71 vs 42 pont." }],
+      standing: {
+        own: {
+          total: 64.2,
+          areas: { lighthouse: 79.3, seo: 50, privacy: 40, tech: 60, realUsers: null },
+          fails: 4,
+          warnings: 1,
+        },
+        competitor: {
+          total: 88.6,
+          areas: { lighthouse: 85.5, seo: 100, privacy: 90, tech: 80, realUsers: 100 },
+          fails: 0,
+          warnings: 2,
+        },
+      },
+      compared: ["lighthouse", "seo", "privacy", "tech"] as const,
+    };
+
+    function compare(own: string, rival: string) {
+      fireEvent.click(screen.getByRole("button", { name: /Összehasonlítás konkurenssel/ }));
+      fireEvent.change(screen.getByLabelText("A te weboldalad"), { target: { value: own } });
+      fireEvent.change(screen.getByLabelText("A konkurens weboldala"), {
+        target: { value: rival },
+      });
+      fireEvent.submit(screen.getByRole("button", { name: /^Összehasonlítás$/ }).closest("form")!);
+    }
+
+    it("checks both sites, compares them and shows both reports", async () => {
+      runSiteCheckWithRetry.mockImplementation((url: string) =>
+        Promise.resolve(url === "pelda.hu" ? RESULT : RIVAL)
+      );
+      compareSiteChecks.mockResolvedValue(COMPARISON);
+      await renderWithI18n(<Page />);
+
+      compare("pelda.hu", "konkurens.hu");
+
+      expect(await screen.findByText("pelda.hu vs. konkurens.hu · Mobil")).toBeInTheDocument();
+      expect(runSiteCheckWithRetry).toHaveBeenCalledWith("pelda.hu", "mobile", "hu");
+      expect(runSiteCheckWithRetry).toHaveBeenCalledWith("konkurens.hu", "mobile", "hu");
+      expect(compareSiteChecks).toHaveBeenCalledWith(
+        "https://pelda.hu",
+        "https://konkurens.hu",
+        "mobile",
+        "hu"
+      );
+      expect(explainSiteCheck).not.toHaveBeenCalled();
+      // The scoreboard marks the better score of each pair.
+      const table = screen.getByRole("table", { name: /pontszámai egymás mellett/ });
+      expect(table).toHaveTextContent("Teljesítmény4271");
+      // The total over everything measured, once the server has it.
+      expect(table).toHaveTextContent(/Összesített pontszám.*6489/);
+
+      await openView(/AI-összehasonlítás/);
+      expect(
+        screen.getByText("Technikailag a konkurens oldala (konkurens.hu) van jobb állapotban")
+      ).toBeInTheDocument();
+      expect(screen.getByText("Miben jobb a te oldalad (pelda.hu)")).toBeInTheDocument();
+      expect(screen.getByText("Gyorsabb betöltés")).toBeInTheDocument();
+      // What the verdict is based on: every area, weighted; real-user data
+      // was measured on one site only, so it doesn't count.
+      expect(screen.getByText("Mire alapul a döntés")).toBeInTheDocument();
+      const lighthouse = screen.getByRole("row", { name: /Lighthouse-pontszámok/ });
+      expect(lighthouse).toHaveTextContent("56%");
+      expect(lighthouse).toHaveTextContent(/7986$/);
+      expect(screen.getByRole("row", { name: /Valós látogatói adatok/ })).toHaveTextContent(
+        /nem számít bele–100/
+      );
+
+      await openTech();
+      expect(screen.getByText("Megjelenítést gátló erőforrások")).toBeInTheDocument();
+      fireEvent.click(screen.getByRole("button", { name: /Konkurens\s*konkurens\.hu/ }));
+      expect(screen.queryByText("Megjelenítést gátló erőforrások")).toBeNull();
+      // The quote is still about the visitor's own site.
+      expect(screen.getByRole("link", { name: /Kérj ajánlatot/ })).toHaveAttribute(
+        "href",
+        "/hu/kapcsolat?site=https%3A%2F%2Fpelda.hu#ajanlatkeres"
+      );
+      expect(trackEvent).toHaveBeenCalledWith("site_check_run", {
+        strategy: "mobile",
+        result: "success",
+        mode: "compare",
+      });
+    });
+
+    it("says which site couldn't be loaded", async () => {
+      runSiteCheckWithRetry.mockImplementation((url: string) =>
+        url === "pelda.hu"
+          ? Promise.resolve(RESULT)
+          : Promise.reject(new SiteCheckFailure("unreachable"))
+      );
+      await renderWithI18n(<Page />);
+
+      compare("pelda.hu", "nincs-ilyen.hu");
+
+      expect(await screen.findByRole("alert")).toHaveTextContent(
+        /^A konkurens oldalánál: Ezt az oldalt nem sikerült betölteni/
+      );
+      expect(compareSiteChecks).not.toHaveBeenCalled();
+    });
+
+    it("shows the measured verdict even when the AI wrote no text", async () => {
+      runSiteCheckWithRetry.mockImplementation((url: string) =>
+        Promise.resolve(url === "pelda.hu" ? RESULT : RIVAL)
+      );
+      compareSiteChecks.mockResolvedValue({
+        ...COMPARISON,
+        summary: null,
+        ownStrengths: [],
+        competitorStrengths: [],
+      });
+      await renderWithI18n(<Page />);
+
+      compare("pelda.hu", "konkurens.hu");
+
+      expect(await screen.findByText("Most nem sikerült")).toBeInTheDocument();
+      await openView(/AI-összehasonlítás/);
+      expect(
+        screen.getByText("Technikailag a konkurens oldala (konkurens.hu) van jobb állapotban")
+      ).toBeInTheDocument();
+      expect(screen.getByText(/A részletes AI-szöveget most nem sikerült/)).toBeInTheDocument();
+      expect(screen.getByText("Mire alapul a döntés")).toBeInTheDocument();
+    });
+
+    it("says so when no comparison could be written", async () => {
+      runSiteCheckWithRetry.mockImplementation((url: string) =>
+        Promise.resolve(url === "pelda.hu" ? RESULT : RIVAL)
+      );
+      compareSiteChecks.mockResolvedValue(null);
+      await renderWithI18n(<Page />);
+
+      compare("pelda.hu", "konkurens.hu");
+
+      await openView(/AI-összehasonlítás/);
+      expect(
+        screen.getByText(/nem sikerült elkészíteni az AI-összehasonlítást/)
+      ).toBeInTheDocument();
+    });
   });
 });

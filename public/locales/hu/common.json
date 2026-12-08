@@ -1437,7 +1437,8 @@
         "imprint": {
           "label": "Impresszum",
           "pass": "Van impresszum.",
-          "warn": "Nem találtam impresszumot (szolgáltatói adatok).",
+          "passOnPage": "Nincs külön impresszum-oldal, de a cégadatok (adó- vagy nyilvántartási szám és elérhetőség) az oldalon, például a láblécben szerepelnek.",
+          "warn": "Nem találtam impresszumot: sem rá mutató linket, sem cégadatokat (adószám, cégjegyzék- vagy nyilvántartási szám) az oldalon. Ha máshol szerepelnek, az is megfelelhet, de a szolgáltatói adatoknak jól megtalálható helyen, könnyen és közvetlenül elérhetőnek kell lenniük – a legegyszerűbb egy „Impresszum” link a láblécben.",
           "help": "Vállalkozás weboldalán kötelező feltüntetni a szolgáltató adatait (név, cím, elérhetőség, nyilvántartási szám, adószám, tárhelyszolgáltató). Ausztriában az Impressum különösen szigorú követelmény.",
           "passChecked": "Van impresszum, és megtaláltam benne a fő szolgáltatói adatokat (cím, e-mail, adószám, tárhelyszolgáltató).",
           "broken": "Van link az impresszumra, de nem működik (hibaoldalra vagy „nem található” oldalra visz).",

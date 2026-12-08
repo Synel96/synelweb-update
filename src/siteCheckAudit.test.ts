@@ -163,5 +163,10 @@ describe("privacy texts", () => {
         "hu"
       )?.message
     ).toBe("Az impresszumból hiányzik: adószám, tárhelyszolgáltató.");
+
+    const imprint = (data: AuditItem["data"], status: AuditItem["status"]) =>
+      describeAuditItem("privacy", { id: "imprint", status, data }, t, "hu")?.message;
+    expect(imprint({ onPage: true }, "pass")).toMatch(/láblécben szerepelnek/);
+    expect(imprint({}, "warn")).toMatch(/jól megtalálható helyen/);
   });
 });

@@ -61,6 +61,10 @@ function variant(item: AuditItem): string {
       ? "noAuthorityOther"
       : item.data.problem;
   }
+  // No imprint page, but the company details are on the page (the footer).
+  if (item.id === "imprint" && item.status === "pass" && item.data.onPage === true) {
+    return "passOnPage";
+  }
   if (LEGAL_PAGES.has(item.id) && item.status === "pass" && item.data.checked === true) {
     return "passChecked";
   }

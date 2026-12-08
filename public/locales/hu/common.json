@@ -1574,6 +1574,20 @@
         "aiText": "Syna összeveti a két oldalt: miben jobb a tiéd, miben a konkurensé, és melyik van jobb állapotban.",
         "techText": "Mindkét oldal összes mért értéke, külön riportban – egy kattintással váltasz köztük.",
         "pdfText": "A két oldal összevetése Syna AI-szövegével, és mindkét oldal teljes riportja egy PDF-ben."
+      },
+      "total": "Összesített pontszám",
+      "totalHint": "Minden mért adatból, nem csak a Lighthouse-ból",
+      "basisTitle": "Mire alapul a döntés",
+      "basisText": "Nem csak a Lighthouse-pontszámok számítanak: minden mért területet pontoztunk 0–100 között, és súlyozva adtuk össze. Ami csak az egyik oldalon volt mérhető, az egyiknél sem számít bele.",
+      "area": "Terület",
+      "leftOut": "nem számít bele",
+      "textFailed": "A részletes AI-szöveget most nem sikerült megírni – a döntés és az alapja lent látható, a mért értékek a technikai riportban.",
+      "areas": {
+        "lighthouse": "Lighthouse-pontszámok",
+        "seo": "SEO-alapok",
+        "privacy": "Adatvédelem, jogi oldalak",
+        "tech": "Technikai részletek",
+        "realUsers": "Valós látogatói adatok"
       }
     }
   },

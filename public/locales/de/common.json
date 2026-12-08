@@ -1573,6 +1573,20 @@
         "aiText": "Syna vergleicht beide Websites: wo Ihre vorn liegt, wo die andere, und welche in besserem Zustand ist.",
         "techText": "Alle Messwerte beider Websites in getrennten Berichten – mit einem Klick wechseln.",
         "pdfText": "Synas KI-Vergleich und die vollständigen Berichte beider Websites in einem PDF."
+      },
+      "total": "Gesamtwert",
+      "totalHint": "Aus allen Messwerten, nicht nur Lighthouse",
+      "basisTitle": "Worauf das Ergebnis beruht",
+      "basisText": "Es zählen nicht nur die Lighthouse-Werte: Jeder gemessene Bereich wurde mit 0–100 bewertet und gewichtet. Was nur bei einer Website messbar war, zählt bei keiner.",
+      "area": "Bereich",
+      "leftOut": "zählt nicht",
+      "textFailed": "Der ausführliche KI-Text konnte gerade nicht erstellt werden – das Ergebnis und seine Grundlage sehen Sie unten, die Messwerte im technischen Bericht.",
+      "areas": {
+        "lighthouse": "Lighthouse-Werte",
+        "seo": "SEO-Grundlagen",
+        "privacy": "Datenschutz, Rechtliches",
+        "tech": "Technische Details",
+        "realUsers": "Daten echter Besucher"
       }
     }
   },

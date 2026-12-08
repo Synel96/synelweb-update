@@ -103,6 +103,21 @@ describe("downloadSiteCheckReport", () => {
         verdict: "competitor",
         ownStrengths: [{ title: "Akadálymentesség", detail: "88 vs 80." }],
         competitorStrengths: [{ title: "Sebesség", detail: "90 vs 42." }],
+        standing: {
+          own: {
+            total: 61.3,
+            areas: { lighthouse: 79.3, seo: 50, privacy: 40, tech: 60, realUsers: null },
+            fails: 4,
+            warnings: 1,
+          },
+          competitor: {
+            total: 88.6,
+            areas: { lighthouse: 89.3, seo: 100, privacy: 90, tech: 80, realUsers: 100 },
+            fails: 0,
+            warnings: 2,
+          },
+        },
+        compared: ["lighthouse", "seo", "privacy", "tech"],
       },
     });
 
@@ -115,6 +130,13 @@ describe("downloadSiteCheckReport", () => {
     expect(first).toContain("• Akadálymentesség");
     expect(first).toContain("90 vs 42.");
     expect(first).toContain("siteCheck.compare.aiNote");
+    // The totals and what they are made of.
+    expect(first).toContain("siteCheck.compare.total");
+    expect(first).toContain("61");
+    expect(first).toContain("89");
+    expect(first).toContain("siteCheck.compare.basisTitle");
+    expect(first).toContain("siteCheck.compare.areas.lighthouse  ·  56%");
+    expect(first).toContain("siteCheck.compare.areas.realUsers  ·  siteCheck.compare.leftOut");
     // The single site's summary isn't repeated in a comparison.
     expect(pages.flat()).not.toContain("Lassú oldal.");
     expect(own).toContain("siteCheck.compare.own");

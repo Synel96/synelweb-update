@@ -165,7 +165,33 @@ describe("compareSiteChecks", () => {
     });
   });
 
-  it("returns null without a comparison or with an unknown verdict", async () => {
+  it("keeps the measured verdict and its breakdown when the AI wrote no text", async () => {
+    const standing = {
+      own: { total: 81.4, areas: { lighthouse: 90, seo: 75, tech: "x" }, fails: 1, warnings: 2 },
+      competitor: { total: 70, areas: {}, fails: 3, warnings: 0 },
+    };
+    vi.stubGlobal(
+      "fetch",
+      vi
+        .fn()
+        .mockResolvedValue(
+          reply(200, { summary: null, verdict: "own", standing, compared: ["lighthouse", "bogus"] })
+        )
+    );
+
+    const parsed = await compareSiteChecks("a.hu", "b.hu", "mobile", "hu");
+    expect(parsed?.summary).toBeNull();
+    expect(parsed?.verdict).toBe("own");
+    expect(parsed?.compared).toEqual(["lighthouse"]);
+    expect(parsed?.standing?.own).toEqual({
+      total: 81.4,
+      areas: { lighthouse: 90, seo: 75, privacy: null, tech: null, realUsers: null },
+      fails: 1,
+      warnings: 2,
+    });
+  });
+
+  it("returns null without a verdict or with an unknown one", async () => {
     for (const body of [{ summary: null }, { ...COMPARISON, verdict: "draw" }]) {
       vi.stubGlobal("fetch", vi.fn().mockResolvedValue(reply(200, body)));
       expect(await compareSiteChecks("a.hu", "b.hu", "mobile", "hu")).toBeNull();

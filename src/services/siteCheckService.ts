@@ -210,11 +210,35 @@ export type SiteCheckVerdict = "own" | "competitor" | "even";
 
 export type SiteCheckPoint = { title: string; detail: string };
 
+// The areas the verdict is made of, each scored 0-100 on the server, and
+// how much each one weighs (percent; an area measured on only one site is
+// left out of both totals).
+export const SITE_CHECK_AREAS = ["lighthouse", "seo", "privacy", "tech", "realUsers"] as const;
+export type SiteCheckArea = (typeof SITE_CHECK_AREAS)[number];
+export const SITE_CHECK_AREA_WEIGHTS: Record<SiteCheckArea, number> = {
+  lighthouse: 50,
+  seo: 15,
+  privacy: 15,
+  tech: 10,
+  realUsers: 10,
+};
+
+export type SiteCheckStanding = {
+  total: number | null;
+  areas: Record<SiteCheckArea, number | null>;
+  fails: number;
+  warnings: number;
+};
+
 export type SiteCheckComparison = {
-  summary: string;
+  // Null when the AI couldn't write it: the measured verdict is still there.
+  summary: string | null;
   verdict: SiteCheckVerdict;
   ownStrengths: SiteCheckPoint[];
   competitorStrengths: SiteCheckPoint[];
+  standing?: { own: SiteCheckStanding; competitor: SiteCheckStanding };
+  // The areas both totals are made of.
+  compared?: SiteCheckArea[];
 };
 
 const VERDICTS: readonly SiteCheckVerdict[] = ["own", "competitor", "even"];
@@ -231,20 +255,51 @@ function asPoints(value: unknown): SiteCheckPoint[] {
     .slice(0, 5);
 }
 
-export function asComparison(body: unknown): SiteCheckComparison | null {
-  if (!body || typeof body !== "object") return null;
-  const { summary, verdict, ownStrengths, competitorStrengths } = body as Record<string, unknown>;
-  if (typeof summary !== "string" || !summary.trim()) return null;
-  if (!VERDICTS.includes(verdict as SiteCheckVerdict)) return null;
+const asNumber = (value: unknown) => (typeof value === "number" ? value : null);
+
+function asStanding(value: unknown): SiteCheckStanding | null {
+  if (!value || typeof value !== "object") return null;
+  const { total, areas, fails, warnings } = value as Record<string, unknown>;
+  const scored = (areas && typeof areas === "object" ? areas : {}) as Record<string, unknown>;
   return {
-    summary,
-    verdict: verdict as SiteCheckVerdict,
-    ownStrengths: asPoints(ownStrengths),
-    competitorStrengths: asPoints(competitorStrengths),
+    total: asNumber(total),
+    areas: Object.fromEntries(
+      SITE_CHECK_AREAS.map((area) => [area, asNumber(scored[area])])
+    ) as Record<SiteCheckArea, number | null>,
+    fails: asNumber(fails) ?? 0,
+    warnings: asNumber(warnings) ?? 0,
   };
 }
 
-// The comparison, or null when there is none (as with the summary).
+export function asComparison(body: unknown): SiteCheckComparison | null {
+  if (!body || typeof body !== "object") return null;
+  const { summary, verdict, ownStrengths, competitorStrengths, standing, compared } =
+    body as Record<string, unknown>;
+  if (!VERDICTS.includes(verdict as SiteCheckVerdict)) return null;
+  const sides = (standing && typeof standing === "object" ? standing : {}) as Record<
+    string,
+    unknown
+  >;
+  const own = asStanding(sides.own);
+  const competitor = asStanding(sides.competitor);
+  return {
+    summary: typeof summary === "string" && summary.trim() ? summary : null,
+    verdict: verdict as SiteCheckVerdict,
+    ownStrengths: asPoints(ownStrengths),
+    competitorStrengths: asPoints(competitorStrengths),
+    ...(own && competitor ? { standing: { own, competitor } } : {}),
+    ...(Array.isArray(compared)
+      ? {
+          compared: compared.filter((area): area is SiteCheckArea =>
+            SITE_CHECK_AREAS.includes(area as SiteCheckArea)
+          ),
+        }
+      : {}),
+  };
+}
+
+// The comparison, or null when there is none at all (the check expired, the
+// network failed); without the AI's text it still has the measured verdict.
 export async function compareSiteChecks(
   url: string,
   competitor: string,

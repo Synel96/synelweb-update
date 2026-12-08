@@ -1,10 +1,13 @@
 import { CrownIcon, ScaleIcon, ThumbsUpIcon, TrophyIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import type {
-  SiteCheckComparison as Comparison,
-  SiteCheckPoint,
-  SiteCheckResult,
-  SiteCheckVerdict,
+import {
+  SITE_CHECK_AREA_WEIGHTS,
+  type SiteCheckArea,
+  type SiteCheckComparison as Comparison,
+  type SiteCheckPoint,
+  type SiteCheckResult,
+  type SiteCheckStanding,
+  type SiteCheckVerdict,
 } from "@/src/services/siteCheckService";
 import { SynaAvatar as Avatar, SynaBubble as Bubble, SynaTyping as Typing } from "./Syna";
 
@@ -29,14 +32,17 @@ export function SiteCheckScoreboard({
   competitor,
   ownHost,
   competitorHost,
+  standing,
 }: {
   own: SiteCheckResult;
   competitor: SiteCheckResult;
   ownHost: string;
   competitorHost: string;
+  // The totals over everything measured, once the server has worked them out.
+  standing?: { own: SiteCheckStanding; competitor: SiteCheckStanding };
 }) {
   const { t } = useTranslation();
-  const cell = (score: number | null, other: number | null) => {
+  const cell = (score: number | null, other: number | null, total = false) => {
     const wins = score !== null && other !== null && score > other;
     return (
       <td className="px-3 py-2.5 text-right sm:px-4">
@@ -49,7 +55,7 @@ export function SiteCheckScoreboard({
               aria-label={t("siteCheck.compare.better")}
             />
           ) : null}
-          {score ?? "–"}
+          {score === null ? "–" : total ? Math.round(score) : score}
         </span>
       </td>
     );
@@ -87,6 +93,18 @@ export function SiteCheckScoreboard({
               {cell(competitor.scores[key], own.scores[key])}
             </tr>
           ))}
+          {standing ? (
+            <tr className="bg-white/[0.04]">
+              <th scope="row" className="px-3 py-2.5 text-left font-semibold text-white sm:px-4">
+                {t("siteCheck.compare.total")}
+                <span className="block text-xs font-normal text-white/55">
+                  {t("siteCheck.compare.totalHint")}
+                </span>
+              </th>
+              {cell(standing.own.total, standing.competitor.total, true)}
+              {cell(standing.competitor.total, standing.own.total, true)}
+            </tr>
+          ) : null}
         </tbody>
       </table>
     </div>
@@ -109,6 +127,92 @@ function Points({ points, Icon }: { points: SiteCheckPoint[]; Icon: typeof Thumb
   );
 }
 
+// What the verdict is made of: each area's score on both sites and its
+// weight. Areas measured on only one site are shown but marked as left out.
+function Breakdown({
+  comparison,
+  ownHost,
+  competitorHost,
+}: {
+  comparison: Comparison;
+  ownHost: string;
+  competitorHost: string;
+}) {
+  const { t } = useTranslation();
+  const { standing, compared } = comparison;
+  if (!standing) return null;
+  const counted = new Set<SiteCheckArea>(compared ?? []);
+  const weight = (area: SiteCheckArea) => {
+    const all = [...counted].reduce((sum, key) => sum + SITE_CHECK_AREA_WEIGHTS[key], 0);
+    return all ? Math.round((100 * SITE_CHECK_AREA_WEIGHTS[area]) / all) : 0;
+  };
+  const value = (score: number | null) => (score === null ? "–" : Math.round(score));
+  const areas = (Object.keys(SITE_CHECK_AREA_WEIGHTS) as SiteCheckArea[]).filter(
+    (area) => standing.own.areas[area] !== null || standing.competitor.areas[area] !== null
+  );
+  return (
+    <>
+      <p className="font-semibold text-white">{t("siteCheck.compare.basisTitle")}</p>
+      <p className="mt-1 text-sm leading-6 text-white/65">{t("siteCheck.compare.basisText")}</p>
+      <table className="mt-3 w-full table-fixed text-sm">
+        <thead>
+          <tr className="text-xs text-white/55">
+            <th scope="col" className="w-[46%] pb-1.5 text-left font-medium">
+              <span className="sr-only">{t("siteCheck.compare.area")}</span>
+            </th>
+            <th scope="col" className="pb-1.5 text-right font-medium">
+              <span className="block truncate">{ownHost}</span>
+            </th>
+            <th scope="col" className="pb-1.5 text-right font-medium">
+              <span className="block truncate">{competitorHost}</span>
+            </th>
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-white/8">
+          {areas.map((area) => {
+            const mine = standing.own.areas[area];
+            const theirs = standing.competitor.areas[area];
+            const left = !counted.has(area);
+            return (
+              <tr key={area} className={left ? "text-white/45" : undefined}>
+                <th scope="row" className="py-1.5 pr-2 text-left font-normal text-white/80">
+                  {t(`siteCheck.compare.areas.${area}`)}
+                  <span className="ml-1.5 text-xs text-white/50">
+                    {left ? t("siteCheck.compare.leftOut") : `${weight(area)}%`}
+                  </span>
+                </th>
+                {[mine, theirs].map((score, index) => {
+                  const other = index === 0 ? theirs : mine;
+                  const wins = !left && score !== null && other !== null && score > other;
+                  return (
+                    <td
+                      key={index}
+                      className={`py-1.5 text-right tabular-nums ${wins ? "font-semibold text-white" : "text-white/70"}`}
+                    >
+                      {value(score)}
+                    </td>
+                  );
+                })}
+              </tr>
+            );
+          })}
+          <tr>
+            <th scope="row" className="pt-2 text-left font-semibold text-white">
+              {t("siteCheck.compare.total")}
+            </th>
+            <td className="pt-2 text-right font-semibold text-white tabular-nums">
+              {value(standing.own.total)}
+            </td>
+            <td className="pt-2 text-right font-semibold text-white tabular-nums">
+              {value(standing.competitor.total)}
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </>
+  );
+}
+
 // Syna compares the two sites: the verdict, a few paragraphs, then where
 // each one is ahead. While it is being written Syna is typing; when none
 // could be written she says so.
@@ -127,7 +231,7 @@ export function SiteCheckComparison({
 }) {
   const { t } = useTranslation();
   if (!loading && !comparison && !failed) return null;
-  const paragraphs = comparison
+  const paragraphs = comparison?.summary
     ? comparison.summary
         .split(/\n\s*\n/)
         .map((paragraph) => paragraph.trim())
@@ -182,6 +286,11 @@ export function SiteCheckComparison({
                 <p>{text}</p>
               </Bubble>
             ))}
+            {comparison.summary === null ? (
+              <Bubble>
+                <p>{t("siteCheck.compare.textFailed")}</p>
+              </Bubble>
+            ) : null}
             {comparison.ownStrengths.length > 0 ? (
               <Bubble>
                 <p className="font-semibold text-white">
@@ -198,6 +307,15 @@ export function SiteCheckComparison({
                 <Points points={comparison.competitorStrengths} Icon={CrownIcon} />
               </Bubble>
             ) : null}
+            {comparison.standing ? (
+              <Bubble>
+                <Breakdown
+                  comparison={comparison}
+                  ownHost={ownHost}
+                  competitorHost={competitorHost}
+                />
+              </Bubble>
+            ) : null}
           </>
         ) : (
           <Bubble first>
@@ -206,7 +324,7 @@ export function SiteCheckComparison({
         )}
       </div>
 
-      {comparison ? (
+      {comparison?.summary ? (
         <p className="border-t border-white/8 px-4 py-3 text-xs text-white/50 sm:px-5">
           {t("siteCheck.compare.aiNote")}
         </p>

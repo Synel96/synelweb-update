@@ -5,10 +5,12 @@ import {
   describePlatform,
   sortAuditItems,
 } from "@/src/siteCheckAudit";
-import type {
-  SiteCheckComparison,
-  SiteCheckResult,
-  SiteCheckSummary,
+import {
+  SITE_CHECK_AREA_WEIGHTS,
+  type SiteCheckArea,
+  type SiteCheckComparison,
+  type SiteCheckResult,
+  type SiteCheckSummary,
 } from "@/src/services/siteCheckService";
 import type { AppLang } from "@/src/services/serviceCardsService";
 
@@ -495,6 +497,58 @@ export async function downloadSiteCheckReport(
       y += 2.5;
       doc.line(margin, y, pageWidth - margin, y);
     }
+    const standing = comparison?.standing;
+    if (standing) {
+      y += 6.5;
+      text(t("siteCheck.compare.total"), margin, 10, { bold: true });
+      [standing.own.total, standing.competitor.total].forEach((score, index) => {
+        const other = index === 0 ? standing.competitor.total : standing.own.total;
+        const better = score !== null && other !== null && score > other;
+        text(score === null ? "–" : String(Math.round(score)), columns[index], 11, {
+          bold: better,
+          color: score === null ? COLORS.muted : tone(score),
+          align: "right",
+        });
+      });
+      y += 4;
+      text(t("siteCheck.compare.totalHint"), margin, 7.5, { color: COLORS.muted });
+      y += 2.5;
+      doc.line(margin, y, pageWidth - margin, y);
+    }
+    // What the verdict is based on: each area on both sites, weighted.
+    if (standing && comparison) {
+      const counted = new Set<SiteCheckArea>(comparison.compared ?? []);
+      const all = [...counted].reduce((sum, key) => sum + SITE_CHECK_AREA_WEIGHTS[key], 0);
+      const areas = (Object.keys(SITE_CHECK_AREA_WEIGHTS) as SiteCheckArea[]).filter(
+        (area) => standing.own.areas[area] !== null || standing.competitor.areas[area] !== null
+      );
+      ensureSpace(22 + areas.length * 5.5);
+      y += 7;
+      text(t("siteCheck.compare.basisTitle"), margin, 10, { bold: true });
+      y += 5;
+      const basisLines = text(t("siteCheck.compare.basisText"), margin, 8.5, {
+        color: COLORS.muted,
+        maxWidth: contentWidth,
+      });
+      y += basisLines * 4 + 1.5;
+      for (const area of areas) {
+        const left = !counted.has(area);
+        const label = `${t(`siteCheck.compare.areas.${area}`)}  ·  ${
+          left
+            ? t("siteCheck.compare.leftOut")
+            : `${all ? Math.round((100 * SITE_CHECK_AREA_WEIGHTS[area]) / all) : 0}%`
+        }`;
+        text(label, margin, 9, { color: left ? COLORS.muted : COLORS.text });
+        [standing.own.areas[area], standing.competitor.areas[area]].forEach((score, index) => {
+          text(score === null ? "–" : String(Math.round(score)), columns[index], 9, {
+            color: left || score === null ? COLORS.muted : COLORS.text,
+            align: "right",
+          });
+        });
+        y += 5;
+      }
+      y += 1;
+    }
     y += 2;
 
     if (comparison) {
@@ -513,7 +567,7 @@ export async function downloadSiteCheckReport(
         }
       );
       y += verdictLines * 5.4 + 1.5;
-      for (const paragraph of comparison.summary
+      for (const paragraph of (comparison.summary ?? t("siteCheck.compare.textFailed"))
         .split(/\n\s*\n/)
         .map((p) => p.trim())
         .filter(Boolean)) {
@@ -551,10 +605,12 @@ export async function downloadSiteCheckReport(
           y += detailLines * 4 + 2;
         }
       }
-      text(t("siteCheck.compare.aiNote"), margin, 7.5, {
-        color: COLORS.muted,
-        maxWidth: contentWidth,
-      });
+      if (comparison.summary) {
+        text(t("siteCheck.compare.aiNote"), margin, 7.5, {
+          color: COLORS.muted,
+          maxWidth: contentWidth,
+        });
+      }
       y += 2;
     }
 

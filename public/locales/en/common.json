@@ -1572,6 +1572,20 @@
         "aiText": "Syna compares the two sites: where yours is ahead, where theirs is, and which is in better shape.",
         "techText": "Every measured value of both sites, in separate reports – switch between them with one click.",
         "pdfText": "Syna's AI comparison and both sites' full reports in one PDF."
+      },
+      "total": "Overall score",
+      "totalHint": "From everything measured, not only Lighthouse",
+      "basisTitle": "What the verdict is based on",
+      "basisText": "Not only the Lighthouse scores count: every measured area was scored 0–100 and weighted. What could be measured on only one site doesn't count for either.",
+      "area": "Area",
+      "leftOut": "not counted",
+      "textFailed": "The detailed AI text couldn't be written right now – the verdict and what it is based on are below, the measured values in the technical report.",
+      "areas": {
+        "lighthouse": "Lighthouse scores",
+        "seo": "SEO basics",
+        "privacy": "Privacy, legal pages",
+        "tech": "Technical details",
+        "realUsers": "Real-visitor data"
       }
     }
   },

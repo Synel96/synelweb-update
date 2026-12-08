@@ -338,7 +338,7 @@ export default function Page() {
     setCheckedAt(new Date());
     if (early) {
       setComparison(early.value);
-      setSummaryFailed(early.value === null);
+      setSummaryFailed(!early.value?.summary);
       setIsSummarising(false);
       return;
     }
@@ -348,7 +348,7 @@ export default function Page() {
     void pending.then((late) => {
       if (request !== summaryRequest.current) return;
       setComparison(late);
-      setSummaryFailed(late === null);
+      setSummaryFailed(!late?.summary);
       setIsSummarising(false);
     });
   };
@@ -635,6 +635,7 @@ export default function Page() {
                 competitor={rival}
                 ownHost={hostOf(ownResult.finalUrl || ownResult.url)}
                 competitorHost={hostOf(rival.finalUrl || rival.url)}
+                standing={comparison?.standing}
               />
             ) : verdict ? (
               <p
@@ -653,7 +654,11 @@ export default function Page() {
                 view={view}
                 onSelect={openView}
                 summaryState={
-                  isSummarising ? "loading" : (rival ? comparison : summary) ? "ready" : "failed"
+                  isSummarising
+                    ? "loading"
+                    : (rival ? comparison?.summary : summary)
+                      ? "ready"
+                      : "failed"
                 }
                 compare={Boolean(rival)}
                 onPdf={() => void downloadPdf()}

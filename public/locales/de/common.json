@@ -549,7 +549,10 @@
     "closingText": "Schon nach der ersten Nachricht bekommst du ein klareres Bild davon, wie dein Projekt aussehen könnte, wie viel Zeit du ungefähr einplanen solltest und welche Lösung am besten zu deinen Zielen passt.",
     "mapShow": "Karte anzeigen",
     "mapConsent": "Die Karte stammt von Google, das beim Laden Cookies setzen kann. Sie wird erst nach Klick auf die Schaltfläche geladen.",
-    "mapOpen": "In Google Maps öffnen"
+    "mapOpen": "In Google Maps öffnen",
+    "tiktokButton": "TikTok",
+    "tiktokCardText": "Kurze Videos: Website-Tipps, KI-Funktionen und der Website-Check in der Praxis.",
+    "newBadge": "Neu"
   },
   "technology": {
     "label": "Technologie und Qualität",

@@ -13,6 +13,7 @@ const BUSINESS_PHONE = "+36303645516";
 const SOCIAL_LINKS = [
   "https://www.facebook.com/profile.php?id=61586963195763",
   "https://www.linkedin.com/in/szilveszter-nemeth-636689332/",
+  "https://www.tiktok.com/@synelweb",
 ];
 
 export const BREADCRUMB_LABELS: Record<SupportedLang, Record<KnownLogicalPath, string>> = {

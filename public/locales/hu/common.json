@@ -1757,5 +1757,133 @@
       "title": "Legyen neked is saját Synád",
       "text": "Írd meg, mivel foglalkozol és milyen kérdéseket kapsz a legtöbbször, és megmutatom, hogyan válaszolna rájuk a te chatbotod."
     }
+  },
+  "webDesignPage": {
+    "label": "Egyedi fejlesztés, sablonok nélkül",
+    "title": "Weboldal készítés kis- és középvállalkozásoknak",
+    "intro": "Egyedi, villámgyors weboldalakat és webshopokat készítek, amelyek mobilon is jól mutatnak, és a Google is szereti őket. Nem sablonból dolgozom: az oldalt a vállalkozásodra, a céljaidra és a látogatóidra szabom.",
+    "introStrong": "Előre rögzített, egyszeri ár az első egyeztetéstől az élesítésig, utána havi díjas üzemeltetés, hűségidő nélkül.",
+    "cta": "Ajánlatot kérek",
+    "scores": {
+      "label": "A synelweb.hu saját pontszámai a Google Lighthouse-ban (mobil)",
+      "performance": "Teljesítmény",
+      "accessibility": "Akadálymentesség",
+      "bestPractices": "Bevált gyakorlatok",
+      "seo": "SEO"
+    },
+    "why": {
+      "label": "Miért velem",
+      "title": "Egy jó weboldal ügyfeleket hoz, nem csak szép",
+      "items": {
+        "fast": {
+          "title": "Mérhetően gyors",
+          "text": "A lassú oldalról a látogatók elmennek. Az oldalaimat a Google saját mérőeszközén, a Lighthouse-on is kiemelkedő pontszámokra építem, mobilon is."
+        },
+        "found": {
+          "title": "Megtalálnak a Google-ben",
+          "text": "Keresőoptimalizálás az első sortól: tiszta szerkezet, gyors betöltés, strukturált adatok és jól megírt címek, hogy a keresők értsék, mivel foglalkozol."
+        },
+        "legal": {
+          "title": "Jogilag rendben",
+          "text": "Adatkezelési tájékoztató, impresszum, süti-hozzájárulás és ÁSZF-hivatkozások a helyükön, hogy az oldalad megfeleljen a GDPR-nak és a hazai előírásoknak."
+        }
+      }
+    },
+    "features": {
+      "label": "Mit kapsz",
+      "title": "Minden, ami egy működő weboldalhoz kell",
+      "items": {
+        "design": {
+          "title": "Egyedi dizájn",
+          "text": "A vállalkozásod arculatára tervezve, nem egy százszor látott sablon. Élőben mutatom a terveket, és együtt finomítjuk."
+        },
+        "mobile": {
+          "title": "Mobilra tervezve",
+          "text": "A látogatók többsége telefonról érkezik, ezért az oldal elsőként mobilra készül, és minden képernyőn jól mutat."
+        },
+        "seo": {
+          "title": "Keresőoptimalizálás",
+          "text": "Kulcsszavak, meta-leírások, strukturált adatok, oldaltérkép és gyors betöltés: az alapok, amelyekre a Google-ben építeni lehet."
+        },
+        "languages": {
+          "title": "Több nyelven",
+          "text": "Igény szerint magyarul, angolul és németül, mindegyik nyelvre külön keresőoptimalizálással."
+        },
+        "admin": {
+          "title": "Saját admin felület",
+          "text": "A szövegeket, képeket és árakat te magad is frissítheted. Kérésre az ajánlatkérések egyenesen a CRM-be kerülnek."
+        },
+        "code": {
+          "title": "Modern, biztonságos technika",
+          "text": "Korszerű, gyors technológiával építem, a szerverek, a biztonsági frissítések és a mentések pedig az átadás után is az én dolgom."
+        }
+      }
+    },
+    "process": {
+      "label": "Hogyan dolgozunk",
+      "title": "Az első beszélgetéstől az élesítésig",
+      "items": {
+        "talk": {
+          "title": "Egyeztetés",
+          "text": "Átbeszéljük a céljaidat, a célközönséged és azt, mire van szükséged. Személyesen vagy videóhívásban."
+        },
+        "plan": {
+          "title": "Terv és ajánlat",
+          "text": "Elkészítem az oldal szerkezetét és a dizájntervet, és fix árat adok rá, rejtett költségek nélkül."
+        },
+        "build": {
+          "title": "Fejlesztés",
+          "text": "Felépítem az oldalt, közben folyamatosan láthatod, hogyan halad, és kérhetsz módosítást."
+        },
+        "launch": {
+          "title": "Élesítés és üzemeltetés",
+          "text": "Elindítjuk az oldalt, beállítom a keresőket és a mérést, utána pedig gondoskodom a működéséről."
+        }
+      }
+    },
+    "pricing": {
+      "label": "Árak",
+      "title": "Átlátható, fix árak",
+      "text": "A weboldal-csomagok listaárai. A pontos árat a te igényeid alapján, az ajánlatban kapod meg.",
+      "perMonth": "/ hó",
+      "maintenanceLine": "Üzemeltetés és karbantartás – az átadás után is",
+      "maintenancePrice": "{{price}}-tól / hó",
+      "link": "Összes szolgáltatás részletesen"
+    },
+    "siteCheck": {
+      "label": "Ingyenes weboldal-teszt",
+      "title": "Már van weboldalad? Mérd le, hol tart.",
+      "text": "Fél perc alatt megmutatja a sebességet, a SEO-t és a jogi alapokat, és Syna, az AI-asszisztensünk elmondja, mit érdemes javítani. A konkurensed oldalával is összevetheted.",
+      "button": "Weboldal-teszt indítása"
+    },
+    "faq": {
+      "title": "Gyakori kérdések",
+      "items": [
+        {
+          "q": "Mennyibe kerül egy weboldal?",
+          "a": "A csomagok listaárait fent és a szolgáltatások oldalon látod. A pontos árat az igényeid alapján, fix összegként kapod meg az ajánlatban, rejtett költségek nélkül."
+        },
+        {
+          "q": "Sablonból dolgozol?",
+          "a": "Nem. Minden oldalt egyedileg tervezek és fejlesztek, így pontosan olyan lesz, amilyenre a vállalkozásodnak szüksége van, és nem lassítják felesleges sablonkódok."
+        },
+        {
+          "q": "Ki kezeli az oldalt, miután elkészült?",
+          "a": "A tartalmat – szöveget, képet, árat – te magad is frissítheted egy egyszerű admin felületen. Az üzemeltetést és a karbantartást (szerverek, biztonsági frissítések, mentések) az átadás után is én végzem, havi {{maintenance}}-tól, hűségidő nélkül."
+        },
+        {
+          "q": "Megtalálnak majd a Google-ben?",
+          "a": "A keresőoptimalizálás alapjai minden oldal részei: gyors betöltés, tiszta szerkezet, strukturált adatok és kulcsszavakra írt címek. Ha gyorsabb eredmény kell, Google Ads hirdetéseket is kezelek."
+        },
+        {
+          "q": "Csak Sopronban dolgozol?",
+          "a": "Nem. Sopronból dolgozom, de az ország bármely részéről és külföldről is szívesen vállalok munkát. A megbeszélések videóhívásban is mennek, Sopron környékén pedig személyesen is találkozhatunk."
+        }
+      ]
+    },
+    "final": {
+      "title": "Beszéljünk az új weboldaladról",
+      "text": "Írd meg pár mondatban, mire van szükséged, és hamarosan konkrét, fix árú ajánlattal jelentkezem."
+    }
   }
 }

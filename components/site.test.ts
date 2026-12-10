@@ -50,6 +50,7 @@ describe("visibleSubLinks", () => {
     for (const lang of ["hu", "en", "de"] as const) {
       expect(visibleSubLinks(services, lang).map((link) => link.href)).toEqual([
         "/services",
+        "/web-design",
         "/google-ads",
         "/crm",
         "/ai-chatbot",
@@ -60,12 +61,12 @@ describe("visibleSubLinks", () => {
   it("lists each language's regional page for the footer", () => {
     expect(
       visibleSubLinks(services, "hu", { includeFooterOnly: true }).map((link) => link.href)
-    ).toEqual(["/services", "/google-ads", "/crm", "/ai-chatbot", "/sopron"]);
+    ).toEqual(["/services", "/web-design", "/google-ads", "/crm", "/ai-chatbot", "/sopron"]);
     expect(
       visibleSubLinks(services, "de", { includeFooterOnly: true }).map((link) => link.href)
-    ).toEqual(["/services", "/google-ads", "/crm", "/ai-chatbot", "/austria"]);
+    ).toEqual(["/services", "/web-design", "/google-ads", "/crm", "/ai-chatbot", "/austria"]);
     expect(
       visibleSubLinks(services, "en", { includeFooterOnly: true }).map((link) => link.href)
-    ).toEqual(["/services", "/google-ads", "/crm", "/ai-chatbot"]);
+    ).toEqual(["/services", "/web-design", "/google-ads", "/crm", "/ai-chatbot"]);
   });
 });

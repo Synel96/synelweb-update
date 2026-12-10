@@ -24,6 +24,8 @@ export type QuoteCtaLocation =
   | "site_check"
   | "ai_chatbot_hero"
   | "ai_chatbot_final"
+  | "web_design_hero"
+  | "web_design_final"
   | "syna_chat";
 
 export type ContactMethod = "phone" | "email" | "facebook" | "linkedin" | "tiktok";

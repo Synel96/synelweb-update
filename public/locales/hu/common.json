@@ -16,7 +16,8 @@
     "freeBadge": "Ingyenes"
   },
   "footer": {
-    "allRightsReserved": "Minden jog fenntartva."
+    "allRightsReserved": "Minden jog fenntartva.",
+    "socialLinks": "Közösségi profilok"
   },
   "a11y": {
     "skipToContent": "Ugrás a tartalomhoz"

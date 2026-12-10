@@ -23,6 +23,7 @@ import {
   PushDrawerTitle,
   PushDrawerTrigger,
 } from "@/components/ui/push-drawer";
+import { SocialLinks } from "@/components/SocialLinks";
 import { BRAND_NAME, NAV_LINKS, visibleSubLinks } from "./site";
 import { NavDropdown } from "./NavDropdown";
 import { LanguageSwitcher, LanguageSwitcherDropdown } from "./LanguageSwitcher";
@@ -313,6 +314,7 @@ export function Navbar({ menuOpen, onMenuOpenChange }: NavbarProps = {}) {
                     <MailIcon className="size-4 text-(--accent)" aria-hidden="true" />
                     info@synelweb.hu
                   </a>
+                  <SocialLinks location="mobile_drawer" className="mt-2 px-1" />
                 </div>
               </PushDrawerContent>
             </PushDrawer>

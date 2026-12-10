@@ -16,7 +16,8 @@
     "freeBadge": "Free"
   },
   "footer": {
-    "allRightsReserved": "All rights reserved."
+    "allRightsReserved": "All rights reserved.",
+    "socialLinks": "Social profiles"
   },
   "a11y": {
     "skipToContent": "Skip to content"

@@ -16,7 +16,8 @@
     "freeBadge": "Free"
   },
   "footer": {
-    "allRightsReserved": "All rights reserved."
+    "allRightsReserved": "All rights reserved.",
+    "socialLinks": "Social profiles"
   },
   "a11y": {
     "skipToContent": "Skip to content"
@@ -548,7 +549,10 @@
     "closingText": "Right after the first message, you'll get a clearer picture of what your project could look like, how much time it may take, and which solution fits your goals best.",
     "mapShow": "Show the map",
     "mapConsent": "The map is provided by Google, which may set cookies when it loads. It loads only when you click the button.",
-    "mapOpen": "Open in Google Maps"
+    "mapOpen": "Open in Google Maps",
+    "tiktokButton": "TikTok",
+    "tiktokCardText": "Short videos: website tips, AI features and the website checker in action.",
+    "newBadge": "New"
   },
   "technology": {
     "label": "Technology and quality",

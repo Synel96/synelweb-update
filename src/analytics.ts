@@ -26,7 +26,7 @@ export type QuoteCtaLocation =
   | "ai_chatbot_final"
   | "syna_chat";
 
-export type ContactMethod = "phone" | "email" | "facebook" | "linkedin";
+export type ContactMethod = "phone" | "email" | "facebook" | "linkedin" | "tiktok";
 
 type Events = {
   quote_cta_click: { location: QuoteCtaLocation; service?: string };

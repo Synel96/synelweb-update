@@ -3,6 +3,7 @@ import { usePageContext } from "vike-react/usePageContext";
 import { BRAND_NAME, NAV_LINKS, visibleSubLinks } from "./site";
 import { DEFAULT_LANG, type SupportedLang } from "@/src/i18n-config";
 import { localizePath } from "@/src/localizedRoutes";
+import { SocialLinks } from "./SocialLinks";
 
 type FooterProps = {
   brandName?: string;
@@ -31,6 +32,7 @@ export function Footer({ brandName = BRAND_NAME }: FooterProps) {
         >
           {brandName}
         </a>
+        <SocialLinks location="footer" />
         <nav aria-label="Footer links" className="flex flex-wrap items-center justify-center gap-4">
           {visibleNavLinks.map((item) => (
             <a

@@ -23,11 +23,10 @@ const trackContact = (method: ContactMethod, location: string) =>
 import { DEFAULT_LANG, type SupportedLang } from "@/src/i18n-config";
 import { Button } from "@/components/ui/button";
 import { ConversionCtaButton } from "@/components/ConversionCtaButton";
+import { FACEBOOK_HREF, LINKEDIN_HREF, TIKTOK_HREF, TikTokIcon } from "@/components/SocialLinks";
 
 const EMAIL = "info@synelweb.hu";
 const PHONE = "+36303645516";
-const FACEBOOK_HREF = "https://www.facebook.com/profile.php?id=61586963195763";
-const LINKEDIN_HREF = "https://www.linkedin.com/in/szilveszter-nemeth-636689332/";
 const SOPRON_MAP_HREF = "https://www.google.com/maps?q=Sopron&z=14&output=embed";
 // A plain link to Google Maps: opens Google's site, embeds nothing here.
 const SOPRON_MAPS_LINK = "https://www.google.com/maps?q=Sopron";
@@ -197,11 +196,12 @@ export default function Page() {
       </section>
 
       <section className="mx-auto w-full max-w-6xl px-6 pb-16 sm:pb-20" data-reveal>
-        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+        {/* Phone and e-mail side by side, then the three social profiles. */}
+        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-6">
           <a
             href={`tel:${PHONE}`}
             onClick={() => trackContact("phone", "contact_cards")}
-            className="bento-card is-featured fancy-card-lift rounded-2xl p-5"
+            className="bento-card is-featured fancy-card-lift rounded-2xl p-5 lg:col-span-3"
           >
             <div className="flex items-center gap-3 text-(--accent)">
               <PhoneIcon className="size-5" />
@@ -216,7 +216,7 @@ export default function Page() {
           <a
             href={`mailto:${EMAIL}`}
             onClick={() => trackContact("email", "contact_cards")}
-            className="bento-card fancy-card-lift rounded-2xl p-5"
+            className="bento-card fancy-card-lift rounded-2xl p-5 lg:col-span-3"
           >
             <div className="flex items-center gap-3 text-(--accent)">
               <MailIcon className="size-5" />
@@ -233,7 +233,7 @@ export default function Page() {
             onClick={() => trackContact("facebook", "contact_cards")}
             target="_blank"
             rel="noreferrer"
-            className="bento-card fancy-card-lift rounded-2xl p-5"
+            className="bento-card fancy-card-lift rounded-2xl p-5 lg:col-span-2"
           >
             <div className="flex items-center gap-3 text-(--accent)">
               <span className="flex size-5 items-center justify-center rounded-full border border-current text-[0.65rem] leading-none font-bold">
@@ -251,7 +251,7 @@ export default function Page() {
             onClick={() => trackContact("linkedin", "contact_cards")}
             target="_blank"
             rel="noreferrer"
-            className="bento-card fancy-card-lift rounded-2xl p-5"
+            className="bento-card fancy-card-lift rounded-2xl p-5 lg:col-span-2"
           >
             <div className="flex items-center gap-3 text-(--accent)">
               <span className="flex size-5 items-center justify-center rounded-full border border-current text-[0.65rem] leading-none font-bold">
@@ -262,6 +262,25 @@ export default function Page() {
               </span>
             </div>
             <p className="mt-4 text-sm leading-6 text-white/75">{t("contact.linkedinCardText")}</p>
+          </a>
+
+          <a
+            href={TIKTOK_HREF}
+            onClick={() => trackContact("tiktok", "contact_cards")}
+            target="_blank"
+            rel="noreferrer"
+            className="bento-card fancy-card-lift relative rounded-2xl p-5 md:col-span-2 lg:col-span-2"
+          >
+            <span className="absolute top-4 right-4 rounded-full bg-linear-to-r from-(--color-secondary-warm) to-(--accent) px-2.5 py-0.5 text-[0.7rem] font-bold tracking-wide text-[#140814] uppercase shadow-[0_0_16px_rgb(255_0_127/0.45)]">
+              {t("contact.newBadge")}
+            </span>
+            <div className="flex items-center gap-3 text-(--accent)">
+              <TikTokIcon className="size-5" />
+              <span className="text-xs font-semibold tracking-[0.2em] uppercase">
+                {t("contact.tiktokButton")}
+              </span>
+            </div>
+            <p className="mt-4 text-sm leading-6 text-white/75">{t("contact.tiktokCardText")}</p>
           </a>
         </div>
       </section>

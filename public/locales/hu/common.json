@@ -16,7 +16,8 @@
     "freeBadge": "Ingyenes"
   },
   "footer": {
-    "allRightsReserved": "Minden jog fenntartva."
+    "allRightsReserved": "Minden jog fenntartva.",
+    "socialLinks": "Közösségi profilok"
   },
   "a11y": {
     "skipToContent": "Ugrás a tartalomhoz"
@@ -550,7 +551,10 @@
     "closingText": "Már az első üzenet után pontosabb képet kapsz arról, hogyan nézne ki a projekted, mennyi idővel lehet számolni, és milyen megoldás illik legjobban a céljaidhoz.",
     "mapShow": "Térkép megjelenítése",
     "mapConsent": "A térképet a Google szolgáltatja: betöltéskor a Google sütiket helyezhet el. Csak a gombra kattintva töltjük be.",
-    "mapOpen": "Megnyitás a Google Térképen"
+    "mapOpen": "Megnyitás a Google Térképen",
+    "tiktokButton": "TikTok",
+    "tiktokCardText": "Rövid videók: weboldal-tippek, AI-funkciók és a weboldal-ellenőrző a gyakorlatban.",
+    "newBadge": "Új"
   },
   "technology": {
     "label": "Technológia és minőség",

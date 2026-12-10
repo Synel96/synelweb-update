@@ -1755,5 +1755,133 @@
       "title": "Get your own Syna",
       "text": "Tell me what you do and which questions you get most often, and I'll show you how your chatbot would answer them."
     }
+  },
+  "webDesignPage": {
+    "label": "Custom-built, no templates",
+    "title": "Website design for small and medium-sized businesses",
+    "intro": "I build custom, lightning-fast websites and online shops that look great on mobile and that Google likes. No templates: each site is designed around your business, your goals and your visitors.",
+    "introStrong": "A fixed, one-off price from the first call to launch, then monthly hosting and maintenance with no lock-in.",
+    "cta": "Request a quote",
+    "scores": {
+      "label": "synelweb.hu's own Google Lighthouse scores (mobile)",
+      "performance": "Performance",
+      "accessibility": "Accessibility",
+      "bestPractices": "Best practices",
+      "seo": "SEO"
+    },
+    "why": {
+      "label": "Why work with me",
+      "title": "A good website brings in clients, not just looks",
+      "items": {
+        "fast": {
+          "title": "Measurably fast",
+          "text": "Visitors leave slow sites. I build for top scores in Google's own measuring tool, Lighthouse, on mobile too."
+        },
+        "found": {
+          "title": "Found on Google",
+          "text": "SEO from the very first line: clean structure, fast loading, structured data and well-written titles, so search engines understand what you do."
+        },
+        "legal": {
+          "title": "Legally sound",
+          "text": "Privacy policy, legal notice, cookie consent and terms in place, so your site meets the GDPR and local rules."
+        }
+      }
+    },
+    "features": {
+      "label": "What you get",
+      "title": "Everything a working website needs",
+      "items": {
+        "design": {
+          "title": "Custom design",
+          "text": "Designed around your brand, not a template seen a hundred times. I show you the designs live and we refine them together."
+        },
+        "mobile": {
+          "title": "Mobile-first",
+          "text": "Most visitors arrive on a phone, so the site is built for mobile first and looks right on every screen."
+        },
+        "seo": {
+          "title": "Search engine optimisation",
+          "text": "Keywords, meta descriptions, structured data, a sitemap and fast loading: the foundations to build on in Google."
+        },
+        "languages": {
+          "title": "Multilingual",
+          "text": "In English, German and Hungarian as needed, each language optimised for search separately."
+        },
+        "admin": {
+          "title": "Your own admin panel",
+          "text": "Update texts, images and prices yourself. On request, quote requests go straight into the CRM."
+        },
+        "code": {
+          "title": "Modern, secure technology",
+          "text": "Built with fast, modern technology; servers, security updates and backups stay my job after handover."
+        }
+      }
+    },
+    "process": {
+      "label": "How we work",
+      "title": "From the first call to launch",
+      "items": {
+        "talk": {
+          "title": "Consultation",
+          "text": "We talk through your goals, your audience and what you need, in person or on a video call."
+        },
+        "plan": {
+          "title": "Plan and quote",
+          "text": "I draft the site structure and the design and give you a fixed price, with no hidden costs."
+        },
+        "build": {
+          "title": "Development",
+          "text": "I build the site; you can follow the progress all along and ask for changes."
+        },
+        "launch": {
+          "title": "Launch and hosting",
+          "text": "We go live, I set up search engines and analytics, and then I keep the site running."
+        }
+      }
+    },
+    "pricing": {
+      "label": "Pricing",
+      "title": "Transparent, fixed prices",
+      "text": "List prices of the website packages. Your exact price comes in the quote, based on what you need.",
+      "perMonth": "/ month",
+      "maintenanceLine": "Hosting and maintenance – after handover too",
+      "maintenancePrice": "from {{price}} / month",
+      "link": "All services in detail"
+    },
+    "siteCheck": {
+      "label": "Free website check",
+      "title": "Already have a website? See where it stands.",
+      "text": "In half a minute it shows speed, SEO and the legal basics, and Syna, our AI assistant, explains what to fix. You can compare it with a competitor's site too.",
+      "button": "Start the website check"
+    },
+    "faq": {
+      "title": "Frequently asked questions",
+      "items": [
+        {
+          "q": "How much does a website cost?",
+          "a": "You can see the package list prices above and on the services page. Your exact price comes as a fixed amount in the quote, based on your needs, with no hidden costs."
+        },
+        {
+          "q": "Do you use templates?",
+          "a": "No. Every site is designed and built from scratch, so it fits your business exactly and isn't slowed down by unused template code."
+        },
+        {
+          "q": "Who looks after the site once it's finished?",
+          "a": "You can update the content – texts, images, prices – yourself in a simple admin panel. Hosting and maintenance (servers, security updates, backups) stay with me after handover, from {{maintenance}} a month, with no lock-in."
+        },
+        {
+          "q": "Will people find me on Google?",
+          "a": "The SEO basics are part of every site: fast loading, clean structure, structured data and keyword-focused titles. If you need results faster, I also manage Google Ads."
+        },
+        {
+          "q": "Do you only work locally?",
+          "a": "No. I'm based in Sopron, Hungary, and happily take on clients from anywhere in Hungary and abroad. Meetings work over video call, and around Sopron we can also meet in person."
+        }
+      ]
+    },
+    "final": {
+      "title": "Let's talk about your new website",
+      "text": "Tell me in a few sentences what you need, and I'll get back to you soon with a concrete, fixed-price quote."
+    }
   }
 }

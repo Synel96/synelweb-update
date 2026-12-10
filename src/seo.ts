@@ -65,6 +65,11 @@ export const PAGE_SEO: Record<SupportedLang, Record<KnownLogicalPath, SeoEntry>>
       description:
         "Website design services and prices: landing pages, business websites, online shops and Google Ads management – custom-built, fast and SEO-ready.",
     },
+    "/web-design": {
+      title: "Website Design for Small Businesses | SynelWeb",
+      description:
+        "Custom website design for small and medium-sized businesses: fast, mobile-first and SEO-ready, built without templates. Fixed price, no lock-in.",
+    },
     "/google-ads": {
       title: "Google Ads Management for Small Businesses | SynelWeb",
       description:
@@ -127,6 +132,11 @@ export const PAGE_SEO: Record<SupportedLang, Record<KnownLogicalPath, SeoEntry>>
       description:
         "Weboldal készítés árak: landing oldal, céges weboldal, webshop és Google Ads kezelés – egyedi kóddal, gyorsan, keresőoptimalizálással az alapárban.",
     },
+    "/web-design": {
+      title: "Weboldal készítés kisvállalkozásoknak | SynelWeb",
+      description:
+        "Egyedi weboldal készítés kis- és középvállalkozásoknak: villámgyors, mobilbarát, keresőoptimalizált oldal sablonok nélkül. Fix ár, hűségidő nélkül.",
+    },
     "/google-ads": {
       title: "Google Ads kezelés kisvállalkozásoknak | SynelWeb",
       description:
@@ -188,6 +198,11 @@ export const PAGE_SEO: Record<SupportedLang, Record<KnownLogicalPath, SeoEntry>>
       title: "Webdesign Preise & Leistungen | SynelWeb",
       description:
         "Webdesign Preise: Landingpage, Firmenwebsite, Onlineshop und Google-Ads-Betreuung – individuell programmiert, schnell und mit SEO im Grundpreis.",
+    },
+    "/web-design": {
+      title: "Webdesign für kleine Unternehmen | SynelWeb",
+      description:
+        "Individuelles Webdesign für kleine und mittlere Unternehmen: schnell, mobil optimiert und SEO-fertig, ohne Baukasten. Festpreis, keine Mindestlaufzeit.",
     },
     "/google-ads": {
       title: "Google Ads Betreuung für kleine Unternehmen | SynelWeb",

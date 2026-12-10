@@ -1756,5 +1756,133 @@
       "title": "Holen Sie sich Ihre eigene Syna",
       "text": "Schreiben Sie mir, was Sie machen und welche Fragen Sie am häufigsten bekommen, und ich zeige Ihnen, wie Ihr Chatbot sie beantworten würde."
     }
+  },
+  "webDesignPage": {
+    "label": "Individuell entwickelt, ohne Baukasten",
+    "title": "Webdesign für kleine und mittlere Unternehmen",
+    "intro": "Ich entwickle individuelle, blitzschnelle Websites und Onlineshops, die auf dem Handy überzeugen und die Google mag. Keine Vorlagen: Jede Website wird auf Ihr Unternehmen, Ihre Ziele und Ihre Besucher zugeschnitten.",
+    "introStrong": "Ein fester Einmalpreis vom ersten Gespräch bis zum Livegang, danach monatliche Betreuung ohne Mindestlaufzeit.",
+    "cta": "Angebot anfordern",
+    "scores": {
+      "label": "Die eigenen Google-Lighthouse-Werte von synelweb.hu (mobil)",
+      "performance": "Leistung",
+      "accessibility": "Barrierefreiheit",
+      "bestPractices": "Best Practices",
+      "seo": "SEO"
+    },
+    "why": {
+      "label": "Warum mit mir",
+      "title": "Eine gute Website bringt Kunden, nicht nur Optik",
+      "items": {
+        "fast": {
+          "title": "Messbar schnell",
+          "text": "Langsame Seiten verlieren Besucher. Ich baue auf Spitzenwerte in Googles eigenem Messwerkzeug Lighthouse, auch mobil."
+        },
+        "found": {
+          "title": "Bei Google gefunden",
+          "text": "SEO ab der ersten Zeile: saubere Struktur, schnelles Laden, strukturierte Daten und gut formulierte Titel, damit Suchmaschinen verstehen, was Sie anbieten."
+        },
+        "legal": {
+          "title": "Rechtlich sauber",
+          "text": "Datenschutzerklärung, Impressum, Cookie-Einwilligung und AGB an ihrem Platz, damit Ihre Website der DSGVO und den lokalen Vorgaben entspricht."
+        }
+      }
+    },
+    "features": {
+      "label": "Was Sie bekommen",
+      "title": "Alles, was eine funktionierende Website braucht",
+      "items": {
+        "design": {
+          "title": "Individuelles Design",
+          "text": "Auf Ihr Erscheinungsbild zugeschnitten, keine hundertfach gesehene Vorlage. Ich zeige Ihnen die Entwürfe live, und wir verfeinern sie gemeinsam."
+        },
+        "mobile": {
+          "title": "Mobile first",
+          "text": "Die meisten Besucher kommen über das Handy, deshalb wird die Website zuerst für Mobilgeräte gebaut und sieht auf jedem Bildschirm gut aus."
+        },
+        "seo": {
+          "title": "Suchmaschinenoptimierung",
+          "text": "Keywords, Meta-Beschreibungen, strukturierte Daten, Sitemap und schnelle Ladezeiten: die Grundlagen für Google."
+        },
+        "languages": {
+          "title": "Mehrsprachig",
+          "text": "Nach Bedarf auf Deutsch, Englisch und Ungarisch, jede Sprache separat für Suchmaschinen optimiert."
+        },
+        "admin": {
+          "title": "Eigener Admin-Bereich",
+          "text": "Texte, Bilder und Preise können Sie selbst aktualisieren. Auf Wunsch landen Anfragen direkt im CRM."
+        },
+        "code": {
+          "title": "Moderne, sichere Technik",
+          "text": "Mit schneller, moderner Technologie gebaut; Server, Sicherheitsupdates und Backups bleiben auch nach der Übergabe meine Aufgabe."
+        }
+      }
+    },
+    "process": {
+      "label": "So arbeiten wir",
+      "title": "Vom ersten Gespräch bis zum Livegang",
+      "items": {
+        "talk": {
+          "title": "Beratung",
+          "text": "Wir besprechen Ihre Ziele, Ihre Zielgruppe und Ihren Bedarf, persönlich oder per Videocall."
+        },
+        "plan": {
+          "title": "Konzept und Angebot",
+          "text": "Ich erstelle Struktur und Design der Website und nenne Ihnen einen Festpreis ohne versteckte Kosten."
+        },
+        "build": {
+          "title": "Entwicklung",
+          "text": "Ich baue die Website; Sie können den Fortschritt jederzeit verfolgen und Änderungen wünschen."
+        },
+        "launch": {
+          "title": "Livegang und Betreuung",
+          "text": "Wir gehen live, ich richte Suchmaschinen und Analyse ein und kümmere mich danach um den Betrieb."
+        }
+      }
+    },
+    "pricing": {
+      "label": "Preise",
+      "title": "Transparente Festpreise",
+      "text": "Listenpreise der Website-Pakete. Ihren genauen Preis erhalten Sie im Angebot, abgestimmt auf Ihren Bedarf.",
+      "perMonth": "/ Monat",
+      "maintenanceLine": "Hosting und Wartung – auch nach der Übergabe",
+      "maintenancePrice": "ab {{price}} / Monat",
+      "link": "Alle Leistungen im Detail"
+    },
+    "siteCheck": {
+      "label": "Kostenloser Website-Check",
+      "title": "Sie haben schon eine Website? Prüfen Sie, wo sie steht.",
+      "text": "In einer halben Minute zeigt er Geschwindigkeit, SEO und die rechtlichen Grundlagen, und Syna, unsere KI-Assistentin, erklärt, was zu verbessern ist. Sie können auch mit der Website eines Mitbewerbers vergleichen.",
+      "button": "Website-Check starten"
+    },
+    "faq": {
+      "title": "Häufige Fragen",
+      "items": [
+        {
+          "q": "Was kostet eine Website?",
+          "a": "Die Listenpreise der Pakete sehen Sie oben und auf der Leistungsseite. Ihren genauen Preis erhalten Sie als Festbetrag im Angebot, abgestimmt auf Ihren Bedarf, ohne versteckte Kosten."
+        },
+        {
+          "q": "Arbeiten Sie mit Vorlagen?",
+          "a": "Nein. Jede Website wird individuell gestaltet und entwickelt, passt so genau zu Ihrem Unternehmen und wird nicht durch überflüssigen Vorlagen-Code gebremst."
+        },
+        {
+          "q": "Wer betreut die Website nach der Fertigstellung?",
+          "a": "Inhalte – Texte, Bilder, Preise – können Sie selbst in einem einfachen Admin-Bereich ändern. Hosting und Wartung (Server, Sicherheitsupdates, Backups) übernehme ich auch nach der Übergabe, ab {{maintenance}} im Monat, ohne Mindestlaufzeit."
+        },
+        {
+          "q": "Werde ich bei Google gefunden?",
+          "a": "Die SEO-Grundlagen sind Teil jeder Website: schnelles Laden, saubere Struktur, strukturierte Daten und keywordorientierte Titel. Für schnellere Ergebnisse betreue ich auch Google Ads."
+        },
+        {
+          "q": "Arbeiten Sie nur regional?",
+          "a": "Nein. Ich sitze in Sopron, Ungarn, direkt an der österreichischen Grenze, und arbeite gern auch für Kunden aus Österreich und Deutschland. Besprechungen laufen per Videocall, im Burgenland und rund um Sopron auch persönlich."
+        }
+      ]
+    },
+    "final": {
+      "title": "Sprechen wir über Ihre neue Website",
+      "text": "Schreiben Sie mir in ein paar Sätzen, was Sie brauchen, und ich melde mich bald mit einem konkreten Festpreisangebot."
+    }
   }
 }

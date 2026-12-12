@@ -275,6 +275,16 @@
       "permanent": true
     },
     {
+      "source": "/web-design",
+      "destination": "/hu/weboldal-keszites",
+      "permanent": true
+    },
+    {
+      "source": "/web-design/",
+      "destination": "/hu/weboldal-keszites",
+      "permanent": true
+    },
+    {
       "source": "/google-ads",
       "destination": "/hu/google-ads-kezeles",
       "permanent": true

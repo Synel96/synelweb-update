@@ -121,6 +121,7 @@ describe("KNOWN_LOGICAL_PATHS", () => {
       "/",
       "/about",
       "/services",
+      "/web-design",
       "/google-ads",
       "/crm",
       "/ai-chatbot",

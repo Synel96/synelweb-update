@@ -4,6 +4,7 @@ export const KNOWN_LOGICAL_PATHS = [
   "/",
   "/about",
   "/services",
+  "/web-design",
   "/google-ads",
   "/crm",
   "/ai-chatbot",
@@ -27,6 +28,11 @@ const LOCALIZED_SEGMENTS: Record<Exclude<KnownLogicalPath, "/">, Record<Supporte
     en: "services",
     hu: "szolgaltatasok",
     de: "dienstleistungen",
+  },
+  "/web-design": {
+    en: "website-design",
+    hu: "weboldal-keszites",
+    de: "webdesign",
   },
   "/google-ads": {
     en: "google-ads-management",

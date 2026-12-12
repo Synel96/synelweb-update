@@ -36,6 +36,14 @@ export const NAV_LINKS: readonly NavLink[] = [
         label: { hu: "Összes szolgáltatás", en: "All services", de: "Alle Leistungen" },
       },
       {
+        href: "/web-design",
+        label: {
+          hu: "Weboldal készítés",
+          en: "Website design",
+          de: "Webdesign",
+        },
+      },
+      {
         href: "/google-ads",
         label: {
           hu: "Google Ads kezelés",

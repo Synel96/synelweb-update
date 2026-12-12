@@ -133,7 +133,7 @@
           "text": "Texte, Bilder und Preise änderst du selbst über eine einfache Admin-Oberfläche. Server, Sicherheitsupdates und technische Überwachung übernehme ich auch nach der Übergabe."
         }
       },
-      "siteCheckCta": "Teste deine eigene Seite kostenlos"
+      "siteCheckCta": "Kostenlose Website-Analyse: teste deine eigene Seite"
     },
     "process": {
       "label": "So arbeiten wir zusammen",
@@ -383,7 +383,7 @@
     "ctaText": "Wenn du eine ebenso durchdachte, schnelle und SEO-freundliche Website brauchst, besprechen wir gemeinsam deine Anforderungen.",
     "ctaServicesLabel": "Meine Webentwicklungs-Leistungen ansehen →",
     "ctaContactLabel": "Kostenlose Beratung anfordern",
-    "ctaSiteCheckLabel": "Teste deine Website kostenlos →"
+    "ctaSiteCheckLabel": "Kostenlose Website-Analyse →"
   },
   "underDevelopment": {
     "title": "Diese Seite befindet sich in Entwicklung.",
@@ -944,7 +944,9 @@
     },
     "final": {
       "title": "Finden wir heraus, ob sich Anzeigen für dich lohnen",
-      "text": "Schreib mir in ein paar Sätzen, was du machst und wo – ich prüfe die Nachfrage und sage dir ehrlich, ob sich ein Start lohnt."
+      "text": "Schreib mir in ein paar Sätzen, was du machst und wo – ich prüfe die Nachfrage und sage dir ehrlich, ob sich ein Start lohnt.",
+      "siteCheckText": "Bevor du Geld in Anzeigen steckst, prüfe, wie schnell und solide deine Seite ist:",
+      "siteCheckLink": "kostenlose Website-Analyse"
     },
     "hubLink": "Mehr zur Google Ads Betreuung",
     "service": {
@@ -1485,10 +1487,22 @@
         "hosting": "Hosting-Anbieter"
       }
     },
-    "h1": "Kostenloser Website-Check und Speedtest",
+    "h1": "Kostenlose Website-Analyse, SEO-Check und Speedtest",
     "faq": {
       "title": "Häufige Fragen zum Website-Test",
       "items": [
+        {
+          "q": "Was ist der Unterschied zwischen SEO-Check und Speedtest?",
+          "a": "Der Speedtest misst, wie schnell die Seite lädt und nutzbar wird. Der SEO-Check prüft, wie gut Google die Seite versteht: Titel, Beschreibungen, strukturierte Daten, Sitemap und Indexierbarkeit. Der Check erledigt beides in einem Durchgang."
+        },
+        {
+          "q": "Wie lange dauert die Website-Analyse?",
+          "a": "Messung und KI-Zusammenfassung dauern zusammen meist 20–60 Sekunden. Keine Registrierung nötig, und das Ergebnis kannst du als PDF herunterladen."
+        },
+        {
+          "q": "Kann ich meine Seite mit der eines Mitbewerbers vergleichen?",
+          "a": "Ja. Mit der Schaltfläche „Mit Mitbewerber vergleichen“ gibst du zwei Adressen ein. Du bekommst für beide einen technischen Bericht, und die KI erklärt, wo deine Seite vorne liegt, wo die des Mitbewerbers, und welche anhand der Messdaten technisch besser dasteht."
+        },
         {
           "q": "Was ist ein guter Wert?",
           "a": "Google bewertet 90–100 als gut (grün), 50–89 als verbesserungswürdig (orange) und unter 50 als schwach (rot). Viele Baukasten-Seiten erreichen mobil deutlich weniger, daher ist alles über 90 herausragend."
@@ -1592,6 +1606,15 @@
         "tech": "Technische Details",
         "realUsers": "Daten echter Besucher"
       }
+    },
+    "guide": {
+      "title": "Wofür ist eine kostenlose Website-Analyse gut?",
+      "paragraphs": [
+        "Eine Website-Analyse zeigt, was deine Seite bremst: langsames Laden, fehlende SEO-Grundlagen oder rechtliche Lücken. All das kostet Kunden, denn Besucher verlassen langsame Seiten und Google stuft sie herab.",
+        "Der SEO-Check prüft, wie gut Google deine Seite versteht: guter Seitentitel und Beschreibung, H1, strukturierte Daten, Sitemap und ob alle wichtigen Seiten indexierbar sind. Der Speedtest misst mit Google Lighthouse, wie schnell die Seite auf Handy und Desktop lädt und nutzbar wird.",
+        "Syna, unsere KI-Assistentin, fasst die Ergebnisse verständlich zusammen und sagt dir, womit du anfangen solltest. Gibst du auch die Seite eines Mitbewerbers an, siehst du, wo deine Seite vorne liegt und wo seine."
+      ],
+      "webDesign": "Du brauchst eine neue Website? So baue ich schnelle, suchmaschinenfreundliche Seiten →"
     }
   },
   "pageH1": {

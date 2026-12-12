@@ -238,6 +238,15 @@ export default function Page() {
               {t("adsPage.final.title")}
             </h2>
             <p className="mt-3 text-base leading-7 text-white/75">{t("adsPage.final.text")}</p>
+            <p className="mt-3 text-sm leading-6 text-white/65">
+              {t("adsPage.final.siteCheckText")}{" "}
+              <a
+                href={localizePath("/site-check", lang)}
+                className="font-semibold text-(--accent) underline decoration-(--accent)/40 underline-offset-4 transition-colors hover:text-(--primary)"
+              >
+                {t("adsPage.final.siteCheckLink")}
+              </a>
+            </p>
           </div>
           <ConversionCtaButton
             href={quoteHref}

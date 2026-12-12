@@ -132,7 +132,7 @@
           "text": "You can update texts, images and prices yourself in a simple admin interface. I keep looking after the servers, security updates and technical monitoring after the handover."
         }
       },
-      "siteCheckCta": "Test your own site for free"
+      "siteCheckCta": "Free website analysis: test your own site"
     },
     "process": {
       "label": "How we work together",
@@ -382,7 +382,7 @@
     "ctaText": "If you need an equally well thought-out, fast, and SEO-friendly website, let's go over your needs together.",
     "ctaServicesLabel": "See my web development services →",
     "ctaContactLabel": "Request a free consultation",
-    "ctaSiteCheckLabel": "Test your website for free →"
+    "ctaSiteCheckLabel": "Free website analysis →"
   },
   "underDevelopment": {
     "title": "This page is under development.",
@@ -943,7 +943,9 @@
     },
     "final": {
       "title": "Let's see whether ads are worth it for you",
-      "text": "Tell me in a few sentences what you do and where – I'll check search demand and tell you honestly whether it's worth starting."
+      "text": "Tell me in a few sentences what you do and where – I'll check search demand and tell you honestly whether it's worth starting.",
+      "siteCheckText": "Before you spend on ads, check how fast and solid your site is:",
+      "siteCheckLink": "free website analysis"
     },
     "hubLink": "More about Google Ads management",
     "service": {
@@ -1484,10 +1486,22 @@
         "hosting": "hosting provider"
       }
     },
-    "h1": "Free website check and speed test",
+    "h1": "Free website analysis, SEO check and speed test",
     "faq": {
       "title": "Frequently asked questions about the website test",
       "items": [
+        {
+          "q": "What's the difference between an SEO check and a speed test?",
+          "a": "The speed test measures how fast the page loads and becomes usable. The SEO check looks at how well Google understands the page: titles, descriptions, structured data, sitemap and indexability. The checker does both in one run."
+        },
+        {
+          "q": "How long does the website analysis take?",
+          "a": "The measurement and the AI summary together usually take 20–60 seconds. No sign-up needed, and you can download the result as a PDF."
+        },
+        {
+          "q": "Can I compare my site with a competitor's?",
+          "a": "Yes. With the “Compare with a competitor” button you enter two addresses. You get a technical report for both, and the AI explains where your site is ahead, where the competitor's is, and which one is in better technical shape based on the measured data."
+        },
         {
           "q": "What counts as a good score?",
           "a": "Google treats 90–100 as good (green), 50–89 as needing improvement (orange) and below 50 as poor (red). Many template-based sites score far lower on mobile, so anything above 90 is outstanding."
@@ -1591,6 +1605,15 @@
         "tech": "Technical details",
         "realUsers": "Real-visitor data"
       }
+    },
+    "guide": {
+      "title": "What is a free website analysis good for?",
+      "paragraphs": [
+        "A website analysis shows what holds your site back: slow loading, missing SEO basics or legal gaps. They all cost you clients, because visitors leave slow sites and Google ranks them lower.",
+        "The SEO check looks at how well Google understands your site: a good page title and description, an H1, structured data, a sitemap, and whether every important page can be indexed. The speed test uses Google Lighthouse to measure how fast the page loads and becomes usable on mobile and desktop.",
+        "Syna, our AI assistant, sums up the results in plain language and tells you where to start. Add a competitor's site and you'll also see where your site is ahead and where theirs is."
+      ],
+      "webDesign": "Need a new website? See how I build fast, search-friendly sites →"
     }
   },
   "pageH1": {

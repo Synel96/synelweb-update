@@ -174,6 +174,10 @@ export default function Page() {
   // A new result waits to be brought into view until the check is over.
   const revealResult = useRef(false);
 
+  const guideRaw = t("siteCheck.guide.paragraphs", { returnObjects: true }) as unknown;
+  const guideParagraphs = Array.isArray(guideRaw)
+    ? guideRaw.filter((p): p is string => typeof p === "string")
+    : [];
   const faqRaw = t("siteCheck.faq.items", { returnObjects: true }) as unknown;
   const faq = Array.isArray(faqRaw)
     ? (faqRaw as Array<{ q?: unknown; a?: unknown }>).filter(
@@ -1109,6 +1113,25 @@ export default function Page() {
         </ul>
         <p className="mx-auto mt-6 max-w-3xl text-center text-xs leading-5 text-white/50">
           {t("siteCheck.note")}
+        </p>
+      </section>
+
+      <section className="mx-auto w-full max-w-3xl px-6 pb-14 sm:pb-16" data-reveal>
+        <h2 className="text-center text-2xl font-semibold tracking-tight text-balance text-white sm:text-3xl">
+          {t("siteCheck.guide.title")}
+        </h2>
+        <div className="mt-6 space-y-4 text-base leading-7 text-white/78">
+          {guideParagraphs.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </div>
+        <p className="mt-6 text-center">
+          <a
+            href={localizePath("/web-design", lang)}
+            className="text-sm font-semibold text-(--accent) transition-colors hover:text-(--primary)"
+          >
+            {t("siteCheck.guide.webDesign")}
+          </a>
         </p>
       </section>
 

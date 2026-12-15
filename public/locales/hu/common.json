@@ -134,7 +134,7 @@
           "text": "A szövegeket, képeket és árakat egy egyszerű admin felületen magad frissítheted. A szervereket, a biztonsági frissítéseket és a műszaki felügyeletet az átadás után is én viszem."
         }
       },
-      "siteCheckCta": "Mérd le ingyen a saját oldaladat"
+      "siteCheckCta": "Ingyenes weboldal elemzés: mérd le a saját oldalad"
     },
     "process": {
       "label": "Így dolgozunk együtt",
@@ -384,7 +384,7 @@
     "ctaText": "Ha hasonlóan átgondolt, gyors és SEO-barát weboldalra van szükséged, nézzük át közösen az igényeidet.",
     "ctaServicesLabel": "Nézd meg a weboldal készítés szolgáltatásaimat →",
     "ctaContactLabel": "Kérj ingyenes konzultációt",
-    "ctaSiteCheckLabel": "Mérd le ingyen a weboldalad →"
+    "ctaSiteCheckLabel": "Ingyenes weboldal elemzés →"
   },
   "underDevelopment": {
     "title": "Ez az oldal fejlesztés alatt áll.",
@@ -945,7 +945,9 @@
     },
     "final": {
       "title": "Nézzük meg, megéri-e neked a hirdetés",
-      "text": "Írd meg pár mondatban, mivel foglalkozol és hol – megnézem a keresési igényt, és őszintén megmondom, érdemes-e elindulni."
+      "text": "Írd meg pár mondatban, mivel foglalkozol és hol – megnézem a keresési igényt, és őszintén megmondom, érdemes-e elindulni.",
+      "siteCheckText": "Mielőtt hirdetésre költesz, nézd meg, mennyire gyors és jó az oldalad:",
+      "siteCheckLink": "ingyenes weboldal elemzés"
     },
     "hubLink": "Részletek a Google Ads kezelésről",
     "service": {
@@ -1486,10 +1488,22 @@
         "hosting": "tárhelyszolgáltató"
       }
     },
-    "h1": "Ingyenes weboldal-ellenőrzés és sebességteszt",
+    "h1": "Ingyenes weboldal elemzés, SEO elemzés és sebességteszt",
     "faq": {
       "title": "Gyakori kérdések a weboldal-tesztről",
       "items": [
+        {
+          "q": "Mi a különbség a SEO elemzés és a sebességteszt között?",
+          "a": "A sebességteszt azt méri, milyen gyorsan tölt be és válik használhatóvá az oldal. A SEO elemzés azt, mennyire érti a Google az oldalt: címek, leírások, strukturált adatok, sitemap és indexelhetőség. Az ellenőrző a kettőt egy mérésben elvégzi."
+        },
+        {
+          "q": "Mennyi ideig tart a weboldal elemzés?",
+          "a": "A mérés és az AI-összefoglaló együtt általában 20–60 másodperc. Regisztrálni nem kell, és az eredményt PDF-ben is letöltheted."
+        },
+        {
+          "q": "Össze tudom hasonlítani az oldalamat a konkurensemével?",
+          "a": "Igen. Az „Összehasonlítás konkurenssel” gombbal két címet adhatsz meg. Mindkét oldalról kapsz technikai riportot, az AI pedig elmondja, miben jobb a te oldalad, miben a konkurensé, és a mért adatok alapján melyik van technikailag jobb állapotban."
+        },
         {
           "q": "Mi számít jó pontszámnak?",
           "a": "A Google a 90–100 közötti pontszámot tekinti jónak (zöld), az 50–89 közöttit javítandónak (narancs), az 50 alattit gyengének (piros). Sok sablonos oldal mobilon ennél jóval alacsonyabb pontot ér el, ezért a 90 feletti eredmény már kiemelkedő."
@@ -1593,6 +1607,15 @@
         "tech": "Technikai részletek",
         "realUsers": "Valós látogatói adatok"
       }
+    },
+    "guide": {
+      "title": "Mire jó egy ingyenes weboldal elemzés?",
+      "paragraphs": [
+        "Egy weboldal elemzés megmutatja, mi tartja vissza az oldaladat: lassú betöltés, hiányzó SEO-alapok vagy jogi hiányosságok. Ezek mind ügyfelekbe kerülnek, mert a látogatók elmennek a lassú oldalról, a Google pedig hátrébb sorolja.",
+        "A SEO elemzés azt nézi, mennyire érti a Google az oldaladat: van-e jó oldalcím és leírás, H1, strukturált adat, sitemap, és indexelhető-e minden fontos oldal. A sebességteszt a Google Lighthouse-szal méri, milyen gyorsan tölt be és válik használhatóvá az oldal mobilon és asztalin.",
+        "Az eredményt Syna, az AI-asszisztensünk közérthetően összefoglalja, és megmondja, mivel érdemes kezdeni. Ha a konkurensed oldalát is megadod, azt is látod, miben jobb a te oldalad, és miben az övé."
+      ],
+      "webDesign": "Új weboldal kellene? Nézd meg, hogyan készítek gyors, keresőbarát oldalakat →"
     }
   },
   "pageH1": {

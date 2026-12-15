@@ -86,9 +86,9 @@ export const PAGE_SEO: Record<SupportedLang, Record<KnownLogicalPath, SeoEntry>>
         "A custom AI chatbot for your website that answers only about your business, in your voice, and turns questions into enquiries. Try Syna live.",
     },
     "/site-check": {
-      title: "Free Website Test: Lighthouse, SEO, GDPR | SynelWeb",
+      title: "Free Website Analysis & SEO Check – Speed Test | SynelWeb",
       description:
-        "Test your website for free: speed (Google Lighthouse), SEO basics, GDPR and cookies, technical details and mobile snapshots – with a PDF report.",
+        "Free website analysis and SEO check in 30 seconds: Google Lighthouse speed, SEO basics, GDPR and cookies, an AI summary and a competitor comparison – with a PDF report.",
     },
     "/projects": {
       title: "Website Portfolio & Projects | SynelWeb",
@@ -153,9 +153,9 @@ export const PAGE_SEO: Record<SupportedLang, Record<KnownLogicalPath, SeoEntry>>
         "Saját AI asszisztens (AI chatbot) a weboldaladra: csak a vállalkozásod témáiban válaszol, a te hangodon, és ajánlatkérést hoz. Próbáld ki Synát élőben.",
     },
     "/site-check": {
-      title: "Ingyenes weboldal teszt: Lighthouse, SEO, GDPR | SynelWeb",
+      title: "Ingyenes weboldal elemzés és SEO elemzés – sebességteszt | SynelWeb",
       description:
-        "Teszteld ingyen a weboldalad: sebesség (Google Lighthouse), SEO-alapok, GDPR és sütik, technikai részletek és mobil pillanatképek – PDF riporttal.",
+        "Ingyenes weboldal elemzés és SEO elemzés fél perc alatt: Google Lighthouse sebesség, SEO-alapok, GDPR és sütik, AI-összefoglaló és konkurens-összehasonlítás, PDF riporttal.",
     },
     "/projects": {
       title: "Weboldal referenciák és projektek | SynelWeb",
@@ -220,9 +220,9 @@ export const PAGE_SEO: Record<SupportedLang, Record<KnownLogicalPath, SeoEntry>>
         "Ein individueller KI-Chatbot für Ihre Website: antwortet nur zu Ihrem Unternehmen, in Ihrem Ton, und macht aus Fragen Anfragen. Testen Sie Syna live.",
     },
     "/site-check": {
-      title: "Kostenloser Website-Test: Lighthouse, SEO, DSGVO | SynelWeb",
+      title: "Kostenlose Website-Analyse & SEO-Check – Speedtest | SynelWeb",
       description:
-        "Teste deine Website kostenlos: Speed (Google Lighthouse), SEO-Grundlagen, DSGVO und Cookies, technische Details und mobile Momentaufnahmen – mit PDF-Bericht.",
+        "Kostenlose Website-Analyse und SEO-Check in 30 Sekunden: Google-Lighthouse-Speed, SEO-Grundlagen, DSGVO und Cookies, KI-Zusammenfassung und Mitbewerber-Vergleich – mit PDF-Bericht.",
     },
     "/projects": {
       title: "Webdesign Referenzen & Projekte | SynelWeb",

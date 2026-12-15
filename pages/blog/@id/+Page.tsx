@@ -407,7 +407,7 @@ export default function Page() {
             {translateWithFallback(
               t,
               "blogDetail.ctaSiteCheckLabel",
-              "Mérd le ingyen a weboldalad →"
+              "Ingyenes weboldal elemzés →"
             )}
           </a>
         </div>

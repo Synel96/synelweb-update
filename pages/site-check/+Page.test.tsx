@@ -426,13 +426,16 @@ describe("site check page", () => {
     const { container } = await renderWithI18n(<Page />);
 
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-      "Ingyenes weboldal-ellenőrzés és sebességteszt"
+      "Ingyenes weboldal elemzés, SEO elemzés és sebességteszt"
     );
     expect(screen.getByText("Mi számít jó pontszámnak?")).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: "Mire jó egy ingyenes weboldal elemzés?" })
+    ).toBeInTheDocument();
     const faqJsonLd = Array.from(container.querySelectorAll('script[type="application/ld+json"]'))
       .map((el) => JSON.parse(el.textContent ?? "{}"))
       .find((data) => data["@type"] === "FAQPage");
-    expect(faqJsonLd.mainEntity).toHaveLength(6);
+    expect(faqJsonLd.mainEntity).toHaveLength(9);
   });
 
   describe("comparing with a competitor", () => {

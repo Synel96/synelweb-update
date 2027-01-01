@@ -155,6 +155,16 @@
       "permanent": true
     },
     {
+      "source": "/projektek/:slug",
+      "destination": "/hu/projektek/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/projects/:slug",
+      "destination": "/hu/projektek/:slug",
+      "permanent": true
+    },
+    {
       "source": "/rolam",
       "destination": "/hu/rolam",
       "permanent": true

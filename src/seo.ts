@@ -352,6 +352,17 @@ export function toMetaDescription(text: string): string {
   return `${base.replace(/[\s,;:–-]+$/, "")}…`;
 }
 
+// A project page's title: "Alphadent – weboldal referencia | SynelWeb".
+const PROJECT_TITLE_SUFFIX: Record<SupportedLang, string> = {
+  hu: "weboldal referencia",
+  en: "website case study",
+  de: "Website-Referenz",
+};
+
+export function toProjectTitle(name: string, lang: SupportedLang): string {
+  return toPostTitle(`${name} – ${PROJECT_TITLE_SUFFIX[lang]}`);
+}
+
 // Longer than this and the brand would be cut off in a search result anyway.
 const TITLE_WITH_BRAND_MAX = 65;
 

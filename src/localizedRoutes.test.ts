@@ -169,3 +169,21 @@ describe("regional landing pages", () => {
     );
   });
 });
+
+describe("pages below a localized page", () => {
+  it("localizes the parent segment and keeps the rest", () => {
+    expect(localizePath("/projects/alphadent", "hu")).toBe("/hu/projektek/alphadent");
+    expect(localizePath("/projects/alphadent", "de")).toBe("/de/projekte/alphadent");
+    expect(localizePath("/projects/alphadent", "en")).toBe("/en/projects/alphadent");
+    expect(localizePath("/blog/egy-poszt", "hu")).toBe("/hu/blog/egy-poszt");
+  });
+
+  it("maps them back to the logical path", () => {
+    expect(toLogicalPath("/projektek/alphadent", "hu")).toBe("/projects/alphadent");
+    expect(toLogicalPath("/projekte/alphadent", "de")).toBe("/projects/alphadent");
+    expect(resolveLanguageAndLogicalPath("/hu/projektek/alphadent").logicalPath).toBe(
+      "/projects/alphadent"
+    );
+    expect(localizePath("/hu/projektek/alphadent", "de")).toBe("/de/projekte/alphadent");
+  });
+});

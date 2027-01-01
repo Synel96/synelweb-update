@@ -323,7 +323,20 @@
       "contactAriaLabel": "Ajánlatkérés indítása",
       "servicesLabel": "Szolgáltatások és árak →"
     },
-    "ownProject": "Saját fejlesztés"
+    "ownProject": "Saját fejlesztés",
+    "moreInfo": "Több infó",
+    "moreInfoAria": "{{name}} – részletek",
+    "lighthouseAverage": "Lighthouse átlag",
+    "detail": {
+      "back": "Összes projekt",
+      "eyebrow": "Projekt",
+      "aboutTitle": "A projektről",
+      "scoresNote": "Google Lighthouse mérés mobilon és asztali gépen.",
+      "notFound": "Ez a projekt nem található.",
+      "previous": "Előző projekt",
+      "next": "Következő projekt",
+      "titleSuffix": "projekt"
+    }
   },
   "blogPage": {
     "label": "Blog",

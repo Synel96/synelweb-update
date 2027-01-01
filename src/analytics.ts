@@ -26,6 +26,7 @@ export type QuoteCtaLocation =
   | "ai_chatbot_final"
   | "web_design_hero"
   | "web_design_final"
+  | "project_detail"
   | "syna_chat";
 
 export type ContactMethod = "phone" | "email" | "facebook" | "linkedin" | "tiktok";
@@ -54,6 +55,8 @@ type Events = {
   syna_question: { result: "reply" | "failed" | "busy" | "too_long" };
   quote_form_submit: { mode: string; service: string; result: "success" | "error" | "throttled" };
   contact_click: { method: ContactMethod; location: string };
+  // Which project a visitor opened, and where: its own page or the live site.
+  project_click: { project: string; target: "detail" | "live"; location: string };
 };
 
 export type AnalyticsEvent = keyof Events;

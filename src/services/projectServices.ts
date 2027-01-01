@@ -22,8 +22,11 @@ type ProjectStackItem = {
 type ApiProject = {
   id: string | number;
   name: string;
+  slug?: string;
   stack?: ProjectStackItem[];
   description?: LocalizedText;
+  // The project page's long text, in Markdown (may be empty).
+  details?: LocalizedText;
   lighthouseMobile?: ScoreItem[];
   lighthouseDesktop?: ScoreItem[];
   liveUrl?: string;
@@ -42,9 +45,14 @@ type ApiProject = {
 
 export type Project = {
   id: string;
+  // Address of the project's own page (/projects/<slug>), from its name.
+  slug: string;
   name: string;
   stack: ProjectStackItem[];
+  // Short text for the projects list.
   description: string;
+  // Long Markdown text for the project's own page; "" when there is none.
+  details: string;
   mobileScores: ScoreItem[];
   desktopScores: ScoreItem[];
   liveUrl: string;
@@ -54,6 +62,30 @@ export type Project = {
   // SynelWeb's own project rather than client work (set in the admin).
   isOwnProject: boolean;
 };
+
+// "Craft & Bean template demo" → "craft-bean-template-demo"; accents are
+// dropped (ő → o) so the address stays plain ASCII.
+export function projectSlug(name: string, id: string): string {
+  const slug = name
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+  return slug || id;
+}
+
+// The opening sentences of a description, cut at a sentence end (or a word)
+// near `max` characters, for the project list.
+export function projectExcerpt(description: string, max = 180): string {
+  const clean = description.replace(/\s+/g, " ").trim();
+  if (clean.length <= max) return clean;
+  const cut = clean.slice(0, max);
+  const sentenceEnd = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf("! "), cut.lastIndexOf("? "));
+  if (sentenceEnd > max / 2) return cut.slice(0, sentenceEnd + 1);
+  const lastSpace = cut.lastIndexOf(" ");
+  return `${cut.slice(0, lastSpace > 0 ? lastSpace : max).replace(/[\s,;:–-]+$/, "")}…`;
+}
 
 const PROJECTS_ENDPOINT = `${resolveApiBaseUrl()}/api/projects/`;
 
@@ -117,9 +149,11 @@ export async function getProjects(lang: AppLang): Promise<Project[]> {
       const images = resolveProjectImages(item);
       return {
         id: String(item.id),
+        slug: item.slug?.trim() || projectSlug(item.name, String(item.id)),
         name: item.name,
         stack: Array.isArray(item.stack) ? item.stack : [],
         description: pickLocalized(item.description, lang),
+        details: pickLocalized(item.details, lang),
         mobileScores: Array.isArray(item.lighthouseMobile) ? item.lighthouseMobile : [],
         desktopScores: Array.isArray(item.lighthouseDesktop) ? item.lighthouseDesktop : [],
         liveUrl: (item.liveUrl || "").trim(),

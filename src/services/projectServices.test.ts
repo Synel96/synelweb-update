@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { getProjects } from "./projectServices";
+import { getProjects, projectExcerpt, projectSlug } from "./projectServices";
 
 function mockFetchOnce(body: unknown, ok = true) {
   vi.stubGlobal(
@@ -106,5 +106,38 @@ describe("getProjects", () => {
     ]);
     const projects = await getProjects("en");
     expect(projects.map((p) => p.name)).toEqual(["Newest", "Middle", "Oldest"]);
+  });
+});
+
+describe("project page fields", () => {
+  it("uses the backend slug, or makes one from the name", async () => {
+    mockFetchOnce([
+      { id: 1, name: "Alphadent", slug: "alphadent" },
+      { id: 2, name: "Craft & Bean – Kávézó" },
+    ]);
+    const projects = await getProjects("hu");
+    expect(projects.map((p) => p.slug)).toEqual(["craft-bean-kavezo", "alphadent"]);
+  });
+
+  it("reads the long Markdown text per language", async () => {
+    mockFetchOnce([{ id: 1, name: "P", details: { hu: "## Feladat\n\nSzöveg", en: "", de: "" } }]);
+    expect((await getProjects("hu"))[0].details).toBe("## Feladat\n\nSzöveg");
+  });
+});
+
+describe("projectExcerpt", () => {
+  it("keeps a short text as it is", () => {
+    expect(projectExcerpt("Rövid leírás.")).toBe("Rövid leírás.");
+  });
+
+  it("cuts a long text at a sentence end", () => {
+    const text = `${"Első mondat, ami elég hosszú ahhoz, hogy számítson".repeat(2)}. Második mondat ${"x ".repeat(80)}`;
+    expect(projectExcerpt(text)).toMatch(/számítson\.$/);
+  });
+});
+
+describe("projectSlug", () => {
+  it("falls back to the id for a name without letters", () => {
+    expect(projectSlug("???", "7")).toBe("7");
   });
 });

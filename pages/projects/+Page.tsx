@@ -1,14 +1,13 @@
-import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { usePageContext } from "vike-react/usePageContext";
 import { ConversionCtaButton } from "@/components/ConversionCtaButton";
-import { ProjectShowcaseCard } from "@/components/ProjectShowcaseCard";
+import { ProjectListCard } from "@/components/ProjectListCard";
 import { DEFAULT_LANG, type SupportedLang } from "@/src/i18n-config";
 import { localizePath } from "@/src/localizedRoutes";
 import { quoteFormHref } from "@/src/quoteForm";
 import { trackEvent } from "@/src/analytics";
-import type { Project } from "@/src/services/projectServices";
-import { isTechnologyLogoName, type TechnologyLogoName } from "@/components/TechnologyLogo";
+import { projectExcerpt, type Project } from "@/src/services/projectServices";
+import { averageScore, knownStack } from "@/src/projectDisplay";
 
 type Data = {
   projects: Project[];
@@ -20,16 +19,6 @@ export default function Page() {
   const pageContext = usePageContext() as { data?: Data; lang?: SupportedLang };
   const { projects = [], fetchError = true } = pageContext.data ?? {};
   const lang = pageContext.lang ?? DEFAULT_LANG;
-
-  const scoreLabelMap = useMemo(
-    () => ({
-      performance: t("homeFlow.projects.scoreLabels.performance"),
-      accessibility: t("homeFlow.projects.scoreLabels.accessibility"),
-      bestPractices: t("homeFlow.projects.scoreLabels.bestPractices"),
-      seo: t("homeFlow.projects.scoreLabels.seo"),
-    }),
-    [t]
-  );
 
   return (
     <>
@@ -55,43 +44,37 @@ export default function Page() {
             </p>
           </div>
         ) : (
-          <div className="space-y-6" data-reveal>
+          <div className="grid gap-6 md:grid-cols-2" data-reveal>
             {projects.map((project, projectIndex) => (
-              <ProjectShowcaseCard
+              <ProjectListCard
                 key={project.id}
-                title={project.name}
-                headingLevel="h2"
-                previewImage={project.previewImage}
-                otherImages={project.otherImages}
-                prioritizeImage={projectIndex === 0}
-                description={project.description}
-                expandLabel={t("projectsPage.expandDescription")}
-                collapseLabel={t("projectsPage.collapseDescription")}
-                stackTitle={t("homeFlow.projects.stackLabel")}
-                stack={project.stack
-                  .filter((item): item is { name: string; logo: TechnologyLogoName } =>
-                    isTechnologyLogoName(item.logo)
-                  )
-                  .map((item) => ({
-                    name: item.name,
-                    logo: item.logo,
-                  }))}
-                scoresTitle={t("homeFlow.projects.lighthouseTitle")}
-                scoresExpandLabel={t("projectsPage.expandScores")}
-                scoresCollapseLabel={t("projectsPage.collapseScores")}
-                mobileScoresLabel={t("homeFlow.projects.scoreGroups.mobile")}
-                desktopScoresLabel={t("homeFlow.projects.scoreGroups.desktop")}
-                mobileScores={project.mobileScores.map((item) => ({
-                  label: scoreLabelMap[item.label as keyof typeof scoreLabelMap] ?? item.label,
-                  value: item.value,
-                }))}
-                desktopScores={project.desktopScores.map((item) => ({
-                  label: scoreLabelMap[item.label as keyof typeof scoreLabelMap] ?? item.label,
-                  value: item.value,
-                }))}
+                name={project.name}
+                image={project.previewImage}
+                prioritizeImage={projectIndex < 2}
+                excerpt={projectExcerpt(project.description)}
+                stack={knownStack(project.stack)}
+                averageScore={averageScore([...project.mobileScores, ...project.desktopScores])}
+                averageScoreLabel={t("projectsPage.lighthouseAverage")}
+                detailHref={localizePath(`/projects/${project.slug}`, lang)}
+                detailLabel={t("projectsPage.moreInfo")}
+                detailAriaLabel={t("projectsPage.moreInfoAria", { name: project.name })}
                 liveHref={project.liveUrl}
                 liveLabel={t("homeFlow.projects.liveCta")}
                 ownProjectLabel={project.isOwnProject ? t("projectsPage.ownProject") : undefined}
+                onDetailClick={() =>
+                  trackEvent("project_click", {
+                    project: project.slug,
+                    target: "detail",
+                    location: "projects",
+                  })
+                }
+                onLiveClick={() =>
+                  trackEvent("project_click", {
+                    project: project.slug,
+                    target: "live",
+                    location: "projects",
+                  })
+                }
               />
             ))}
           </div>

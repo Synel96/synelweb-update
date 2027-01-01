@@ -70,7 +70,43 @@ function resolveApiBaseUrl() {
 function localizePath(logicalPath, lang) {
   if (logicalPath === "/") return `/${lang}/`;
   const segment = LOCALIZED_SEGMENTS[logicalPath]?.[lang];
-  return segment ? `/${lang}/${segment}` : `/${lang}${logicalPath}`;
+  if (segment) return `/${lang}/${segment}`;
+  // A page below a localized one (/projects/<slug>) takes the parent's
+  // localized segment, like src/localizedRoutes.ts.
+  const nested = /^(\/[^/]+)(\/.+)$/.exec(logicalPath);
+  const parent = nested ? LOCALIZED_SEGMENTS[nested[1]]?.[lang] : null;
+  return parent ? `/${lang}/${parent}${nested[2]}` : `/${lang}${logicalPath}`;
+}
+
+// Each active project's slug (its own page, in every language). Like the
+// site, a project without a slug gets one from its name.
+async function fetchProjectSlugs() {
+  try {
+    const response = await fetch(`${resolveApiBaseUrl()}/api/projects/`, {
+      headers: { "Accept-Language": DEFAULT_LANG },
+      signal: AbortSignal.timeout(10000),
+    });
+    if (!response.ok) return [];
+    const data = await response.json();
+    if (!Array.isArray(data)) return [];
+    return data
+      .filter((item) => item?.isActive !== false)
+      .map((item) => {
+        const slug = typeof item?.slug === "string" ? item.slug.trim() : "";
+        if (slug) return slug;
+        const fromName = String(item?.name ?? "")
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, "-")
+          .replace(/^-+|-+$/g, "");
+        return fromName || String(item?.id ?? "");
+      })
+      .filter(Boolean);
+  } catch {
+    // Keep the build resilient; the next build adds them.
+    return [];
+  }
 }
 
 // A "group" is one logical page's set of per-language URLs — each entry in
@@ -127,6 +163,9 @@ async function buildEntries() {
   }
 
   const blogPosts = await fetchBlogPosts();
+  for (const slug of await fetchProjectSlugs()) {
+    addLocalizedGroup(groups, `/projects/${encodeURIComponent(slug)}`);
+  }
 
   const seen = new Set();
   const entries = [];

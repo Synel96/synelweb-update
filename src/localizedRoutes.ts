@@ -116,6 +116,12 @@ export function isBlogPostLogicalPath(path: string): boolean {
   return /^\/blog\/[^/]+$/.test(path);
 }
 
+// A project's own page (/projects/<slug>), shown under the localized
+// projects segment (/hu/projektek/<slug>).
+export function isProjectDetailLogicalPath(path: string): boolean {
+  return /^\/projects\/[^/]+$/.test(path);
+}
+
 // Never matches a page, so a regional page asked for in the wrong language
 // (e.g. /en/sopron) is a 404 instead of the page in the wrong language.
 const UNAVAILABLE_LOGICAL_PATH = "/__unavailable";
@@ -161,6 +167,16 @@ export function localizePath(path: string, lang: SupportedLang): string {
     return `/${lang}/${localizedSegment[lang]}`;
   }
 
+  // A page below a localized one (/projects/<slug>) keeps its own part and
+  // takes the parent's localized segment.
+  const nested = /^(\/[^/]+)(\/.+)$/.exec(normalizedPath);
+  const parentSegment = nested
+    ? LOCALIZED_SEGMENTS[nested[1] as Exclude<KnownLogicalPath, "/">]
+    : undefined;
+  if (nested && parentSegment) {
+    return `/${lang}/${parentSegment[lang]}${nested[2]}`;
+  }
+
   return `/${lang}${normalizedPath}`;
 }
 
@@ -176,7 +192,11 @@ export function toLogicalPath(path: string, lang: SupportedLang) {
     if (regional.lang === lang && regional.segment === slug) return logicalPath;
   }
   if (isRegionalLogicalPath(normalizedPath)) return UNAVAILABLE_LOGICAL_PATH;
-  return LOGICAL_BY_SEGMENT[lang][slug] ?? normalizedPath;
+  const direct = LOGICAL_BY_SEGMENT[lang][slug];
+  if (direct) return direct;
+  const [first, ...rest] = slug.split("/");
+  const parent = rest.length ? LOGICAL_BY_SEGMENT[lang][first] : undefined;
+  return parent ? `${parent}/${rest.join("/")}` : normalizedPath;
 }
 
 export function resolveLanguageAndLogicalPath(pathname: string) {

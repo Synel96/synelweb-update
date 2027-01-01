@@ -3,7 +3,7 @@
 import "./Layout.css";
 import { usePageContext } from "vike-react/usePageContext";
 import { SITE_URL } from "../components/site";
-import { buildMeta, toMetaDescription, toPostTitle } from "../src/seo";
+import { buildMeta, toMetaDescription, toPostTitle, toProjectTitle } from "../src/seo";
 import { DEFAULT_LANG, type SupportedLang } from "../src/i18n-config";
 import {
   BLOG_POST_LANG,
@@ -35,6 +35,12 @@ type BlogDetailData = {
     language?: SupportedLang;
     translations?: SupportedLang[];
   } | null;
+  // A project's own page (pages/projects/@slug).
+  project?: {
+    name?: string;
+    description?: string;
+    previewImage?: string;
+  } | null;
 };
 
 function toAbsoluteUrl(url: string): string {
@@ -62,14 +68,26 @@ export function Head() {
   const postPreviewImage = pageContext.data?.post?.previewImageUrl?.trim() ?? "";
   const postCreatedAt = pageContext.data?.post?.createdAt?.trim() ?? "";
   const postUpdatedAt = pageContext.data?.post?.updatedAt?.trim() ?? "";
+  const project = pageContext.data?.project ?? null;
+  const projectName = project?.name?.trim() ?? "";
+  const projectDescription = project?.description?.trim() ?? "";
+  const projectImage = project?.previewImage?.trim() ?? "";
   const resolvedPostImage = postPreviewImage
     ? toAbsoluteUrl(withCloudinaryAutoParams(postPreviewImage))
-    : "";
+    : projectImage
+      ? toAbsoluteUrl(withCloudinaryAutoParams(projectImage))
+      : "";
+  const pageTitle = postTitle
+    ? toPostTitle(postTitle)
+    : projectName
+      ? toProjectTitle(projectName, lang)
+      : null;
+  const pageDescription = postDescription || projectDescription;
   const meta = buildMeta({
     pathname: pageContext.urlPathname,
     lang,
-    title: postTitle ? toPostTitle(postTitle) : null,
-    description: postDescription ? toMetaDescription(postDescription) : null,
+    title: pageTitle,
+    description: pageDescription ? toMetaDescription(pageDescription) : null,
     image: resolvedPostImage || null,
     postLangs: pageContext.data?.post?.translations ?? null,
   });
@@ -91,6 +109,15 @@ export function Head() {
         url: new URL(localizePath("/blog", lang), SITE_URL).toString(),
       },
       { name: postTitle, url: meta.canonicalUrl },
+    ];
+  } else if (projectName && logicalPath.startsWith("/projects/")) {
+    breadcrumbItems = [
+      homeItem,
+      {
+        name: BREADCRUMB_LABELS[lang]["/projects"],
+        url: new URL(localizePath("/projects", lang), SITE_URL).toString(),
+      },
+      { name: projectName, url: meta.canonicalUrl },
     ];
   } else if (isRegionalLogicalPath(logicalPath)) {
     breadcrumbItems = [

@@ -1,6 +1,6 @@
 import type { SupportedLang } from "../src/i18n-config";
 import { DEFAULT_LANG } from "../src/i18n-config";
-import { getSeoEntry, toPostTitle } from "../src/seo";
+import { getSeoEntry, toPostTitle, toProjectTitle } from "../src/seo";
 
 export default function title(pageContext: {
   urlPathname: string;
@@ -9,6 +9,7 @@ export default function title(pageContext: {
     post?: {
       title?: string;
     } | null;
+    project?: { name?: string } | null;
   };
 }) {
   const lang = pageContext.lang ?? DEFAULT_LANG;
@@ -16,6 +17,11 @@ export default function title(pageContext: {
 
   if (blogPostTitle) {
     return toPostTitle(blogPostTitle);
+  }
+
+  const projectName = pageContext.data?.project?.name?.trim();
+  if (projectName) {
+    return toProjectTitle(projectName, lang);
   }
 
   return getSeoEntry(pageContext.urlPathname, lang).title;

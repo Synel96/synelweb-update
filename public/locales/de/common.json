@@ -322,7 +322,20 @@
       "contactAriaLabel": "Angebotsanfrage starten",
       "servicesLabel": "Leistungen & Preise →"
     },
-    "ownProject": "Eigenes Projekt"
+    "ownProject": "Eigenes Projekt",
+    "moreInfo": "Mehr Infos",
+    "moreInfoAria": "{{name}} – Details",
+    "lighthouseAverage": "Lighthouse-Durchschnitt",
+    "detail": {
+      "back": "Alle Projekte",
+      "eyebrow": "Projekt",
+      "aboutTitle": "Über das Projekt",
+      "scoresNote": "Google-Lighthouse-Messung auf Mobilgeräten und Desktop.",
+      "notFound": "Dieses Projekt wurde nicht gefunden.",
+      "previous": "Vorheriges Projekt",
+      "next": "Nächstes Projekt",
+      "titleSuffix": "Projekt"
+    }
   },
   "blogPage": {
     "label": "Blog",

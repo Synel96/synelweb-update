@@ -321,7 +321,20 @@
       "contactAriaLabel": "Start quote request",
       "servicesLabel": "Services & pricing →"
     },
-    "ownProject": "Own project"
+    "ownProject": "Own project",
+    "moreInfo": "More info",
+    "moreInfoAria": "{{name}} – details",
+    "lighthouseAverage": "Lighthouse average",
+    "detail": {
+      "back": "All projects",
+      "eyebrow": "Project",
+      "aboutTitle": "About the project",
+      "scoresNote": "Google Lighthouse results on mobile and desktop.",
+      "notFound": "This project could not be found.",
+      "previous": "Previous project",
+      "next": "Next project",
+      "titleSuffix": "project"
+    }
   },
   "blogPage": {
     "label": "Blog",

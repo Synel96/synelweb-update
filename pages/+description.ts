@@ -9,6 +9,7 @@ export default function description(pageContext: {
     post?: {
       description?: string;
     } | null;
+    project?: { description?: string } | null;
   };
 }) {
   const lang = pageContext.lang ?? DEFAULT_LANG;
@@ -16,6 +17,11 @@ export default function description(pageContext: {
 
   if (blogPostDescription) {
     return toMetaDescription(blogPostDescription);
+  }
+
+  const projectDescription = pageContext.data?.project?.description?.trim();
+  if (projectDescription) {
+    return toMetaDescription(projectDescription);
   }
 
   return getSeoEntry(pageContext.urlPathname, lang).description;

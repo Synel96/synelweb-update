@@ -64,6 +64,27 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://synelweb.hu/hu/szolgaltatasok" />
   </url>
   <url>
+    <loc>https://synelweb.hu/hu/weboldal-keszites</loc>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://synelweb.hu/hu/weboldal-keszites" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://synelweb.hu/en/website-design" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://synelweb.hu/de/webdesign" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://synelweb.hu/hu/weboldal-keszites" />
+  </url>
+  <url>
+    <loc>https://synelweb.hu/en/website-design</loc>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://synelweb.hu/hu/weboldal-keszites" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://synelweb.hu/en/website-design" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://synelweb.hu/de/webdesign" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://synelweb.hu/hu/weboldal-keszites" />
+  </url>
+  <url>
+    <loc>https://synelweb.hu/de/webdesign</loc>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://synelweb.hu/hu/weboldal-keszites" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://synelweb.hu/en/website-design" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://synelweb.hu/de/webdesign" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://synelweb.hu/hu/weboldal-keszites" />
+  </url>
+  <url>
     <loc>https://synelweb.hu/hu/google-ads-kezeles</loc>
     <xhtml:link rel="alternate" hreflang="hu" href="https://synelweb.hu/hu/google-ads-kezeles" />
     <xhtml:link rel="alternate" hreflang="en" href="https://synelweb.hu/en/google-ads-management" />
@@ -104,6 +125,27 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://synelweb.hu/en/crm-system" />
     <xhtml:link rel="alternate" hreflang="de" href="https://synelweb.hu/de/crm-system" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://synelweb.hu/hu/crm-rendszer" />
+  </url>
+  <url>
+    <loc>https://synelweb.hu/hu/ai-chatbot-fejlesztes</loc>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://synelweb.hu/hu/ai-chatbot-fejlesztes" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://synelweb.hu/en/ai-chatbot-development" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://synelweb.hu/de/ki-chatbot-entwicklung" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://synelweb.hu/hu/ai-chatbot-fejlesztes" />
+  </url>
+  <url>
+    <loc>https://synelweb.hu/en/ai-chatbot-development</loc>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://synelweb.hu/hu/ai-chatbot-fejlesztes" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://synelweb.hu/en/ai-chatbot-development" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://synelweb.hu/de/ki-chatbot-entwicklung" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://synelweb.hu/hu/ai-chatbot-fejlesztes" />
+  </url>
+  <url>
+    <loc>https://synelweb.hu/de/ki-chatbot-entwicklung</loc>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://synelweb.hu/hu/ai-chatbot-fejlesztes" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://synelweb.hu/en/ai-chatbot-development" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://synelweb.hu/de/ki-chatbot-entwicklung" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://synelweb.hu/hu/ai-chatbot-fejlesztes" />
   </url>
   <url>
     <loc>https://synelweb.hu/hu/weboldal-ellenorzes</loc>
@@ -232,12 +274,101 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://synelweb.hu/hu/kapcsolat" />
   </url>
   <url>
+    <loc>https://synelweb.hu/hu/projektek/merengo</loc>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://synelweb.hu/hu/projektek/merengo" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://synelweb.hu/en/projects/merengo" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://synelweb.hu/de/projekte/merengo" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://synelweb.hu/hu/projektek/merengo" />
+  </url>
+  <url>
+    <loc>https://synelweb.hu/en/projects/merengo</loc>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://synelweb.hu/hu/projektek/merengo" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://synelweb.hu/en/projects/merengo" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://synelweb.hu/de/projekte/merengo" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://synelweb.hu/hu/projektek/merengo" />
+  </url>
+  <url>
+    <loc>https://synelweb.hu/de/projekte/merengo</loc>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://synelweb.hu/hu/projektek/merengo" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://synelweb.hu/en/projects/merengo" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://synelweb.hu/de/projekte/merengo" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://synelweb.hu/hu/projektek/merengo" />
+  </url>
+  <url>
+    <loc>https://synelweb.hu/hu/projektek/alphadent</loc>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://synelweb.hu/hu/projektek/alphadent" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://synelweb.hu/en/projects/alphadent" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://synelweb.hu/de/projekte/alphadent" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://synelweb.hu/hu/projektek/alphadent" />
+  </url>
+  <url>
+    <loc>https://synelweb.hu/en/projects/alphadent</loc>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://synelweb.hu/hu/projektek/alphadent" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://synelweb.hu/en/projects/alphadent" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://synelweb.hu/de/projekte/alphadent" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://synelweb.hu/hu/projektek/alphadent" />
+  </url>
+  <url>
+    <loc>https://synelweb.hu/de/projekte/alphadent</loc>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://synelweb.hu/hu/projektek/alphadent" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://synelweb.hu/en/projects/alphadent" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://synelweb.hu/de/projekte/alphadent" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://synelweb.hu/hu/projektek/alphadent" />
+  </url>
+  <url>
+    <loc>https://synelweb.hu/hu/projektek/craft-bean-template-demo</loc>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://synelweb.hu/hu/projektek/craft-bean-template-demo" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://synelweb.hu/en/projects/craft-bean-template-demo" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://synelweb.hu/de/projekte/craft-bean-template-demo" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://synelweb.hu/hu/projektek/craft-bean-template-demo" />
+  </url>
+  <url>
+    <loc>https://synelweb.hu/en/projects/craft-bean-template-demo</loc>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://synelweb.hu/hu/projektek/craft-bean-template-demo" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://synelweb.hu/en/projects/craft-bean-template-demo" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://synelweb.hu/de/projekte/craft-bean-template-demo" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://synelweb.hu/hu/projektek/craft-bean-template-demo" />
+  </url>
+  <url>
+    <loc>https://synelweb.hu/de/projekte/craft-bean-template-demo</loc>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://synelweb.hu/hu/projektek/craft-bean-template-demo" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://synelweb.hu/en/projects/craft-bean-template-demo" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://synelweb.hu/de/projekte/craft-bean-template-demo" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://synelweb.hu/hu/projektek/craft-bean-template-demo" />
+  </url>
+  <url>
+    <loc>https://synelweb.hu/hu/projektek/synelweb</loc>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://synelweb.hu/hu/projektek/synelweb" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://synelweb.hu/en/projects/synelweb" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://synelweb.hu/de/projekte/synelweb" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://synelweb.hu/hu/projektek/synelweb" />
+  </url>
+  <url>
+    <loc>https://synelweb.hu/en/projects/synelweb</loc>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://synelweb.hu/hu/projektek/synelweb" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://synelweb.hu/en/projects/synelweb" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://synelweb.hu/de/projekte/synelweb" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://synelweb.hu/hu/projektek/synelweb" />
+  </url>
+  <url>
+    <loc>https://synelweb.hu/de/projekte/synelweb</loc>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://synelweb.hu/hu/projektek/synelweb" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://synelweb.hu/en/projects/synelweb" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://synelweb.hu/de/projekte/synelweb" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://synelweb.hu/hu/projektek/synelweb" />
+  </url>
+  <url>
     <loc>https://synelweb.hu/hu/weboldal-keszites-sopron</loc>
     <xhtml:link rel="alternate" hreflang="hu" href="https://synelweb.hu/hu/weboldal-keszites-sopron" />
   </url>
   <url>
     <loc>https://synelweb.hu/de/webdesign-burgenland-wien</loc>
     <xhtml:link rel="alternate" hreflang="de" href="https://synelweb.hu/de/webdesign-burgenland-wien" />
+  </url>
+  <url>
+    <loc>https://synelweb.hu/hu/blog/weboldal-24-ora-alatt-ai-koklerek</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://synelweb.hu/hu/blog/weboldal-24-ora-alatt-ai-koklerek" />
   </url>
   <url>
     <loc>https://synelweb.hu/hu/blog/meta-megfigyeles-</loc>
